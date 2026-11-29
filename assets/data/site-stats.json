@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-28T22:51:50Z",
-  "total_visits": 4837,
+  "updated_at": "2026-11-29T23:11:58Z",
+  "total_visits": 4860,
   "dataset_downloads": 541,
   "skill_uses": 134,
   "model_downloads": {
@@ -17,22 +17,22 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-11-28T22:51:50Z",
+    "updatedAt": "2026-11-29T23:11:58Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-11-28"
+      "endDate": "2026-11-29"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 136
+        "visitors": 140
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 114
+        "visitors": 115
       },
       {
         "country": "China",
@@ -42,7 +42,7 @@
       {
         "country": "Netherlands",
         "countryCode": "NL",
-        "visitors": 11
+        "visitors": 13
       },
       {
         "country": "Hong Kong",
@@ -150,6 +150,11 @@
         "visitors": 1
       },
       {
+        "country": "Colombia",
+        "countryCode": "CO",
+        "visitors": 1
+      },
+      {
         "country": "Finland",
         "countryCode": "FI",
         "visitors": 1
@@ -195,7 +200,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 99,
+        "visitors": 100,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -232,12 +237,28 @@
         "lat": 31.222
       },
       {
+        "country": "United States",
+        "countryCode": "US",
+        "city": "San Jose",
+        "visitors": 10,
+        "lng": -121.895,
+        "lat": 37.339
+      },
+      {
         "country": "China",
         "countryCode": "CN",
         "city": "Beijing",
         "visitors": 9,
         "lng": 116.397,
         "lat": 39.907
+      },
+      {
+        "country": "Netherlands",
+        "countryCode": "NL",
+        "city": "Amsterdam",
+        "visitors": 9,
+        "lng": 4.89,
+        "lat": 52.374
       },
       {
         "country": "United States",
@@ -286,22 +307,6 @@
         "visitors": 7,
         "lng": 9.19,
         "lat": 45.464
-      },
-      {
-        "country": "Netherlands",
-        "countryCode": "NL",
-        "city": "Amsterdam",
-        "visitors": 7,
-        "lng": 4.89,
-        "lat": 52.374
-      },
-      {
-        "country": "United States",
-        "countryCode": "US",
-        "city": "San Jose",
-        "visitors": 7,
-        "lng": -121.895,
-        "lat": 37.339
       },
       {
         "country": "United States",
@@ -662,6 +667,14 @@
         "visitors": 1,
         "lng": 113.379,
         "lat": 22.523
+      },
+      {
+        "country": "Colombia",
+        "countryCode": "CO",
+        "city": "Cota",
+        "visitors": 1,
+        "lng": -74.098,
+        "lat": 4.809
       },
       {
         "country": "Ireland",
