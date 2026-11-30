@@ -1,0 +1,632 @@
+{
+  "checked_date": "2026-11-30",
+  "timezone": "Asia/Singapore",
+  "source": "dataset_registry.csv: processed_url",
+  "method": "Opened each nonempty processed_url in the in-app browser; recorded SharePoint folder headings and rendered entry names.",
+  "scope": "Complete dataset-to-target-folder mapping for all 40 numbered datasets. Entry names are selected top-level examples, NOT a complete file inventory. Subfolders were not traversed. Folder labels do not verify file contents.",
+  "summary": {
+    "datasets": 40,
+    "links_opened": 38,
+    "missing_links": 2,
+    "old_suffix_count": 16
+  },
+  "datasets": [
+    {
+      "dataset_id": "dataset_01",
+      "dataset_name": "NASA PCoE Battery Aging",
+      "registry_ref_name": "2007_NASA_PCoE_LCO_18650_1C_1C_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgAu2ccBNe8cT5AV0bDy1ePxAX-As6pYSo1z1kyM4LRB3nI?e=TwNiSM",
+      "status": "opened",
+      "observed_folder_name": "2007_NASA_PCoE_LCO_18650_1C_1C_25T__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "dataset_01_B0006_timeseries.csv",
+        "dataset_01_B0007_timeseries.csv",
+        "dataset_01_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_02",
+      "dataset_name": "CALCE CS2 Battery Aging",
+      "registry_ref_name": "2013_CALCE_UMD_LCO_Prismatic_1.1Ah_0.5C_1C_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCPAOqTpPscT7YfIS1HgMPAAZHMsg6r2tsFwWfzysV9fVI?e=mCG0yb",
+      "status": "opened",
+      "observed_folder_name": "2013_CALCE_UMD_LCO_18650_0.5C_1C_25T",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "CS2_38_timeseries.csv",
+        "CS2_37_timeseries.csv",
+        "dataset_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_03",
+      "dataset_name": "Stanford-MIT-TRI Fast Charging",
+      "registry_ref_name": "2019_Stanford_MIT_TRI_LFP_18650_MultiC_30T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgD_pp7pwJmGSo8YoIWsyUhsAdAXebc_hy7v3wYg_xPVqro?e=gfzBXe",
+      "status": "opened",
+      "observed_folder_name": "2019_Stanford_MIT_TRI_LFP_18650_MultiC_30T__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "batch1",
+        "batch2",
+        "batch3",
+        "dataset_03_batch1_cell009_timeseries.csv",
+        "dataset_03_batch2_cell000_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_04",
+      "dataset_name": "Oxford Battery Degradation",
+      "registry_ref_name": "2017_Oxford_Howey_LCO-NCO_Pouch_740mAh_2C_Artemis_40T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBs5CWjO_9qS5DrwYGebQHBAaZIyqPvyWjtC9m31o_tC3k?e=yRITtW",
+      "status": "opened",
+      "observed_folder_name": "2019_Oxford_Howey_LCO-NCA_18650-Pouch_1C_1C_25T",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "Cell8_timeseries.csv",
+        "Cell7_timeseries.csv",
+        "Cell8_cycle_summary.csv",
+        "dataset_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_05",
+      "dataset_name": "RWTH Aachen Lithium-Ion",
+      "registry_ref_name": "2021_RWTH_Aachen_NMC_18650_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgA6E_29GYFTSqvUREUnC4oEAShTAGsl4lNqEkm1LcM7h2Y?e=awyBsa",
+      "status": "opened",
+      "observed_folder_name": "2021_RWTH_Aachen_NMC_18650_MultiC_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "epSanyo049_timeseries.csv",
+        "epSanyo047_timeseries.csv",
+        "epSanyo048_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_06",
+      "dataset_name": "SNL BatteryArchive Cycle Aging",
+      "registry_ref_name": "2020_SNL_BatteryArchive_NCA-NMC-LFP_18650_MultiDOD_MultiC_15-25-35T",
+      "processed_url": null,
+      "status": "no_processed_url",
+      "observed_folder_name": null,
+      "folder_name_matches_ref_name": null,
+      "has_old_suffix": null,
+      "top_level_entry_examples": []
+    },
+    {
+      "dataset_id": "dataset_07",
+      "dataset_name": "HNEI BatteryArchive NMC",
+      "registry_ref_name": "2018_HNEI_BatteryArchive_NMC-LCO_18650_2.8Ah_0.5C_1.5C_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgAe8XQyoi2BSLmMrf42Xz4lASO3fAf88CfQ-zHAE8AkgJU?e=iw69hJ",
+      "status": "opened",
+      "observed_folder_name": "2020_HNEI_BatteryArchive_NMC_18650_MultiC_25T",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_t_timeseries.csv",
+        "HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_s_timeseries.csv",
+        "HNEI_18650_NMC_LCO_25C_0-100_0.5-1.5C_p_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_08",
+      "dataset_name": "UL-Purdue BatteryArchive NCA",
+      "registry_ref_name": "2020_UL_PUR_BatteryArchive_NCA_18650_0.5C_0.5C_23T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCk2QLkD7maSYcV51CbnSS6Adf5rpq85Y9nW75acvkODzI?e=LtTELj",
+      "status": "opened",
+      "observed_folder_name": "2020_UL_PUR_BatteryArchive_NCA_18650_0.5C_0.5C_23T__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "UL-PUR_R20-NA9_18650_NCA_23C_2.5-96.5_0.5-0.5C_i_timeseries.csv",
+        "UL-PUR_R20-OV1_18650_NCA_23C_2.5-96.5_0.5-0.5C_a_timeseries.csv",
+        "UL-PUR_R20-OV1_18650_NCA_23C_2.5-96.5_0.5-0.5C_a_cycle_summary.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_09",
+      "dataset_name": "XJTU NCM Prismatic",
+      "registry_ref_name": "2024_XJTU_NCM_18650_2Ah_MultiC_MultiC_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCZBnB6O9HAQI-TxUwXTAcMAbNRt2oC9C9TDAkT-4Q1rmE?e=jCPdVs",
+      "status": "opened",
+      "observed_folder_name": "2023_XJTU_NCM_Prismatic_MultiC_MultiC_25T",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "Batch-1",
+        "Batch-2",
+        "Batch-3",
+        "Batch-4",
+        "Batch-5"
+      ]
+    },
+    {
+      "dataset_id": "dataset_11",
+      "dataset_name": "KIT NMC/C-SiO 228 Cells",
+      "registry_ref_name": "2024_KIT_NMC-SiO_18650_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgA7SW3-O8n1SIVDxKOIv3OxAVZY3b8ZY7Mqmu2xGl934HQ?e=SYqOzt",
+      "status": "opened",
+      "observed_folder_name": "2024_KIT_NMC-SiO_18650_MultiC_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "dataset_11_timeseries.csv",
+        "dataset_11_metadata.csv",
+        "dataset_11_cycle_summary.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_12",
+      "dataset_name": "Tsinghua Li-ion EV Field",
+      "registry_ref_name": "2022_Tsinghua_LiIon_EV_MultiChem_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCWAMpPvIFGSoFxZoh4ltkdARgWCDSfpiOUSa2yYdr6kC8?e=dxi7lb",
+      "status": "opened",
+      "observed_folder_name": "2022_Tsinghua_LiIon_EV_MultiChem_MultiC_MultiT",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "Tsinghua_Car_96",
+        "Tsinghua_Car_97",
+        "Tsinghua_Car_98",
+        "Tsinghua_Car_99",
+        "Tsinghua_Car_86"
+      ]
+    },
+    {
+      "dataset_id": "dataset_13",
+      "dataset_name": "Comprehensive battery aging dataset for NMC/C-SiO cells",
+      "registry_ref_name": "2024_KIT_Luh_NMC_18650_MultiC_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCviM4fNJhJR5eUQr46kGU4AXinAKoE6AGOFG1lxbY2f68?e=29gQzN",
+      "status": "opened",
+      "observed_folder_name": "2024_KIT_Luh_NMC_18650_MultiC_MultiC_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "P076_3_timeseries.csv",
+        "P076_1_timeseries.csv",
+        "P076_2_timeseries.csv",
+        "P076_3_cycle_summary.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_14",
+      "dataset_name": "Stanford High-Power Cell Characterization",
+      "registry_ref_name": "2025_Stanford_Onori_NMC_21700_Molicel-P42A_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCzM5vwbXzVQZlE57pKF-fZASJ4dH12luElFQBRM2-eogU?e=qnjXxJ",
+      "status": "opened",
+      "observed_folder_name": "2021_KIT_NMC-SiO_18650_MultiC_MultiT",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "Molicel_A5",
+        "Molicel_A6",
+        "Molicel_A7",
+        "Molicel_A8",
+        "Molicel_A9"
+      ]
+    },
+    {
+      "dataset_id": "dataset_15",
+      "dataset_name": "IVST Changan Large-Scale NEV",
+      "registry_ref_name": "2023_IVST_Changan_LiIon_EV_MultiChem_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCY47Rn2592R4QabVItC3L8AXjbpHJHI59SUVsWErLxQSA?e=gfZeVM",
+      "status": "opened",
+      "observed_folder_name": "2023_IVST_Changan_LiIon_EV_MultiChem_MultiC_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "vin9_cycle_summary.csv",
+        "vin99_cycle_summary.csv",
+        "vin96_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_16",
+      "dataset_name": "TBSI-Lijing Pulse Voltage",
+      "registry_ref_name": "2024_TBSI_Lijing_LiIon_Retired_PulseVoltage_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBYcPYztbIYTapaaIao6BqHAZZLZxeAfZZMwmKkuNbaaTA?e=SFT0ii",
+      "status": "opened",
+      "observed_folder_name": "2024_TBSI_Lijing_LiIon_Retired_PulseVoltage_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "TBSI_NMC_21Ah_B8_02LCC02100101A87Y0172641",
+        "TBSI_NMC_21Ah_B9_02LCC02100101A87Y0081320",
+        "TBSI_NMC_21Ah_B50_02LCC02100101A8810050555"
+      ]
+    },
+    {
+      "dataset_id": "dataset_17",
+      "dataset_name": "A123 LFP HEV-WLTP Drive Cycle",
+      "registry_ref_name": "2021_A123_LFP_18650_2.5Ah_HEV-WLTP_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCXoroka133RpfJ32DUNCZAAVafbxgTDzoXOze9LVdWEdk?e=xi8U33",
+      "status": "opened",
+      "observed_folder_name": "2021_A123_LFP_18650_2.5Ah_HEV-WLTP_25T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "A123_Cell_206k",
+        "A123_Cell_300k",
+        "A123_Cell_95k",
+        "dataset_17_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_18",
+      "dataset_name": "A123 LFP Calendar+Cycle 50°C",
+      "registry_ref_name": "2022_A123_LFP_18650_1.1Ah_CalCyc_50T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBpRY44AYW3Qayk7hCi38G5AZB-ogUecwQ-VdBexMVgOmU?e=wkHvCs",
+      "status": "opened",
+      "observed_folder_name": "2022_A123_LFP_18650_1.1Ah_CalCyc_50T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "supplemental",
+        "Cell7b_timeseries.csv",
+        "Cell7a_timeseries.csv",
+        "dataset_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_19",
+      "dataset_name": "Oxford Path-Dependent Degradation",
+      "registry_ref_name": "2020_Oxford_Howey_LiIon_PathDep_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgAP3unusCzYTJafZgLbW-NQAUjOh4ieMtAtYmzfrTNzrW0?e=NSScEL",
+      "status": "opened",
+      "observed_folder_name": "2020_Oxford_Howey_LiIon_PathDep_MultiC_MultiT",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "Oxford_Cell_9",
+        "Oxford_Cell_11",
+        "Oxford_Cell_12",
+        "Oxford_Cell_15",
+        "Oxford_Cell_14"
+      ]
+    },
+    {
+      "dataset_id": "dataset_20",
+      "dataset_name": "Mendeley Drive Cycle Multi-Chem",
+      "registry_ref_name": "2021_Mendeley_LFP-NCA-NMC_18650_DriveCycle_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCG4BbE2uK4Qo83K8yJHrsxAfBMciPWuE5YPshAhvgFH2c?e=y7EawZ",
+      "status": "opened",
+      "observed_folder_name": "2021_Mendeley_LFP-NCA-NMC_18650_DriveCycle_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "LiFePO4 18650 Rechargeable Cell 3.3V 1100 mAh",
+        "NCA - NCR18650B",
+        "NMC - Murata VTC6 18650 3000mAh 15A",
+        "dataset_20_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_21",
+      "dataset_name": "CMU VTC6 eVTOL Duty Cycle",
+      "registry_ref_name": "2023_CMU_Bills_NMC_18650_VTC6_eVTOL_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgDFu5H98Ti8QY8PrtyveawVAUWZLQ3wdhl0DCimDEi5ejU?e=Jokp4v",
+      "status": "opened",
+      "observed_folder_name": "2023_CMU_Bills_NMC_18650_VTC6_eVTOL_25T__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "dataset_21_VAH30_timeseries.csv",
+        "dataset_21_VAH28_timeseries.csv",
+        "metadata.csv",
+        "dataset_21_VAH30_cycle_summary.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_22",
+      "dataset_name": "EVERLASTING 4TU (25°C+45°C)",
+      "registry_ref_name": "2022_EVERLASTING_4TU_NMC-SiGr_18650_3.5Ah_MultiC_25-45T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgC5NJyK0KTKQ64QWk8NUmInASWVj_BBUcMn_ktr3HUle7o?e=E9OSWh",
+      "status": "opened",
+      "observed_folder_name": "2022_EVERLASTING_4TU_NMC-SiGr_18650_3.5Ah_MultiC_25-45T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "dataset_22_CalendarAgeing_T25_SOC10_Vito_Cell92_AllData_timeseries.csv",
+        "dataset_22_CalendarAgeing_T25_SOC10_Vito_Cell93_AllData_timeseries.csv",
+        "dataset_22_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_23",
+      "dataset_name": "EVERLASTING 4TU (25°C+45°C)",
+      "registry_ref_name": "2022_EVERLASTING_4TU_NMC_18650_3.5Ah_MultiC_25-45T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgDMnm7IbveySa0cehfkpl5tATGVmgHqrangERU5J547JLY?e=dVSwJF",
+      "status": "opened",
+      "observed_folder_name": "2022_EVERLASTING_4TU_NMC_18650_3.5Ah_MultiC_25-45T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "EVERLASTING_4TU_Cell91_timeseries.csv",
+        "EVERLASTING_4TU_Cell66_timeseries.csv",
+        "EVERLASTING_4TU_Cell83_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_24",
+      "dataset_name": "Stanford-Onori Galvanostatic Discharge",
+      "registry_ref_name": "2021_Stanford_Onori_NMC-NCA-LFP_18650_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgC9kAYKGaOkTp-kP56gqRdgAa1iNwCzcF0Epne1cQ_bjkc?e=YYpklI",
+      "status": "opened",
+      "observed_folder_name": "2021_Stanford_Onori_NMC-NCA-LFP_18650_MultiC_MultiT",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "NCA_k1_timeseries.csv",
+        "NMC_k3_timeseries.csv",
+        "NCA_k6_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_25",
+      "dataset_name": "Stanford-Onori EV Real-Driving",
+      "registry_ref_name": "2022_Stanford_Onori_NMC_Cyl_RealDriving_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgDTdOwzyY70QpcENz78IPHYAdo6GZASgoVgbbzH1WLKpYM?e=TbPxYs",
+      "status": "opened",
+      "observed_folder_name": "2022_Stanford_Onori_NMC_Cyl_RealDriving_MultiT",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "V4",
+        "W9",
+        "W8",
+        "W7",
+        "W4"
+      ]
+    },
+    {
+      "dataset_id": "dataset_26",
+      "dataset_name": "Stanford-Onori Parallel Cells",
+      "registry_ref_name": "2024_Stanford_Onori_LiIon_Parallel_MultiC_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCFLHnq6CLRQIlTdsmmOiVoAWE7LmUEp57XuHie5bpSdLw?e=AQhtTc",
+      "status": "opened",
+      "observed_folder_name": "2024_Stanford_Onori_LiIon_Parallel_MultiC_25T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "M2_NMC_Unaged_R1_T25_Y1_timeseries.csv",
+        "M2_NMC_Unaged_R1_T25_P20_timeseries.csv",
+        "M2_NMC_Unaged_R1_T25_P17_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_27",
+      "dataset_name": "Stanford-Onori Second-Life Grid",
+      "registry_ref_name": "2024_Stanford_Onori_LiIon_SecondLife_GridStorage_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgA97EpKF88jS7lxt8eZa2T8AWuN18p0SabzbDtkbftF5g8?e=Nt7BWI",
+      "status": "opened",
+      "observed_folder_name": "2024_Stanford_Onori_LiIon_SecondLife_GridStorage_25T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "G1_timeseries.csv",
+        "V5_timeseries.csv",
+        "W10_cycle_summary.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_28",
+      "dataset_name": "Stanford-Onori LFP SOC ML",
+      "registry_ref_name": "2024_Stanford_Onori_LFP_Cyl_SOC-ML_25T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgDnvOSEcdVgSZS5sfWSLF_CAeOK4rRPvdgW8obpwV9YVr0?e=4a3J2w",
+      "status": "opened",
+      "observed_folder_name": "2024_Stanford_Onori_LFP_Cyl_SOC-ML_25T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "YX07_timeseries.csv",
+        "YX08_timeseries.csv",
+        "YX01_cycle_summary.csv",
+        "dataset_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_29",
+      "dataset_name": "Stanford-SLAC Decade Calendar Aging",
+      "registry_ref_name": "2025_Stanford_Chueh_MultiChem_Calendar_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBqu1mPtw4hRbGcJpxnMxohAesvvTCFjojoGpkj0xa3ttI?e=fDVCd7",
+      "status": "opened",
+      "observed_folder_name": "2025_Stanford_Onori_LiIon_Calendar_MultiT",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "C00088_timeseries.csv",
+        "C00006_timeseries.csv",
+        "C00013_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_30",
+      "dataset_name": "Beihang EV Fault Diagnosis",
+      "registry_ref_name": "2025_Beihang_LiIon_EV-BMS_MultiChem_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBa8Ai0y8C0R5gx4SvlkYYcAYfIEjg5VrrRzDY8ZR_Z_yg?e=5hgc3i",
+      "status": "opened",
+      "observed_folder_name": "2025_Beihang_LiIon_EV-BMS_MultiChem_MultiT",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "D30_DTI_045_timeseries.csv",
+        "D30_QAS_022_cycle_summary.csv",
+        "D30_QAS_292_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_31",
+      "dataset_name": "Mendeley NMC811-LFP Relaxation",
+      "registry_ref_name": "2023_Mendeley_NMC811-LFP_18650_Relaxation_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgA-px8bByeZTZ6e6LK94owSAchC3h0mGXL0s9hy6KoAFS4?e=REJLlF",
+      "status": "opened",
+      "observed_folder_name": "2023_Mendeley_NMC811-LFP_18650_Relaxation_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "per_cell_csv",
+        "timeseries_A123005.parquet",
+        "timeseries_MJ1007.parquet",
+        "cycle_summary.csv",
+        "metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_32",
+      "dataset_name": "Figshare LFP Pouch EIS",
+      "registry_ref_name": "2023_Figshare_LFP_Pouch_0.6Ah_EIS_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgC7krq2n_GqS6g3JYOsFbj3ARyxru8g_dwgn8woHVVEmUM?e=KhufHX",
+      "status": "opened",
+      "observed_folder_name": "2023_Figshare_LFP_Pouch_0.6Ah_EIS_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "B05_timeseries.csv",
+        "B10_timeseries.csv",
+        "B02_timeseries.csv",
+        "dataset_32_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_33",
+      "dataset_name": "TUM Thermal Runaway Propagation",
+      "registry_ref_name": "2023_TUM_NMC811-LFP_Auto_ThermalRunaway_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCOGktuuuDqSYXNk9xVkk62AdHPq7VHsekMzDC2kOEqgZU?e=lv9vSC",
+      "status": "opened",
+      "observed_folder_name": "2023_TUM_NMC811-LFP_Auto_ThermalRunaway_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "TUM_TRP_NMC811_Cell2_cycle_summary.csv",
+        "dataset_33_T6_extra_sensor.csv",
+        "TUM_TRP_NMC811_Cell5_cycle_summary.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_34",
+      "dataset_name": "Mendeley Mech-Induced Thermal Runaway",
+      "registry_ref_name": "2023_Mendeley_LiIon_MechAbuse_NailPenetration_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBxqo5F5qKwQbH--4jPp3IpASRJpR9OyMGEu1SUu4mLSLw?e=Lhdp6u",
+      "status": "opened",
+      "observed_folder_name": "2023_Mendeley_LiIon_MechAbuse_NailPenetration_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "per_cell_csv",
+        "dataset_34_note.md",
+        "ORNL_SNL_MechAbuse_metadata.csv",
+        "ORNL_SNL_MechAbuse_cycle_summary.csv",
+        "ORNL_SNL_MechAbuse_timeseries_SAMPLE.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_35",
+      "dataset_name": "Zenodo ARC Calorimetry 21700",
+      "registry_ref_name": "2023_Zenodo_NMC-NCA-LFP_21700_ARC_Calorimetry_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBB_0fSJ5MXSbhmHVeJK6LyAYVORNLdvhuyyXT_3CkhohU?e=ONxPU5",
+      "status": "opened",
+      "observed_folder_name": "2023_Zenodo_NMC-NCA-LFP_21700_ARC_Calorimetry_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "ARC_NCA_HP_SOC100_M2_cycle_summary.csv",
+        "ARC_NCA_HP_SOC0_M1_timeseries.csv",
+        "ARC_NCA_HEII_SOC30_M2_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_36",
+      "dataset_name": "Imperial College 21700 Cycle Aging",
+      "registry_ref_name": "2024_Imperial_Kirkaldy_NMC_21700_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgDFoGTyCAf7SokvWt55BZl9AXaoMW8HTT1L1p22T4Gc5zo?e=ReCV3T",
+      "status": "opened",
+      "observed_folder_name": "2024_Imperial_Kirkaldy_NMC_21700_MultiC_MultiT",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "Imperial_Expt2_2_cell_B_timeseries.csv",
+        "Imperial_Expt2_2_cell_E_timeseries.csv",
+        "dataset_36_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_37",
+      "dataset_name": "Munich Multistage Aging Samsung 21700",
+      "registry_ref_name": "2024_HM_Stroebl_NMC_21700_Multistage_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCKqhLB3FILTZSucxlDhPw2AYsFXXGONKTHfQT09Xa-15Y?e=hVhwOD",
+      "status": "opened",
+      "observed_folder_name": "2024_TUM_Stroebl_NMC_21700_Multistage_25T",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "S2_TP_z23_03_timeseries.csv",
+        "S2_TP_z24_02_cycle_summary.csv",
+        "S2_TP_z24_03_cycle_summary.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_38",
+      "dataset_name": "ISU-ILCC Battery Aging",
+      "registry_ref_name": "2023_ISU_ILCC_Li_NMC_Pouch_MultiC_30T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgAQsqg5Eb4SSZDw_owj_-m6AcXA90yjg98xig61jAwtCzk?e=Rld0C3",
+      "status": "opened",
+      "observed_folder_name": "2023_ISU_ILCC_Thelen_LFP_Cyl_MultiC_30T",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "G64C4_timeseries.csv",
+        "G64C4_cycle_summary.csv",
+        "G64C1_timeseries.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_39",
+      "dataset_name": "CQU Battery Aging",
+      "registry_ref_name": "2023_CQU_NCA-LFP_Pouch-Prismatic_MultiC_MultiT",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgCKZCKUHq78SY57RhoFxXrtAaVz7wEc_OY1q007gmfSp_4?e=OIYo61",
+      "status": "opened",
+      "observed_folder_name": "2023_CQU_NCA-LFP_Pouch-Prismatic_MultiC_MultiT__OLD",
+      "folder_name_matches_ref_name": false,
+      "has_old_suffix": true,
+      "top_level_entry_examples": [
+        "CQU_C8 SL_cycle_summary.csv",
+        "CQU_C8_cycle_summary.csv",
+        "CQU_C9 SL_cycle_summary.csv",
+        "dataset_39_CQU_metadata.csv"
+      ]
+    },
+    {
+      "dataset_id": "dataset_40",
+      "dataset_name": "THI Experimental Calendar Ageing",
+      "registry_ref_name": "2022_THI_Geisbauer_MultiChem_Calendar_3SOC_50-60T",
+      "processed_url": null,
+      "status": "no_processed_url",
+      "observed_folder_name": null,
+      "folder_name_matches_ref_name": null,
+      "has_old_suffix": null,
+      "top_level_entry_examples": []
+    },
+    {
+      "dataset_id": "dataset_41",
+      "dataset_name": "HUST Cycle Aging",
+      "registry_ref_name": "2022_HUST_LFP_18650_MultiC_MultiC_30T",
+      "processed_url": "https://entuedu-my.sharepoint.com/:f:/g/personal/hao-wang_staff_main_ntu_edu_sg/IgBGu5W7qVaoQrqxK__aZVxJASOx3Dvpm_Asln6aoOF5-n8?e=tTppur",
+      "status": "opened",
+      "observed_folder_name": "2022_HUST_LFP_18650_MultiC_MultiC_30T",
+      "folder_name_matches_ref_name": true,
+      "has_old_suffix": false,
+      "top_level_entry_examples": [
+        "HUST_9-8_timeseries.csv",
+        "HUST_9-7_timeseries.csv",
+        "HUST_9-8_cycle_summary.csv"
+      ]
+    }
+  ]
+}
