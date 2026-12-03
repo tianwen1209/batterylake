@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-02T14:29:44Z",
-  "total_visits": 5522,
-  "dataset_downloads": 574,
+  "updated_at": "2026-12-03T18:54:22Z",
+  "total_visits": 5626,
+  "dataset_downloads": 596,
   "skill_uses": 141,
   "model_downloads": {
     "cnn": 17,
@@ -18,27 +18,27 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-02T14:29:44Z",
+    "updatedAt": "2026-12-03T18:54:22Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-02"
+      "endDate": "2026-12-03"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 162
+        "visitors": 165
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "visitors": 139
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
         "visitors": 129
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "visitors": 126
       },
       {
         "country": "Netherlands",
@@ -48,7 +48,7 @@
       {
         "country": "Hong Kong",
         "countryCode": "HK",
-        "visitors": 11
+        "visitors": 12
       },
       {
         "country": "France",
@@ -96,6 +96,11 @@
         "visitors": 5
       },
       {
+        "country": "Germany",
+        "countryCode": "DE",
+        "visitors": 4
+      },
+      {
         "country": "India",
         "countryCode": "IN",
         "visitors": 4
@@ -108,11 +113,6 @@
       {
         "country": "Czechia",
         "countryCode": "CZ",
-        "visitors": 3
-      },
-      {
-        "country": "Germany",
-        "countryCode": "DE",
         "visitors": 3
       },
       {
@@ -209,9 +209,17 @@
         "country": "United States",
         "countryCode": "US",
         "city": "Council Bluffs",
-        "visitors": 54,
+        "visitors": 55,
         "lng": -95.861,
         "lat": 41.262
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Shenzhen",
+        "visitors": 21,
+        "lng": 114.068,
+        "lat": 22.546
       },
       {
         "country": "United States",
@@ -224,16 +232,8 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Shenzhen",
-        "visitors": 19,
-        "lng": 114.068,
-        "lat": 22.546
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
         "city": "Shanghai",
-        "visitors": 14,
+        "visitors": 15,
         "lng": 121.458,
         "lat": 31.222
       },
@@ -249,7 +249,7 @@
         "country": "United States",
         "countryCode": "US",
         "city": "San Jose",
-        "visitors": 11,
+        "visitors": 12,
         "lng": -121.895,
         "lat": 37.339
       },
@@ -260,6 +260,22 @@
         "visitors": 10,
         "lng": -87.788,
         "lat": 42.07
+      },
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "city": "Los Angeles",
+        "visitors": 10,
+        "lng": -118.244,
+        "lat": 34.052
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Guangzhou",
+        "visitors": 9,
+        "lng": 113.25,
+        "lat": 23.117
       },
       {
         "country": "Netherlands",
@@ -278,28 +294,28 @@
         "lat": 41.024
       },
       {
-        "country": "United States",
-        "countryCode": "US",
-        "city": "Los Angeles",
-        "visitors": 9,
-        "lng": -118.244,
-        "lat": 34.052
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Guangzhou",
-        "visitors": 8,
-        "lng": 113.25,
-        "lat": 23.117
-      },
-      {
         "country": "Poland",
         "countryCode": "PL",
         "city": "Warsaw",
         "visitors": 8,
         "lng": 21.012,
         "lat": 52.23
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Nanjing",
+        "visitors": 7,
+        "lng": 118.778,
+        "lat": 32.062
+      },
+      {
+        "country": "Hong Kong",
+        "countryCode": "HK",
+        "city": "Hong Kong",
+        "visitors": 7,
+        "lng": 114.175,
+        "lat": 22.278
       },
       {
         "country": "Italy",
@@ -320,26 +336,18 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Nanjing",
-        "visitors": 6,
-        "lng": 118.778,
-        "lat": 32.062
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
         "city": "Qingdao",
         "visitors": 6,
         "lng": 120.38,
         "lat": 36.065
       },
       {
-        "country": "Hong Kong",
-        "countryCode": "HK",
-        "city": "Hong Kong",
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Quanzhou",
         "visitors": 6,
-        "lng": 114.175,
-        "lat": 22.278
+        "lng": 118.586,
+        "lat": 24.914
       },
       {
         "country": "United States",
@@ -392,14 +400,6 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Quanzhou",
-        "visitors": 4,
-        "lng": 118.586,
-        "lat": 24.914
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
         "city": "Zhuhai",
         "visitors": 4,
         "lng": 113.568,
@@ -436,6 +436,14 @@
         "visitors": 3,
         "lng": 120.161,
         "lat": 30.294
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Xiamen",
+        "visitors": 3,
+        "lng": 118.082,
+        "lat": 24.48
       },
       {
         "country": "China",
@@ -516,14 +524,6 @@
         "visitors": 2,
         "lng": 108.929,
         "lat": 34.258
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Xiamen",
-        "visitors": 2,
-        "lng": 118.082,
-        "lat": 24.48
       },
       {
         "country": "Indonesia",
@@ -688,6 +688,14 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Shangqiu",
+        "visitors": 1,
+        "lng": 115.656,
+        "lat": 34.414
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Wuxi",
         "visitors": 1,
         "lng": 120.289,
@@ -708,6 +716,14 @@
         "visitors": 1,
         "lng": -74.098,
         "lat": 4.809
+      },
+      {
+        "country": "Germany",
+        "countryCode": "DE",
+        "city": "Aachen",
+        "visitors": 1,
+        "lng": 6.083,
+        "lat": 50.777
       },
       {
         "country": "France",
