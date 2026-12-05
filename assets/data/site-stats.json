@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-04T23:58:13Z",
-  "total_visits": 5704,
-  "dataset_downloads": 596,
-  "skill_uses": 142,
+  "updated_at": "2026-12-05T23:18:56Z",
+  "total_visits": 5776,
+  "dataset_downloads": 604,
+  "skill_uses": 144,
   "model_downloads": {
     "cnn": 17,
     "linear": 4,
@@ -18,32 +18,32 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-04T23:58:13Z",
+    "updatedAt": "2026-12-05T23:18:56Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-04"
+      "endDate": "2026-12-05"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 168
+        "visitors": 171
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 145
+        "visitors": 150
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 130
+        "visitors": 131
       },
       {
         "country": "Hong Kong",
         "countryCode": "HK",
-        "visitors": 13
+        "visitors": 15
       },
       {
         "country": "Netherlands",
@@ -201,7 +201,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 112,
+        "visitors": 113,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -217,7 +217,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Shenzhen",
-        "visitors": 24,
+        "visitors": 25,
         "lng": 114.068,
         "lat": 22.546
       },
@@ -256,18 +256,18 @@
       {
         "country": "United States",
         "countryCode": "US",
-        "city": "Glenview",
-        "visitors": 10,
-        "lng": -87.788,
-        "lat": 42.07
+        "city": "Los Angeles",
+        "visitors": 11,
+        "lng": -118.244,
+        "lat": 34.052
       },
       {
         "country": "United States",
         "countryCode": "US",
-        "city": "Los Angeles",
+        "city": "Glenview",
         "visitors": 10,
-        "lng": -118.244,
-        "lat": 34.052
+        "lng": -87.788,
+        "lat": 42.07
       },
       {
         "country": "China",
@@ -294,6 +294,14 @@
         "lat": 41.024
       },
       {
+        "country": "Hong Kong",
+        "countryCode": "HK",
+        "city": "Hong Kong",
+        "visitors": 8,
+        "lng": 114.175,
+        "lat": 22.278
+      },
+      {
         "country": "Poland",
         "countryCode": "PL",
         "city": "Warsaw",
@@ -308,14 +316,6 @@
         "visitors": 7,
         "lng": 118.778,
         "lat": 32.062
-      },
-      {
-        "country": "Hong Kong",
-        "countryCode": "HK",
-        "city": "Hong Kong",
-        "visitors": 7,
-        "lng": 114.175,
-        "lat": 22.278
       },
       {
         "country": "Italy",
@@ -440,6 +440,14 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Jinhua",
+        "visitors": 3,
+        "lng": 119.644,
+        "lat": 29.107
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Xiamen",
         "visitors": 3,
         "lng": 118.082,
@@ -488,18 +496,18 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Jinan",
+        "city": "Dalian",
         "visitors": 2,
-        "lng": 116.997,
-        "lat": 36.668
+        "lng": 121.602,
+        "lat": 38.912
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Jinhua",
+        "city": "Jinan",
         "visitors": 2,
-        "lng": 119.644,
-        "lat": 29.107
+        "lng": 116.997,
+        "lat": 36.668
       },
       {
         "country": "China",
@@ -888,6 +896,14 @@
       {
         "country": "United States",
         "countryCode": "US",
+        "city": "Chicago",
+        "visitors": 1,
+        "lng": -87.65,
+        "lat": 41.85
+      },
+      {
+        "country": "United States",
+        "countryCode": "US",
         "city": "Corvallis",
         "visitors": 1,
         "lng": -123.262,
@@ -972,6 +988,14 @@
         "visitors": 1,
         "lng": -77.341,
         "lat": 38.969
+      },
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "city": "Seattle",
+        "visitors": 1,
+        "lng": -122.332,
+        "lat": 47.606
       }
     ]
   }
