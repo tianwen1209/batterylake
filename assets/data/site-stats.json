@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T23:18:56Z",
-  "total_visits": 5776,
+  "updated_at": "2026-12-06T23:27:45Z",
+  "total_visits": 5786,
   "dataset_downloads": 604,
   "skill_uses": 144,
   "model_downloads": {
@@ -18,22 +18,22 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-05T23:18:56Z",
+    "updatedAt": "2026-12-06T23:27:45Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-05"
+      "endDate": "2026-12-06"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 171
+        "visitors": 172
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 150
+        "visitors": 153
       },
       {
         "country": "Singapore",
@@ -191,6 +191,11 @@
         "visitors": 1
       },
       {
+        "country": "Philippines",
+        "countryCode": "PH",
+        "visitors": 1
+      },
+      {
         "country": "Sweden",
         "countryCode": "SE",
         "visitors": 1
@@ -233,7 +238,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Shanghai",
-        "visitors": 15,
+        "visitors": 16,
         "lng": 121.458,
         "lat": 31.222
       },
@@ -312,6 +317,14 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Chengdu",
+        "visitors": 7,
+        "lng": 104.067,
+        "lat": 30.667
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Nanjing",
         "visitors": 7,
         "lng": 118.778,
@@ -324,14 +337,6 @@
         "visitors": 7,
         "lng": 9.19,
         "lat": 45.464
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Chengdu",
-        "visitors": 6,
-        "lng": 104.067,
-        "lat": 30.667
       },
       {
         "country": "China",
@@ -400,6 +405,14 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Hangzhou",
+        "visitors": 4,
+        "lng": 120.161,
+        "lat": 30.294
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Zhuhai",
         "visitors": 4,
         "lng": 113.568,
@@ -428,14 +441,6 @@
         "visitors": 4,
         "lng": 105.841,
         "lat": 21.024
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Hangzhou",
-        "visitors": 3,
-        "lng": 120.161,
-        "lat": 30.294
       },
       {
         "country": "China",
@@ -844,6 +849,14 @@
         "visitors": 1,
         "lng": 175.283,
         "lat": -37.783
+      },
+      {
+        "country": "Philippines",
+        "countryCode": "PH",
+        "city": "Cebu City",
+        "visitors": 1,
+        "lng": 123.891,
+        "lat": 10.317
       },
       {
         "country": "Russia",
