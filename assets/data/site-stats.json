@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-06T23:27:45Z",
-  "total_visits": 5786,
-  "dataset_downloads": 604,
-  "skill_uses": 144,
+  "updated_at": "2026-12-08T05:43:21Z",
+  "total_visits": 5888,
+  "dataset_downloads": 609,
+  "skill_uses": 147,
   "model_downloads": {
     "cnn": 17,
     "linear": 4,
@@ -10,35 +10,35 @@
   },
   "model_runs": {
     "cnn": 13,
+    "pinn": 5,
     "linear": 4,
     "lstm": 4,
-    "pinn": 4,
     "xgboost": 3,
     "baseline-package": 2,
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-06T23:27:45Z",
+    "updatedAt": "2026-12-08T05:43:21Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-06"
+      "endDate": "2026-12-08"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 172
+        "visitors": 173
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 153
+        "visitors": 159
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 131
+        "visitors": 134
       },
       {
         "country": "Hong Kong",
@@ -48,11 +48,16 @@
       {
         "country": "Netherlands",
         "countryCode": "NL",
-        "visitors": 13
+        "visitors": 14
       },
       {
         "country": "France",
         "countryCode": "FR",
+        "visitors": 9
+      },
+      {
+        "country": "Japan",
+        "countryCode": "JP",
         "visitors": 9
       },
       {
@@ -61,13 +66,18 @@
         "visitors": 8
       },
       {
+        "country": "United Kingdom",
+        "countryCode": "GB",
+        "visitors": 7
+      },
+      {
         "country": "Italy",
         "countryCode": "IT",
         "visitors": 7
       },
       {
-        "country": "Japan",
-        "countryCode": "JP",
+        "country": "Taiwan",
+        "countryCode": "TW",
         "visitors": 7
       },
       {
@@ -76,18 +86,8 @@
         "visitors": 7
       },
       {
-        "country": "United Kingdom",
-        "countryCode": "GB",
-        "visitors": 6
-      },
-      {
         "country": "Iran",
         "countryCode": "IR",
-        "visitors": 6
-      },
-      {
-        "country": "Taiwan",
-        "countryCode": "TW",
         "visitors": 6
       },
       {
@@ -206,7 +206,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 113,
+        "visitors": 114,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -246,7 +246,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Beijing",
-        "visitors": 13,
+        "visitors": 14,
         "lng": 116.397,
         "lat": 39.907
       },
@@ -267,6 +267,14 @@
         "lat": 34.052
       },
       {
+        "country": "Netherlands",
+        "countryCode": "NL",
+        "city": "Amsterdam",
+        "visitors": 10,
+        "lng": 4.89,
+        "lat": 52.374
+      },
+      {
         "country": "United States",
         "countryCode": "US",
         "city": "Glenview",
@@ -283,20 +291,20 @@
         "lat": 23.117
       },
       {
-        "country": "Netherlands",
-        "countryCode": "NL",
-        "city": "Amsterdam",
-        "visitors": 9,
-        "lng": 4.89,
-        "lat": 52.374
-      },
-      {
         "country": "United States",
         "countryCode": "US",
         "city": "Boardman",
         "visitors": 9,
         "lng": -80.663,
         "lat": 41.024
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Quanzhou",
+        "visitors": 8,
+        "lng": 118.586,
+        "lat": 24.914
       },
       {
         "country": "Hong Kong",
@@ -347,12 +355,12 @@
         "lat": 36.065
       },
       {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Quanzhou",
+        "country": "United Kingdom",
+        "countryCode": "GB",
+        "city": "London",
         "visitors": 6,
-        "lng": 118.586,
-        "lat": 24.914
+        "lng": -0.126,
+        "lat": 51.509
       },
       {
         "country": "United States",
@@ -377,14 +385,6 @@
         "visitors": 5,
         "lng": 2.349,
         "lat": 48.853
-      },
-      {
-        "country": "United Kingdom",
-        "countryCode": "GB",
-        "city": "London",
-        "visitors": 5,
-        "lng": -0.126,
-        "lat": 51.509
       },
       {
         "country": "Canada",
@@ -449,6 +449,14 @@
         "visitors": 3,
         "lng": 119.644,
         "lat": 29.107
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Tianjin",
+        "visitors": 3,
+        "lng": 117.177,
+        "lat": 39.142
       },
       {
         "country": "China",
@@ -541,10 +549,10 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Tianjin",
+        "city": "Wuhan",
         "visitors": 2,
-        "lng": 117.177,
-        "lat": 39.142
+        "lng": 114.267,
+        "lat": 30.583
       },
       {
         "country": "China",
@@ -669,10 +677,26 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Harbin",
+        "visitors": 1,
+        "lng": 126.65,
+        "lat": 45.75
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Heihe",
         "visitors": 1,
         "lng": 127.49,
         "lat": 50.244
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Huizhou",
+        "visitors": 1,
+        "lng": 114.415,
+        "lat": 23.111
       },
       {
         "country": "China",
@@ -713,14 +737,6 @@
         "visitors": 1,
         "lng": 115.656,
         "lat": 34.414
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Wuhan",
-        "visitors": 1,
-        "lng": 114.267,
-        "lat": 30.583
       },
       {
         "country": "China",
@@ -793,6 +809,14 @@
         "visitors": 1,
         "lng": 76.966,
         "lat": 11.006
+      },
+      {
+        "country": "Japan",
+        "countryCode": "JP",
+        "city": "Minato City",
+        "visitors": 1,
+        "lng": 139.751,
+        "lat": 35.658
       },
       {
         "country": "Japan",
