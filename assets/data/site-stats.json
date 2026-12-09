@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08T05:43:21Z",
-  "total_visits": 5888,
-  "dataset_downloads": 609,
-  "skill_uses": 147,
+  "updated_at": "2026-12-09T02:46:04Z",
+  "total_visits": 5923,
+  "dataset_downloads": 614,
+  "skill_uses": 151,
   "model_downloads": {
-    "cnn": 17,
+    "cnn": 18,
     "linear": 4,
     "pinn": 1
   },
   "model_runs": {
-    "cnn": 13,
+    "cnn": 14,
     "pinn": 5,
     "linear": 4,
     "lstm": 4,
@@ -18,22 +18,22 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-08T05:43:21Z",
+    "updatedAt": "2026-12-09T02:46:04Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-08"
+      "endDate": "2026-12-09"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 173
+        "visitors": 174
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 159
+        "visitors": 163
       },
       {
         "country": "Singapore",
@@ -291,6 +291,14 @@
         "lat": 23.117
       },
       {
+        "country": "Hong Kong",
+        "countryCode": "HK",
+        "city": "Hong Kong",
+        "visitors": 9,
+        "lng": 114.175,
+        "lat": 22.278
+      },
+      {
         "country": "United States",
         "countryCode": "US",
         "city": "Boardman",
@@ -305,14 +313,6 @@
         "visitors": 8,
         "lng": 118.586,
         "lat": 24.914
-      },
-      {
-        "country": "Hong Kong",
-        "countryCode": "HK",
-        "city": "Hong Kong",
-        "visitors": 8,
-        "lng": 114.175,
-        "lat": 22.278
       },
       {
         "country": "Poland",
@@ -453,10 +453,26 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Kunming",
+        "visitors": 3,
+        "lng": 102.718,
+        "lat": 25.039
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Tianjin",
         "visitors": 3,
         "lng": 117.177,
         "lat": 39.142
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Xi'An",
+        "visitors": 3,
+        "lng": 108.929,
+        "lat": 34.258
       },
       {
         "country": "China",
@@ -525,14 +541,6 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Kunming",
-        "visitors": 2,
-        "lng": 102.718,
-        "lat": 25.039
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
         "city": "Luoyang",
         "visitors": 2,
         "lng": 112.437,
@@ -553,14 +561,6 @@
         "visitors": 2,
         "lng": 114.267,
         "lat": 30.583
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Xi'An",
-        "visitors": 2,
-        "lng": 108.929,
-        "lat": 34.258
       },
       {
         "country": "South Korea",
@@ -985,6 +985,14 @@
         "visitors": 1,
         "lng": -118.137,
         "lat": 34.698
+      },
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "city": "Natick",
+        "visitors": 1,
+        "lng": -71.35,
+        "lat": 42.283
       },
       {
         "country": "United States",
