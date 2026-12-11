@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-10T06:58:34Z",
-  "total_visits": 6001,
-  "dataset_downloads": 620,
+  "updated_at": "2026-12-11T08:34:58Z",
+  "total_visits": 6035,
+  "dataset_downloads": 622,
   "skill_uses": 152,
   "model_downloads": {
     "cnn": 19,
@@ -18,11 +18,11 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-10T06:58:34Z",
+    "updatedAt": "2026-12-11T08:34:58Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-10"
+      "endDate": "2026-12-11"
     },
     "countries": [
       {
@@ -33,7 +33,7 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 168
+        "visitors": 171
       },
       {
         "country": "Singapore",
@@ -51,14 +51,19 @@
         "visitors": 14
       },
       {
+        "country": "Japan",
+        "countryCode": "JP",
+        "visitors": 10
+      },
+      {
         "country": "France",
         "countryCode": "FR",
         "visitors": 9
       },
       {
-        "country": "Japan",
-        "countryCode": "JP",
-        "visitors": 9
+        "country": "Iran",
+        "countryCode": "IR",
+        "visitors": 8
       },
       {
         "country": "Poland",
@@ -86,13 +91,13 @@
         "visitors": 7
       },
       {
-        "country": "Iran",
-        "countryCode": "IR",
-        "visitors": 6
-      },
-      {
         "country": "Canada",
         "countryCode": "CA",
+        "visitors": 5
+      },
+      {
+        "country": "Germany",
+        "countryCode": "DE",
         "visitors": 5
       },
       {
@@ -101,18 +106,13 @@
         "visitors": 5
       },
       {
-        "country": "Germany",
-        "countryCode": "DE",
-        "visitors": 4
+        "country": "South Korea",
+        "countryCode": "KR",
+        "visitors": 5
       },
       {
         "country": "Indonesia",
         "countryCode": "ID",
-        "visitors": 4
-      },
-      {
-        "country": "South Korea",
-        "countryCode": "KR",
         "visitors": 4
       },
       {
@@ -248,7 +248,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Shanghai",
-        "visitors": 16,
+        "visitors": 17,
         "lng": 121.458,
         "lat": 31.222
       },
@@ -373,6 +373,14 @@
         "lat": 51.509
       },
       {
+        "country": "Iran",
+        "countryCode": "IR",
+        "city": "Tehran",
+        "visitors": 6,
+        "lng": 51.422,
+        "lat": 35.694
+      },
+      {
         "country": "United States",
         "countryCode": "US",
         "city": "Phoenix",
@@ -435,14 +443,6 @@
         "visitors": 4,
         "lng": 106.845,
         "lat": -6.215
-      },
-      {
-        "country": "Iran",
-        "countryCode": "IR",
-        "city": "Tehran",
-        "visitors": 4,
-        "lng": 51.422,
-        "lat": 35.694
       },
       {
         "country": "Netherlands",
@@ -779,6 +779,14 @@
         "visitors": 1,
         "lng": 119.589,
         "lat": 39.941
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Sanya",
+        "visitors": 1,
+        "lng": 109.509,
+        "lat": 18.254
       },
       {
         "country": "China",
