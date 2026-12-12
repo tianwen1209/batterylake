@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-11T08:34:58Z",
-  "total_visits": 6035,
-  "dataset_downloads": 622,
+  "updated_at": "2026-12-12T08:50:25Z",
+  "total_visits": 6051,
+  "dataset_downloads": 633,
   "skill_uses": 152,
   "model_downloads": {
     "cnn": 19,
@@ -18,27 +18,27 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-11T08:34:58Z",
+    "updatedAt": "2026-12-12T08:50:25Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-11"
+      "endDate": "2026-12-12"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 177
+        "visitors": 178
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 171
+        "visitors": 175
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 134
+        "visitors": 138
       },
       {
         "country": "Hong Kong",
@@ -71,6 +71,11 @@
         "visitors": 8
       },
       {
+        "country": "Vietnam",
+        "countryCode": "VN",
+        "visitors": 8
+      },
+      {
         "country": "United Kingdom",
         "countryCode": "GB",
         "visitors": 7
@@ -83,11 +88,6 @@
       {
         "country": "Taiwan",
         "countryCode": "TW",
-        "visitors": 7
-      },
-      {
-        "country": "Vietnam",
-        "countryCode": "VN",
         "visitors": 7
       },
       {
@@ -216,7 +216,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 114,
+        "visitors": 116,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -232,7 +232,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Shenzhen",
-        "visitors": 25,
+        "visitors": 26,
         "lng": 114.068,
         "lat": 22.546
       },
@@ -256,7 +256,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Beijing",
-        "visitors": 14,
+        "visitors": 15,
         "lng": 116.397,
         "lat": 39.907
       },
@@ -397,6 +397,14 @@
         "lat": 37.354
       },
       {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Hangzhou",
+        "visitors": 5,
+        "lng": 120.161,
+        "lat": 30.294
+      },
+      {
         "country": "France",
         "countryCode": "FR",
         "city": "Paris",
@@ -419,14 +427,6 @@
         "visitors": 4,
         "lng": 119.306,
         "lat": 26.061
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Hangzhou",
-        "visitors": 4,
-        "lng": 120.161,
-        "lat": 30.294
       },
       {
         "country": "China",
@@ -963,6 +963,14 @@
         "visitors": 1,
         "lng": 28.95,
         "lat": 41.014
+      },
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "city": "Auburn",
+        "visitors": 1,
+        "lng": -122.228,
+        "lat": 47.307
       },
       {
         "country": "United States",
