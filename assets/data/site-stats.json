@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T08:50:25Z",
-  "total_visits": 6051,
+  "updated_at": "2026-12-13T06:55:03Z",
+  "total_visits": 6053,
   "dataset_downloads": 633,
   "skill_uses": 152,
   "model_downloads": {
@@ -18,11 +18,11 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-12T08:50:25Z",
+    "updatedAt": "2026-12-13T06:55:03Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-12"
+      "endDate": "2026-12-13"
     },
     "countries": [
       {
@@ -835,6 +835,14 @@
         "visitors": 1,
         "lng": 6.854,
         "lat": 47.642
+      },
+      {
+        "country": "Indonesia",
+        "countryCode": "ID",
+        "city": "Bandung",
+        "visitors": 1,
+        "lng": 107.607,
+        "lat": -6.922
       },
       {
         "country": "India",
