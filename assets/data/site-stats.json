@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-13T06:55:03Z",
-  "total_visits": 6053,
+  "updated_at": "2026-12-14T07:04:56Z",
+  "total_visits": 6058,
   "dataset_downloads": 633,
   "skill_uses": 152,
   "model_downloads": {
@@ -18,22 +18,22 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-13T06:55:03Z",
+    "updatedAt": "2026-12-14T07:04:56Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-13"
+      "endDate": "2026-12-14"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 178
+        "visitors": 179
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 175
+        "visitors": 176
       },
       {
         "country": "Singapore",
@@ -141,6 +141,11 @@
         "visitors": 2
       },
       {
+        "country": "Nigeria",
+        "countryCode": "NG",
+        "visitors": 2
+      },
+      {
         "country": "Russia",
         "countryCode": "RU",
         "visitors": 2
@@ -186,13 +191,13 @@
         "visitors": 1
       },
       {
-        "country": "Nigeria",
-        "countryCode": "NG",
+        "country": "Norway",
+        "countryCode": "NO",
         "visitors": 1
       },
       {
-        "country": "Norway",
-        "countryCode": "NO",
+        "country": "Nepal",
+        "countryCode": "NP",
         "visitors": 1
       },
       {
@@ -203,6 +208,11 @@
       {
         "country": "Philippines",
         "countryCode": "PH",
+        "visitors": 1
+      },
+      {
+        "country": "Saudi Arabia",
+        "countryCode": "SA",
         "visitors": 1
       },
       {
@@ -232,7 +242,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Shenzhen",
-        "visitors": 26,
+        "visitors": 27,
         "lng": 114.068,
         "lat": 22.546
       },
@@ -613,6 +623,14 @@
         "lat": 3.141
       },
       {
+        "country": "Nigeria",
+        "countryCode": "NG",
+        "city": "Lagos",
+        "visitors": 2,
+        "lng": 3.395,
+        "lat": 6.454
+      },
+      {
         "country": "Thailand",
         "countryCode": "TH",
         "city": "Bangkok",
@@ -907,14 +925,6 @@
         "visitors": 1,
         "lng": 103.758,
         "lat": 1.466
-      },
-      {
-        "country": "Nigeria",
-        "countryCode": "NG",
-        "city": "Lagos",
-        "visitors": 1,
-        "lng": 3.395,
-        "lat": 6.454
       },
       {
         "country": "New Zealand",
