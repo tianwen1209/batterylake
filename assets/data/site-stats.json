@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14T07:04:56Z",
-  "total_visits": 6058,
+  "updated_at": "2026-12-15T13:21:05Z",
+  "total_visits": 6147,
   "dataset_downloads": 633,
   "skill_uses": 152,
   "model_downloads": {
@@ -18,11 +18,11 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-14T07:04:56Z",
+    "updatedAt": "2026-12-15T13:21:05Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-14"
+      "endDate": "2026-12-15"
     },
     "countries": [
       {
@@ -33,12 +33,12 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 176
+        "visitors": 178
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 138
+        "visitors": 143
       },
       {
         "country": "Hong Kong",
@@ -226,7 +226,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 116,
+        "visitors": 121,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -242,7 +242,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Shenzhen",
-        "visitors": 27,
+        "visitors": 29,
         "lng": 114.068,
         "lat": 22.546
       },
@@ -415,6 +415,14 @@
         "lat": 30.294
       },
       {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Xiamen",
+        "visitors": 5,
+        "lng": 118.082,
+        "lat": 24.48
+      },
+      {
         "country": "France",
         "countryCode": "FR",
         "city": "Paris",
@@ -501,14 +509,6 @@
         "visitors": 3,
         "lng": 108.929,
         "lat": 34.258
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Xiamen",
-        "visitors": 3,
-        "lng": 118.082,
-        "lat": 24.48
       },
       {
         "country": "China",
