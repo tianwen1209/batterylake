@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T08:05:58Z",
-  "total_visits": 6148,
+  "updated_at": "2026-12-16T23:28:01Z",
+  "total_visits": 6151,
   "dataset_downloads": 633,
   "skill_uses": 152,
   "model_downloads": {
@@ -18,7 +18,7 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-16T08:05:58Z",
+    "updatedAt": "2026-12-16T23:28:01Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
@@ -38,7 +38,7 @@
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 144
+        "visitors": 145
       },
       {
         "country": "Hong Kong",
@@ -226,7 +226,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 122,
+        "visitors": 123,
         "lng": 103.85,
         "lat": 1.29
       },
