@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-16T23:28:01Z",
-  "total_visits": 6151,
-  "dataset_downloads": 633,
+  "updated_at": "2026-12-17T21:21:36Z",
+  "total_visits": 6222,
+  "dataset_downloads": 640,
   "skill_uses": 152,
   "model_downloads": {
     "cnn": 19,
@@ -9,7 +9,7 @@
     "pinn": 1
   },
   "model_runs": {
-    "cnn": 14,
+    "cnn": 15,
     "pinn": 5,
     "linear": 4,
     "lstm": 4,
@@ -18,27 +18,27 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-16T23:28:01Z",
+    "updatedAt": "2026-12-17T21:21:36Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-16"
+      "endDate": "2026-12-17"
     },
     "countries": [
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "visitors": 181
+      },
       {
         "country": "China",
         "countryCode": "CN",
         "visitors": 179
       },
       {
-        "country": "United States",
-        "countryCode": "US",
-        "visitors": 179
-      },
-      {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 145
+        "visitors": 146
       },
       {
         "country": "Hong Kong",
@@ -61,6 +61,11 @@
         "visitors": 9
       },
       {
+        "country": "United Kingdom",
+        "countryCode": "GB",
+        "visitors": 8
+      },
+      {
         "country": "Iran",
         "countryCode": "IR",
         "visitors": 8
@@ -76,8 +81,8 @@
         "visitors": 8
       },
       {
-        "country": "United Kingdom",
-        "countryCode": "GB",
+        "country": "India",
+        "countryCode": "IN",
         "visitors": 7
       },
       {
@@ -98,11 +103,6 @@
       {
         "country": "Germany",
         "countryCode": "DE",
-        "visitors": 5
-      },
-      {
-        "country": "India",
-        "countryCode": "IN",
         "visitors": 5
       },
       {
@@ -226,7 +226,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 123,
+        "visitors": 124,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -649,6 +649,14 @@
       {
         "country": "United States",
         "countryCode": "US",
+        "city": "Arlington",
+        "visitors": 2,
+        "lng": -97.108,
+        "lat": 32.736
+      },
+      {
+        "country": "United States",
+        "countryCode": "US",
         "city": "Indianapolis",
         "visitors": 2,
         "lng": -86.158,
@@ -855,6 +863,14 @@
         "lat": 47.642
       },
       {
+        "country": "United Kingdom",
+        "countryCode": "GB",
+        "city": "Huddersfield",
+        "visitors": 1,
+        "lng": -1.784,
+        "lat": 53.649
+      },
+      {
         "country": "Indonesia",
         "countryCode": "ID",
         "city": "Bandung",
@@ -869,6 +885,22 @@
         "visitors": 1,
         "lng": 76.966,
         "lat": 11.006
+      },
+      {
+        "country": "India",
+        "countryCode": "IN",
+        "city": "Kochi",
+        "visitors": 1,
+        "lng": 76.26,
+        "lat": 9.94
+      },
+      {
+        "country": "Italy",
+        "countryCode": "IT",
+        "city": "Somma Vesuviana",
+        "visitors": 1,
+        "lng": 14.439,
+        "lat": 40.873
       },
       {
         "country": "Japan",
