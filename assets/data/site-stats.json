@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T21:21:36Z",
-  "total_visits": 6222,
-  "dataset_downloads": 640,
-  "skill_uses": 152,
+  "updated_at": "2026-12-18T21:14:13Z",
+  "total_visits": 6466,
+  "dataset_downloads": 646,
+  "skill_uses": 154,
   "model_downloads": {
     "cnn": 19,
     "linear": 5,
@@ -18,17 +18,17 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-17T21:21:36Z",
+    "updatedAt": "2026-12-18T21:14:13Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-17"
+      "endDate": "2026-12-18"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 181
+        "visitors": 183
       },
       {
         "country": "China",
@@ -38,7 +38,7 @@
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 146
+        "visitors": 147
       },
       {
         "country": "Hong Kong",
@@ -106,14 +106,14 @@
         "visitors": 5
       },
       {
-        "country": "South Korea",
-        "countryCode": "KR",
+        "country": "Indonesia",
+        "countryCode": "ID",
         "visitors": 5
       },
       {
-        "country": "Indonesia",
-        "countryCode": "ID",
-        "visitors": 4
+        "country": "South Korea",
+        "countryCode": "KR",
+        "visitors": 5
       },
       {
         "country": "Czechia",
@@ -226,7 +226,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 124,
+        "visitors": 125,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -431,6 +431,14 @@
         "lat": 48.853
       },
       {
+        "country": "Indonesia",
+        "countryCode": "ID",
+        "city": "Jakarta",
+        "visitors": 5,
+        "lng": 106.845,
+        "lat": -6.215
+      },
+      {
         "country": "Canada",
         "countryCode": "CA",
         "city": "Burnaby",
@@ -453,14 +461,6 @@
         "visitors": 4,
         "lng": 113.568,
         "lat": 22.277
-      },
-      {
-        "country": "Indonesia",
-        "countryCode": "ID",
-        "city": "Jakarta",
-        "visitors": 4,
-        "lng": 106.845,
-        "lat": -6.215
       },
       {
         "country": "Netherlands",
@@ -605,6 +605,14 @@
         "visitors": 2,
         "lng": 80.278,
         "lat": 13.088
+      },
+      {
+        "country": "India",
+        "countryCode": "IN",
+        "city": "Kochi",
+        "visitors": 2,
+        "lng": 76.26,
+        "lat": 9.94
       },
       {
         "country": "South Korea",
@@ -885,14 +893,6 @@
         "visitors": 1,
         "lng": 76.966,
         "lat": 11.006
-      },
-      {
-        "country": "India",
-        "countryCode": "IN",
-        "city": "Kochi",
-        "visitors": 1,
-        "lng": 76.26,
-        "lat": 9.94
       },
       {
         "country": "Italy",
