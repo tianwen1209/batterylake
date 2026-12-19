@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T21:14:13Z",
-  "total_visits": 6466,
+  "updated_at": "2026-12-19T20:21:16Z",
+  "total_visits": 6469,
   "dataset_downloads": 646,
   "skill_uses": 154,
   "model_downloads": {
@@ -18,11 +18,11 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-18T21:14:13Z",
+    "updatedAt": "2026-12-19T20:21:16Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-18"
+      "endDate": "2026-12-19"
     },
     "countries": [
       {
@@ -191,6 +191,11 @@
         "visitors": 1
       },
       {
+        "country": "Mexico",
+        "countryCode": "MX",
+        "visitors": 1
+      },
+      {
         "country": "Norway",
         "countryCode": "NO",
         "visitors": 1
@@ -218,6 +223,11 @@
       {
         "country": "Sweden",
         "countryCode": "SE",
+        "visitors": 1
+      },
+      {
+        "country": "South Africa",
+        "countryCode": "ZA",
         "visitors": 1
       }
     ],
@@ -951,6 +961,14 @@
         "lat": 54.689
       },
       {
+        "country": "Mexico",
+        "countryCode": "MX",
+        "city": "Torreon",
+        "visitors": 1,
+        "lng": -103.419,
+        "lat": 25.544
+      },
+      {
         "country": "Malaysia",
         "countryCode": "MY",
         "city": "Johor Bahru",
@@ -1141,6 +1159,14 @@
         "visitors": 1,
         "lng": -77.341,
         "lat": 38.969
+      },
+      {
+        "country": "South Africa",
+        "countryCode": "ZA",
+        "city": "Cape Town",
+        "visitors": 1,
+        "lng": 18.423,
+        "lat": -33.926
       }
     ]
   }
