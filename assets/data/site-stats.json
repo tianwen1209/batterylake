@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T20:21:16Z",
-  "total_visits": 6469,
+  "updated_at": "2026-12-20T20:36:42Z",
+  "total_visits": 6485,
   "dataset_downloads": 646,
   "skill_uses": 154,
   "model_downloads": {
@@ -18,11 +18,11 @@
     "transformer": 1
   },
   "locations": {
-    "updatedAt": "2026-12-19T20:21:16Z",
+    "updatedAt": "2026-12-20T20:36:42Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-19"
+      "endDate": "2026-12-20"
     },
     "countries": [
       {
@@ -33,7 +33,7 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 179
+        "visitors": 181
       },
       {
         "country": "Singapore",
@@ -281,20 +281,20 @@
         "lat": 39.907
       },
       {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Guangzhou",
+        "visitors": 13,
+        "lng": 113.25,
+        "lat": 23.117
+      },
+      {
         "country": "United States",
         "countryCode": "US",
         "city": "San Jose",
         "visitors": 13,
         "lng": -121.895,
         "lat": 37.339
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Guangzhou",
-        "visitors": 12,
-        "lng": 113.25,
-        "lat": 23.117
       },
       {
         "country": "United States",
@@ -467,6 +467,14 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Tianjin",
+        "visitors": 4,
+        "lng": 117.177,
+        "lat": 39.142
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Zhuhai",
         "visitors": 4,
         "lng": 113.568,
@@ -503,14 +511,6 @@
         "visitors": 3,
         "lng": 102.718,
         "lat": 25.039
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Tianjin",
-        "visitors": 3,
-        "lng": 117.177,
-        "lat": 39.142
       },
       {
         "country": "China",
