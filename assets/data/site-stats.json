@@ -1,44 +1,44 @@
 {
-  "updated_at": "2026-12-20T20:36:42Z",
-  "total_visits": 6485,
-  "dataset_downloads": 646,
-  "skill_uses": 154,
+  "updated_at": "2026-12-21T23:40:24Z",
+  "total_visits": 6682,
+  "dataset_downloads": 650,
+  "skill_uses": 165,
   "model_downloads": {
     "cnn": 19,
     "linear": 5,
-    "pinn": 1
+    "pinn": 2
   },
   "model_runs": {
-    "cnn": 15,
+    "cnn": 16,
     "pinn": 5,
     "linear": 4,
     "lstm": 4,
-    "xgboost": 3,
+    "xgboost": 4,
     "baseline-package": 2,
-    "transformer": 1
+    "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-20T20:36:42Z",
+    "updatedAt": "2026-12-21T23:40:24Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-21"
     },
     "countries": [
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "visitors": 185
+      },
       {
         "country": "United States",
         "countryCode": "US",
         "visitors": 183
       },
       {
-        "country": "China",
-        "countryCode": "CN",
-        "visitors": 181
-      },
-      {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 147
+        "visitors": 150
       },
       {
         "country": "Hong Kong",
@@ -66,6 +66,11 @@
         "visitors": 8
       },
       {
+        "country": "India",
+        "countryCode": "IN",
+        "visitors": 8
+      },
+      {
         "country": "Iran",
         "countryCode": "IR",
         "visitors": 8
@@ -76,23 +81,18 @@
         "visitors": 8
       },
       {
+        "country": "Taiwan",
+        "countryCode": "TW",
+        "visitors": 8
+      },
+      {
         "country": "Vietnam",
         "countryCode": "VN",
         "visitors": 8
       },
       {
-        "country": "India",
-        "countryCode": "IN",
-        "visitors": 7
-      },
-      {
         "country": "Italy",
         "countryCode": "IT",
-        "visitors": 7
-      },
-      {
-        "country": "Taiwan",
-        "countryCode": "TW",
         "visitors": 7
       },
       {
@@ -181,6 +181,11 @@
         "visitors": 1
       },
       {
+        "country": "Israel",
+        "countryCode": "IL",
+        "visitors": 1
+      },
+      {
         "country": "Kazakhstan",
         "countryCode": "KZ",
         "visitors": 1
@@ -236,7 +241,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 125,
+        "visitors": 128,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -385,6 +390,14 @@
         "lat": 36.065
       },
       {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Tianjin",
+        "visitors": 6,
+        "lng": 117.177,
+        "lat": 39.142
+      },
+      {
         "country": "United Kingdom",
         "countryCode": "GB",
         "city": "London",
@@ -467,14 +480,6 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "city": "Tianjin",
-        "visitors": 4,
-        "lng": 117.177,
-        "lat": 39.142
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
         "city": "Zhuhai",
         "visitors": 4,
         "lng": 113.568,
@@ -495,6 +500,14 @@
         "visitors": 4,
         "lng": 105.841,
         "lat": 21.024
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Chongqing",
+        "visitors": 3,
+        "lng": 106.558,
+        "lat": 29.56
       },
       {
         "country": "China",
@@ -535,14 +548,6 @@
         "visitors": 3,
         "lng": 14.421,
         "lat": 50.088
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Chongqing",
-        "visitors": 2,
-        "lng": 106.558,
-        "lat": 29.56
       },
       {
         "country": "China",
@@ -895,6 +900,14 @@
         "visitors": 1,
         "lng": 107.607,
         "lat": -6.922
+      },
+      {
+        "country": "India",
+        "countryCode": "IN",
+        "city": "Bengaluru",
+        "visitors": 1,
+        "lng": 77.594,
+        "lat": 12.972
       },
       {
         "country": "India",
