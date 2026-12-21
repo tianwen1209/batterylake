@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="styles/benchmark-results.css?v=real-curves-1">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-1">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
+<link rel="stylesheet" href="styles/quality.css?v=6">
 <link rel="stylesheet" href="styles/studio-calibration-map.css?v=18">
 </head>
 <body>
@@ -1421,180 +1422,54 @@ bash run_benchmark.sh</pre>
   <div class="page" id="page-quality">
     <div class="page-header quality-page-hero visual-page-hero">
       <div class="page-title">Quality Assessment</div>
-      <div class="page-desc">Every dataset in BatteryLake is evaluated across four key quality dimensions to ensure scientific reliability. Assessments include physical plausibility checks and detailed JSON diagnostic reports.</div>
+      <div class="page-desc">Evaluate battery data quality, identify potential issues, and download a diagnostic report.</div>
       <img class="quality-hero-art visual-page-hero-art" src="assets/images/quality-assessment-transparent.png?v=1" alt="" aria-hidden="true">
     </div>
 
-    <section class="qa-upload-panel reveal">
-      <div class="qa-dataset-picker">
-        <label for="qaReportSelect">Dataset</label>
-        <select id="qaReportSelect" onchange="qaSelectCatalogReport(this.value)">
-          <option value="">Choose a dataset…</option>
-        </select>
+    <div class="qr-panel qr-picker">
+      <label for="qaReportSelect">Dataset</label>
+      <div class="qr-search">
+        <input id="qaReportSelect" type="search" role="combobox" aria-expanded="false" aria-controls="qaChoices" aria-autocomplete="list" autocomplete="off" placeholder="Search or select a dataset…">
+        <div role="listbox" aria-label="Datasets" id="qaChoices" hidden></div>
       </div>
-      <button class="prep-btn" id="qaRunBtn" type="button" onclick="runQualityAssessment()" disabled>Run Assessment</button>
-    </section>
+    </div>
+    <div id="qaNotice" role="status"></div>
 
-    <!-- Retired dataset upload + sample CSV assessment (replaced by the dataset picker); kept commented for reference.
-    <section class="qa-upload-panel reveal">
-      <label class="drop-zone qa-drop-zone" id="qaDropZone" for="qaFileInput">
-        <input id="qaFileInput" type="file" accept=".csv,.json,.parquet,.h5,.hdf5,.txt" hidden onchange="handleQualityFileInput(event)">
-        <span class="drop-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span>
-        <span class="drop-title">Upload a dataset to assess</span>
-      </label>
-      <div class="qa-upload-actions">
-        <div class="prep-selected-files" id="qaSelectedFile">No file selected.</div>
-        <button class="prep-btn" id="qaRunBtn" type="button" onclick="runQualityAssessment()" disabled>Run Assessment</button>
-      </div>
-    </section>
-
-    <section class="qa-try reveal" id="qaTryPanel">
-      <div class="qa-try-head">
-        <div class="qa-try-picker">
-          <label for="qaReportSelect">Precomputed catalog report</label>
-          <select id="qaReportSelect" onchange="qaSelectCatalogReport(this.value)">
-            <option value="">Choose a dataset…</option>
-          </select>
-        </div>
-        <div class="qa-try-samples">
-          <span class="qa-try-samples-label">Sample CSVs to try uploading</span>
-          <div class="qa-try-links" id="qaSampleGrid"><span class="qa-try-empty">Loading…</span></div>
-        </div>
-      </div>
-    </section>
-    -->
-
-    <section class="qa-results qa-is-example" id="qaResults">
-      <div class="qa-results-bar reveal" id="qaResultsBar">
-        <div class="qa-results-info">
-          <span class="qa-example-badge" id="qaExampleBadge">Example Result</span>
-          <span class="qa-results-file" id="qaResultsFile">dataset_03_quality_assesment.json</span>
-          <span class="qa-results-sep">&middot;</span>
-          <span class="qa-results-time" id="qaResultsTime">Assessed 14:32</span>
-          <span class="qa-results-sep">&middot;</span>
-          <span class="qa-results-source" id="qaResultsSource">example values</span>
-          <span class="qa-chip" id="qaGateChip">Ready</span>
-          <span class="qa-chip warn" id="qaGateWarnChip">1 warning</span>
+    <section id="qaResults" hidden>
+      <div class="qr-panel">
+        <header class="qr-head">
+          <div>
+            <h2 id="qaResultsFile"></h2>
+            <div id="qaResultsSource"></div>
+          </div>
+          <button class="qr-action" id="qaDownloadBtn" onclick="downloadQualityReport()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Download Report
+          </button>
+        </header>
+        <div class="qr-scores">
+          <div class="qr-total">
+            <h3>Overall Score <button type="button" class="qr-info" aria-label="Overall score formula" aria-describedby="qr-average">i</button><span role="tooltip" id="qr-average">Each dimension contributes 25% of the overall score.</span></h3>
+            <div id="qaOverallRing"><strong id="qaOverallScore"></strong></div>
+            <span id="qaOverallGateChip"></span>
+          </div>
+          <div id="qaDimensions"></div>
         </div>
       </div>
 
-      <div class="qa-score-row">
-        <div class="quality-card qc-completeness reveal" data-dim="completeness" style="--d:0ms" data-code="QC-01">
-          <div class="qc-top">
-            <img class="qc-icon" src="assets/logos/quality/completeness.svg" width="50" height="50" alt="">
-            <div class="qc-score">0.97</div>
-          </div>
-          <div class="qc-label">Completeness</div>
-          <div class="qa-progress" style="--score:97%;"><span></span></div>
-          <div class="qa-card-foot"><span>Missing channels</span><span>2.1%</span></div>
-        </div>
-        <div class="quality-card qc-consistency reveal" data-dim="consistency" style="--d:90ms" data-code="QC-02">
-          <div class="qc-top">
-            <img class="qc-icon" src="assets/logos/quality/consistency.svg" width="50" height="50" alt="">
-            <div class="qc-score">0.95</div>
-          </div>
-          <div class="qc-label">Consistency</div>
-          <div class="qa-progress" style="--score:95%;"><span></span></div>
-          <div class="qa-card-foot"><span>Sequence issues</span><span>3 flags</span></div>
-        </div>
-        <div class="quality-card qc-accuracy reveal" data-dim="accuracy" style="--d:180ms" data-code="QC-03">
-          <div class="qc-top">
-            <img class="qc-icon" src="assets/logos/quality/accuracy.svg" width="50" height="50" alt="">
-            <div class="qc-score">0.92</div>
-          </div>
-          <div class="qc-label">Accuracy</div>
-          <div class="qa-progress" style="--score:92%;"><span></span></div>
-          <div class="qa-card-foot"><span>Physical checks</span><span>5 / 6 pass</span></div>
-        </div>
-        <div class="quality-card qc-validity reveal" data-dim="validity" style="--d:270ms" data-code="QC-04">
-          <div class="qc-top">
-            <img class="qc-icon" src="assets/logos/quality/validity.svg" width="50" height="50" alt="">
-            <div class="qc-score">1.00</div>
-          </div>
-          <div class="qc-label">Validity</div>
-          <div class="qa-progress" style="--score:100%;"><span></span></div>
-          <div class="qa-card-foot"><span>Schema errors</span><span>0</span></div>
-        </div>
-        <div class="quality-card qc-overall reveal" data-dim="overall" style="--d:360ms" data-code="QA-00">
-          <div class="qc-overall-ring" style="--pct:96" id="qaOverallRing">
-            <div class="qc-overall-ring-center"><strong id="qaOverallScore">0.96</strong></div>
-          </div>
-          <div class="qc-overall-meta">
-            <div class="qc-label">Overall Score</div>
-            <div class="qa-chip-row">
-              <span class="qa-chip" id="qaOverallGateChip">Ready</span>
-              <span class="qa-chip warn" id="qaOverallWarnChip">1 warning</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <section class="qr-panel">
+        <header class="qr-head"><h2>Data Quality Checks</h2><div id="qaDiagBadge"></div></header>
+        <div id="qaDiagList"></div>
+      </section>
 
-      <div class="qa-workbench">
-        <section class="diag-section reveal">
-          <div class="diag-head">
-            <div>
-              <div class="diag-title">Physical Plausibility Checks</div>
-              <div class="diag-sub">High-signal checks that determine whether a dataset can safely enter preprocessing and benchmark training.</div>
-            </div>
-            <span class="diag-badge" id="qaDiagBadge">5 passed - 1 warning</span>
-          </div>
-          <ul class="diag-list" id="qaDiagList">
-            <li class="diag-item pass reveal" style="--d:0ms">
-              <div class="diag-icon pass"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
-              <div><div class="diag-name">Voltage Range Validation</div><div class="diag-detail">All cell voltages within 2.0V-4.5V nominal operating range for the stated chemistry.</div></div>
-            </li>
-            <li class="diag-item pass reveal" style="--d:70ms">
-              <div class="diag-icon pass"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
-              <div><div class="diag-name">Energy Balance Check</div><div class="diag-detail">Charge/discharge energy integral consistency; coulombic efficiency remains within 95-105% per cycle.</div></div>
-            </li>
-            <li class="diag-item pass reveal" style="--d:140ms">
-              <div class="diag-icon pass"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
-              <div><div class="diag-name">Capacity Monotonicity</div><div class="diag-detail">Degradation trajectory follows expected non-increasing trend with allowable recovery windows.</div></div>
-            </li>
-            <li class="diag-item warn reveal" style="--d:210ms">
-              <div class="diag-icon warn"><svg fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M12 7v6"/><path d="M12 17h.01"/><path d="M10.3 4.6h3.4L21 19H3z"/></svg></div>
-              <div><div class="diag-name">Temperature Consistency</div><div class="diag-detail">Cell surface temperature must remain within 5°C of stated test condition; one dataset needs review.</div></div>
-            </li>
-            <li class="diag-item pass reveal" style="--d:280ms">
-              <div class="diag-icon pass"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
-              <div><div class="diag-name">Timestamp Integrity</div><div class="diag-detail">Monotonically increasing timestamps with no negative intervals or unreasonable gaps above 24h.</div></div>
-            </li>
-            <li class="diag-item pass reveal" style="--d:350ms">
-              <div class="diag-icon pass"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
-              <div><div class="diag-name">Current Direction Consistency</div><div class="diag-detail">Charge and discharge current signs follow one convention throughout the dataset.</div></div>
-            </li>
-          </ul>
-        </section>
-
-        <section class="qa-json-card reveal" style="--d:120ms">
-          <div class="qa-json-head">
-            <div class="qa-json-head-left">
-              <div class="qa-json-title">Diagnostic Output</div>
-              <span class="qa-json-pill">quality_report.json</span>
-            </div>
-            <button class="prep-btn" id="qaDownloadBtn" type="button" onclick="downloadQualityReport()">
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:5px;"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>Download Report
-            </button>
-          </div>
-          <pre class="qa-code" id="qaCode">{
-  <span class="k">"dataset_id"</span>: "dataset_03",
-  <span class="k">"quality_score"</span>: {
-    <span class="qa-line" data-dim="completeness"><span class="k">"completeness"</span>: <span class="n">0.97</span></span>,
-    <span class="qa-line" data-dim="consistency"><span class="k">"consistency"</span>: <span class="n">0.95</span></span>,
-    <span class="qa-line" data-dim="accuracy"><span class="k">"accuracy"</span>: <span class="n">0.92</span></span>,
-    <span class="qa-line" data-dim="validity"><span class="k">"validity"</span>: <span class="n">1.00</span></span>
-  },
-  <span class="k">"overall"</span>: <span class="n">0.96</span>,
-  <span class="k">"gate"</span>: "ready_with_warning",
-  <span class="k">"checks"</span>: [
-    { <span class="k">"name"</span>: "voltage_range", <span class="k">"passed"</span>: true },
-    { <span class="k">"name"</span>: "temperature_consistency", <span class="k">"status"</span>: <span class="w">"review"</span> },
-    { <span class="k">"name"</span>: "capacity_mono", <span class="k">"passed"</span>: true }
-  ],
-  <span class="k">"generated_at"</span>: "2026-04-28T12:00:00Z"
-}</pre>
-        </section>
-      </div>
+      <section class="qr-panel">
+        <header class="qr-head"><h2>Diagnostic Report</h2><button class="qr-action" onclick="downloadQualityReport()">Download JSON</button></header>
+        <details class="qr-preview">
+          <summary>View JSON preview</summary>
+          <button class="qr-action" id="qaCopy">Copy JSON</button>
+          <pre id="qaCode" tabindex="0"></pre>
+        </details>
+      </section>
     </section>
   </div>
 
@@ -2141,7 +2016,7 @@ for dataset in resp.json()["items"]:
 <script src="js/quality-engine.js"></script>
 <script src="js/dataset-metadata.js?v=catalog-redesign-4"></script>
 <script src="js/datasets-page.js?v=catalog-redesign-12"></script>
-<script src="js/main.js?v=kdd2027-batterytwin-1"></script>
+<script src="js/main.js?v=quality-report-5"></script>
 <script src="js/digital-twin.js?v=studio-workflow-31"></script>
 <script src="js/benchmark-results.js?v=real-curves-1"></script>
 <script src="js/preprocessing.js"></script>

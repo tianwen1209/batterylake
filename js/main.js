@@ -6055,37 +6055,9 @@ mlInit();
 /* ══════════════════════════════════════════════════════════════
    QUALITY ASSESSMENT PAGE
    ══════════════════════════════════════════════════════════════ */
-const QA_CHECK_DEFS = [
-  { key: 'voltage_range', name: 'Voltage Range Validation', detail: 'All cell voltages within 2.0V-4.5V nominal operating range for the stated chemistry.' },
-  { key: 'energy_balance', name: 'Energy Balance Check', detail: 'Charge/discharge energy integral consistency; coulombic efficiency remains within 95-105% per cycle.' },
-  { key: 'capacity_mono', name: 'Capacity Monotonicity', detail: 'Degradation trajectory follows expected non-increasing trend with allowable recovery windows.' },
-  { key: 'temperature_consistency', name: 'Temperature Consistency', detail: 'Cell surface temperature must remain within 5°C of stated test condition.' },
-  { key: 'timestamp_integrity', name: 'Timestamp Integrity', detail: 'Monotonically increasing timestamps with no negative intervals or unreasonable gaps above 24h.' },
-  { key: 'current_direction', name: 'Current Direction Consistency', detail: 'Charge and discharge current signs follow one convention throughout the dataset.' }
-];
-
-const QA_DEFAULT_REPORT = {
-  dataset_id: 'dataset_03',
-  file_name: 'dataset_03_quality_assesment.json',
-  quality_score: { completeness: 0.97, consistency: 0.95, accuracy: 0.92, validity: 1.00 },
-  overall: 0.96,
-  gate: 'ready_with_warning',
-  checks_detail: QA_CHECK_DEFS.map(def => ({ ...def, status: def.key === 'temperature_consistency' ? 'warn' : 'pass' })),
-  checks: [
-    { name: 'voltage_range', passed: true },
-    { name: 'temperature_consistency', status: 'review' },
-    { name: 'capacity_mono', passed: true }
-  ],
-  warn_count: 1,
-  generated_at: '2026-04-28T12:00:00Z'
-};
-
-// let qaSelectedFile = null;   // retired upload flow, see the commented block below
-let qaLastReport = QA_DEFAULT_REPORT;
-let qaActiveDatasetId = null;
-let qaPageInitialized = false;
-let qaHasAssessed = false;
-const QA_LANDING_EXAMPLE_ID = 'dataset_21';   // real precomputed report shown before the user uploads anything
+const QA_DEFAULT_ID = 'dataset_21';
+let qaLastReport = null;
+let qaRequest = 0;
 window.__qaModuleReady = true;
 
 /* ── Dataset picker: every visible catalog dataset. Run Assessment loads its precomputed
@@ -6111,245 +6083,95 @@ async function qaLoadReportIndex() {
   return index;
 }
 
-function qaUpdateRunButton() {
-  const select = document.getElementById('qaReportSelect');
-  const runBtn = document.getElementById('qaRunBtn');
-  if (runBtn && runBtn.textContent === 'Run Assessment') runBtn.disabled = !(select && select.value);
+const qaInput = document.getElementById('qaReportSelect');
+const qaChoices = document.getElementById('qaChoices');
+const qaNotice = document.getElementById('qaNotice');
+let qaRows = [];
+let qaChoice = -1;
+
+function qaCloseChoices() {
+  qaChoice = -1;
+  qaChoices.hidden = true;
+  qaInput.setAttribute('aria-expanded', 'false');
+  qaInput.removeAttribute('aria-activedescendant');
 }
 
-/** Rebuilt on every visit so a GitHub catalog sync is picked up; keeps the current choice. */
-async function qaRenderDatasetSelect(selectedId) {
-  const select = document.getElementById('qaReportSelect');
-  if (!select) return;
-  const index = await qaLoadReportIndex();
-  const keep = selectedId || select.value;
-  const rows = getCatalogDatasets().slice().sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-  select.innerHTML = '<option value="">Choose a dataset…</option>' + rows.map(d => {
-    const entry = index.get(d.id);
-    const tail = entry
-      ? ' · ' + Number(entry.overall).toFixed(2) + (entry.warn_count ? ' · ' + entry.warn_count + ' warn' : '')
-      : ' · no report yet';
-    return `<option value="${esc(d.id)}">${esc(d.id + ' · ' + d.name + tail)}</option>`;
-  }).join('');
-  select.value = rows.some(d => d.id === keep) ? keep : '';
-  qaUpdateRunButton();
+async function qaChoose(row, updateHash = true) {
+  const request = ++qaRequest;
+  qaCloseChoices();
+  qaInput.defaultValue = qaInput.value = row.id + ' · ' + row.name;
+  qaInput.setSelectionRange(0, 0);
+  if (updateHash) history.replaceState(null, '', '#quality-' + row.id);
+  document.getElementById('qaResults').hidden = true;
+  qaLastReport = null;
+  qaNotice.textContent = 'Loading report…';
+  const report = qaReportIndex && !qaReportIndex.has(row.id) ? null : await loadQualityReport(row.id);
+  if (request !== qaRequest) return null;
+  qaNotice.textContent = report ? '' : 'No report available yet for ' + row.id + '.';
+  if (report) {
+    qaLastReport = report;
+    renderQualityResults(report);
+  }
+  return report;
 }
 
-function qaSelectCatalogReport() {
-  qaUpdateRunButton();
+function qaFilterChoices() {
+  qaCloseChoices();
+  const term = qaInput.value === qaInput.defaultValue ? '' : qaInput.value.trim().toLowerCase();
+  const matches = qaRows.filter(row => (row.id + ' ' + row.name).toLowerCase().includes(term));
+  qaChoices.innerHTML = matches.map(row => {
+    const missing = qaReportIndex && !qaReportIndex.has(row.id);
+    return `<div role="option" id="qr-${esc(row.id)}" data-id="${esc(row.id)}"><small>${esc(row.id)}</small> ${esc(row.name)}${missing ? ' · No report yet' : ''}</div>`;
+  }).join('') || '<div role="presentation">No matching datasets</div>';
+  qaChoices.hidden = false;
+  qaChoices.scrollTop = 0;
+  qaInput.setAttribute('aria-expanded', 'true');
 }
-window.qaSelectCatalogReport = qaSelectCatalogReport;
 
-/* Retired dataset upload + sample CSV assessment (replaced by the dataset picker); kept commented for reference. */
-// function updateQualitySelectedFile() {
-//   const note = document.getElementById('qaSelectedFile');
-//   const runBtn = document.getElementById('qaRunBtn');
-//   const dropZone = document.getElementById('qaDropZone');
-//   const dropTitle = dropZone?.querySelector('.drop-title');
-//   if (qaSelectedFile) {
-//     const sizeKb = (qaSelectedFile.size / 1024).toFixed(1);
-//     if (note) {
-//       note.textContent = `${qaSelectedFile.name} · ${sizeKb} KB`;
-//       note.classList.add('has-files');
-//     }
-//     if (dropTitle) dropTitle.textContent = qaSelectedFile.name;
-//     if (runBtn) runBtn.disabled = false;
-//     if (dropZone) dropZone.classList.add('has-files');
-//   } else {
-//     if (note) { note.textContent = 'No file selected.'; note.classList.remove('has-files'); }
-//     if (dropTitle) dropTitle.textContent = 'Upload a dataset to assess';
-//     if (runBtn) runBtn.disabled = true;
-//     if (dropZone) dropZone.classList.remove('has-files');
-//   }
-// }
-//
-// function handleQualityFileInput(event) {
-//   const file = event?.target?.files?.[0];
-//   if (!file) return;
-//   qaSelectedFile = file;
-//   updateQualitySelectedFile();
-// }
-//
-// const qaDropZoneEl = document.getElementById('qaDropZone');
-// if (qaDropZoneEl) {
-//   ['dragenter', 'dragover'].forEach(type => {
-//     qaDropZoneEl.addEventListener(type, event => {
-//       event.preventDefault();
-//       event.stopPropagation();
-//       qaDropZoneEl.classList.add('dragging');
-//     });
-//   });
-//   ['dragleave', 'drop'].forEach(type => {
-//     qaDropZoneEl.addEventListener(type, event => {
-//       event.preventDefault();
-//       event.stopPropagation();
-//       if (type === 'dragleave' && qaDropZoneEl.contains(event.relatedTarget)) return;
-//       qaDropZoneEl.classList.remove('dragging');
-//     });
-//   });
-//   qaDropZoneEl.addEventListener('drop', event => {
-//     const file = Array.from(event.dataTransfer?.files || [])[0];
-//     if (!file) { showToast('No file was dropped.', 'error'); return; }
-//     qaSelectedFile = file;
-//     updateQualitySelectedFile();
-//   });
-// }
-//
-// /* ── Real assessment paths (no synthetic scores) ──
-//    1. precomputed quality_reports/<id>_quality_report.json for catalog datasets
-//    2. browser engine (js/quality-engine.js) for CSV / TSV / TXT / JSON uploads
-//    3. local backend POST /api/quality (python app.py) for Parquet / HDF5      */
-// const QA_BROWSER_EXTENSIONS = new Set(['csv', 'tsv', 'txt', 'json']);
-// const QA_MAX_BROWSER_ROWS = 250000;
-//
-// function qaFileExtension(file) {
-//   return String(file && file.name || '').split('.').pop().toLowerCase();
-// }
-//
-// function qaParseDelimited(file) {
-//   return new Promise((resolve, reject) => {
-//     if (!window.Papa || typeof Papa.parse !== 'function') { reject(new Error('CSV parser unavailable.')); return; }
-//     Papa.parse(file, {
-//       header: true,
-//       dynamicTyping: true,
-//       skipEmptyLines: 'greedy',
-//       preview: QA_MAX_BROWSER_ROWS,
-//       transformHeader: h => String(h || '').trim(),
-//       complete: result => resolve({ rows: result.data || [], columns: (result.meta && result.meta.fields) || [] }),
-//       error: err => reject(err instanceof Error ? err : new Error(String(err && err.message || err)))
-//     });
-//   });
-// }
-//
-// async function qaParseJson(file) {
-//   const text = await file.text();
-//   let parsed = JSON.parse(text);
-//   if (parsed && !Array.isArray(parsed)) {
-//     // Accept {records:[...]} / {data:[...]} / {rows:[...]} or a column-oriented object.
-//     const key = ['records', 'data', 'rows', 'timeseries', 'cycles'].find(k => Array.isArray(parsed[k]));
-//     if (key) parsed = parsed[key];
-//     else if (Object.values(parsed).every(v => Array.isArray(v))) {
-//       const cols = Object.keys(parsed);
-//       const n = Math.max(...cols.map(c => parsed[c].length));
-//       parsed = Array.from({ length: n }, (_, i) => Object.fromEntries(cols.map(c => [c, parsed[c][i]])));
-//     }
-//   }
-//   if (!Array.isArray(parsed)) throw new Error('JSON must be an array of records or a column-oriented object.');
-//   const rows = parsed.slice(0, QA_MAX_BROWSER_ROWS).filter(r => r && typeof r === 'object');
-//   const columns = Array.from(rows.reduce((set, r) => { Object.keys(r).forEach(k => set.add(k)); return set; }, new Set()));
-//   return { rows, columns };
-// }
-//
-// async function assessQualityInBrowser(file, datasetId) {
-//   if (!window.BatteryLakeQuality) throw new Error('Quality engine not loaded.');
-//   const ext = qaFileExtension(file);
-//   const parsed = ext === 'json' ? await qaParseJson(file) : await qaParseDelimited(file);
-//   if (!parsed.rows.length) throw new Error('No data rows were found in ' + file.name + '.');
-//   const match = DATASETS.find(d => d.id === datasetId || d.ref_name === datasetId);
-//   const chemMatch = match && match.chemistry ? String(match.chemistry).toUpperCase().match(/^(NMC811|LFP|LCO|NCA|NMC)/) : null;
-//   const chemistry = chemMatch ? chemMatch[1] : null;
-//   return window.BatteryLakeQuality.assessRows(parsed.rows, { datasetId, fileName: file.name, chemistry, columns: parsed.columns });
-// }
-//
-// /* ── "Try it with real data": sample excerpts + precomputed report picker ── */
-// const QA_SAMPLES_URL = 'assets/examples/quality/samples.json';
-// let qaSamplesLoaded = false;
-//
-// async function qaLoadSamples() {
-//   if (qaSamplesLoaded) return;
-//   qaSamplesLoaded = true;
-//   const grid = document.getElementById('qaSampleGrid');
-//   if (!grid) return;
-//   try {
-//     const res = await fetch(QA_SAMPLES_URL, { cache: 'no-store' });
-//     if (!res.ok) throw new Error('HTTP ' + res.status);
-//     const samples = await res.json();
-//     if (!Array.isArray(samples) || !samples.length) throw new Error('empty');
-//     grid.innerHTML = samples.map((smp, i) => `
-//       <span class="qa-try-link" title="${esc(smp.note || '')}">
-//         <a href="assets/examples/quality/${esc(smp.file)}" download>${esc(smp.dataset_id)} · ${esc(smp.chemistry || '—')} · ${Number(smp.rows).toLocaleString('en-US')} rows</a>
-//         <button type="button" onclick="qaRunSample(${i})" title="Assess this sample in your browser">Assess</button>
-//       </span>`).join('');
-//     grid.dataset.samples = JSON.stringify(samples);
-//   } catch (err) {
-//     grid.innerHTML = '<div class="qa-try-empty">Sample excerpts are not available (' + esc(err.message || 'load failed') + ').</div>';
-//   }
-// }
-//
-// async function qaRunSample(index) {
-//   const grid = document.getElementById('qaSampleGrid');
-//   let samples = [];
-//   try { samples = JSON.parse(grid.dataset.samples || '[]'); } catch (_) { samples = []; }
-//   const smp = samples[index];
-//   if (!smp) return;
-//   const card = grid.querySelectorAll('.qa-try-link')[index];
-//   if (card) card.classList.add('is-running');
-//   try {
-//     const res = await fetch('assets/examples/quality/' + smp.file, { cache: 'force-cache' });
-//     if (!res.ok) throw new Error('HTTP ' + res.status);
-//     const blob = await res.blob();
-//     qaSelectedFile = new File([blob], smp.file, { type: 'text/csv' });
-//     updateQualitySelectedFile();
-//     runQualityAssessment();
-//   } catch (err) {
-//     showToast('Could not load sample: ' + (err.message || err), 'error');
-//   } finally {
-//     if (card) card.classList.remove('is-running');
-//   }
-// }
-//
-// async function qaLoadReportIndex() {
-//   const select = document.getElementById('qaReportSelect');
-//   if (!select || select.dataset.loaded) return;
-//   select.dataset.loaded = '1';
-//   try {
-//     const res = await fetch('quality_reports/index.json', { cache: 'no-store' });
-//     if (!res.ok) throw new Error('HTTP ' + res.status);
-//     const index = await res.json();
-//     const rows = (Array.isArray(index) ? index : []).map(entry => {
-//       const id = entry.catalog_id || entry.dataset_id;
-//       const d = DATASETS.find(x => x.id === id || x.ref_name === entry.dataset_id);
-//       return { id, label: (d ? d.name : entry.dataset_id), overall: entry.overall, warn: entry.warn_count };
-//     }).filter(r => r.id).sort((a, b) => a.id.localeCompare(b.id));
-//     rows.forEach(r => {
-//       const opt = document.createElement('option');
-//       opt.value = r.id;
-//       opt.textContent = `${r.id} · ${r.label} · ${Number(r.overall).toFixed(2)}${r.warn ? ' · ' + r.warn + ' warn' : ''}`;
-//       select.appendChild(opt);
-//     });
-//     if (!rows.length) select.innerHTML = '<option value="">No precomputed reports yet</option>';
-//   } catch (err) {
-//     select.innerHTML = '<option value="">Reports unavailable</option>';
-//   }
-// }
-//
-// function qaSelectCatalogReport(id) {
-//   if (!id) return;
-//   void showDatasetQuality(id);
-// }
-// window.qaRunSample = qaRunSample;
-// window.qaSelectCatalogReport = qaSelectCatalogReport;
-//
-// async function assessQualityOnBackend(file, datasetId) {
-//   const form = new FormData();
-//   form.append('file', file, file.name);
-//   const endpoints = ['/api/quality', 'http://127.0.0.1:8000/api/quality', 'http://localhost:8000/api/quality'];
-//   let lastError = null;
-//   for (const endpoint of endpoints) {
-//     try {
-//       const res = await fetch(endpoint, { method: 'POST', body: form });
-//       const text = await res.text();
-//       let data = {};
-//       try { data = text ? JSON.parse(text) : {}; } catch (_) { data = {}; }
-//       if (!res.ok || !data.quality_score) throw new Error(data.error || ('Quality backend returned ' + res.status));
-//       if (datasetId) data.dataset_id = data.dataset_id || datasetId;
-//       return data;
-//     } catch (err) {
-//       lastError = err;
-//     }
-//   }
-//   throw lastError || new Error('Quality backend unavailable.');
-// }
+qaInput.addEventListener('focus', () => {
+  qaInput.select();
+  qaFilterChoices();
+});
+qaInput.addEventListener('click', () => {
+  if (qaInput.value === qaInput.defaultValue) qaInput.select();
+  if (qaChoices.hidden) qaFilterChoices();
+});
+qaInput.addEventListener('blur', () => {
+  qaCloseChoices();
+  qaInput.value = qaInput.defaultValue;
+});
+qaInput.addEventListener('input', () => {
+  qaFilterChoices();
+});
+qaChoices.addEventListener('mousedown', event => event.preventDefault());
+qaChoices.addEventListener('click', event => {
+  const id = event.target.closest('[data-id]')?.dataset.id;
+  if (id) qaChoose(qaRows.find(row => row.id === id));
+});
+qaInput.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    qaInput.value = qaInput.defaultValue;
+    event.preventDefault();
+    qaCloseChoices();
+    return;
+  }
+  if (event.key === 'Enter' && !qaChoices.hidden) {
+    event.preventDefault();
+    if (qaInput.value === qaInput.defaultValue && qaChoice < 0) qaCloseChoices();
+    else qaChoices.querySelectorAll('[role=option]')[Math.max(0, qaChoice)]?.click();
+  }
+  if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+  event.preventDefault();
+  if (qaChoices.hidden) qaFilterChoices();
+  const items = qaChoices.querySelectorAll('[role=option]');
+  if (!items.length) return;
+  items[qaChoice]?.setAttribute('aria-selected', 'false');
+  qaChoice = event.key === 'ArrowDown' ? Math.min(qaChoice + 1, items.length - 1) : Math.max(0, qaChoice - 1);
+  const active = items[qaChoice];
+  active.setAttribute('aria-selected', 'true');
+  qaInput.setAttribute('aria-activedescendant', active.id);
+  active.scrollIntoView({block: 'nearest'});
+});
 
 function qaDiagIcon(status) {
   return status === 'pass'
@@ -6363,243 +6185,89 @@ function qaGateLabel(report) {
   return 'Ready with warning';
 }
 
-/** Human description of where a report came from (precomputed sample / browser / backend). */
-function qaSourceLabel(report, isExample) {
-  if (isExample && !report.source) return 'example values';
-  if (isExample) return 'example · ' + qaSourceLabel(report, false).replace(/<[^>]+>/g, '');
-  const m = report.metrics || {};
-  const rows = Number(m.n_rows || report.n_rows || 0);
-  const cells = Number(m.n_cells || 0);
-  const bits = [];
-  if (rows) bits.push(rows.toLocaleString('en-US') + ' rows');
-  if (cells > 1) bits.push(cells + ' cells');
-  if (report.source === 'browser') return '<strong>Analysed in your browser</strong>' + (bits.length ? ' · ' + bits.join(' · ') : '');
-  if (report.source === 'canonical_v2_sample') {
-    const smp = report.sample || {};
-    const shards = smp.shards_used && smp.shards_total ? smp.shards_used + '/' + smp.shards_total + ' shards' : '';
-    return '<strong>Precomputed from canonical v2 time series</strong>' + (bits.length ? ' · ' + bits.join(' · ') : '') + (shards ? ' · ' + shards : '');
+function qaRenderChecks(checks) {
+  const groups = {warn: [], pass: [], skip: []};
+  for (const check of checks) {
+    const status = check.score === null || /skipped/i.test(check.note) ? 'skip' : check.status;
+    groups[status].push(check);
   }
-  if (report.source === 'python') return '<strong>Analysed by local backend</strong>' + (bits.length ? ' · ' + bits.join(' · ') : '');
-  return '<strong>Precomputed report</strong>' + (bits.length ? ' · ' + bits.join(' · ') : '');
+  const counts = [groups.pass.length + ' passed'];
+  if (groups.warn.length) counts.push(groups.warn.length + (groups.warn.length === 1 ? ' warning' : ' warnings'));
+  if (groups.skip.length) counts.push(groups.skip.length + ' skipped');
+  document.getElementById('qaDiagBadge').textContent = counts.join('  ·  ');
+  const labels = {warn: 'Warning', pass: 'Passed', skip: 'Skipped'};
+  document.getElementById('qaDiagList').innerHTML = Object.entries(groups).map(([status, rows]) =>
+    rows.map(c => {
+      const note = status === 'skip' ? 'Channel unavailable' : (c.note || '—')
+        .replaceAll('+/-', '±').replace(/(\d)C\b/g, '$1°C').replace(/(\d)V\b/g, '$1 V')
+        .replace(/(\d)-(\d)/g, '$1–$2').replaceAll('(s)', 's')
+        .replace(/^(.*?) of (.*?) cycles CE in (.*)$/, '$1 of $2 cycles within $3 efficiency')
+        .replace(/^charge (.*?) \/ discharge (.*?) of non-zero samples$/, '$1 charge · $2 discharge');
+      const icon = status === 'skip' ? '–' : qaDiagIcon(status);
+      const name = c.name.replace(/ (Validation|Check)$/, '');
+      return `<div class="qr-check ${status}">
+        <strong>${esc(name)}</strong><span>${esc(note)}</span>
+        <b>${icon}${labels[status]}</b>
+      </div>`;
+    }).join('')
+  ).join('');
 }
 
-function setQualityExampleMode(isExample) {
-  const results = document.getElementById('qaResults');
-  if (results) results.classList.toggle('qa-is-example', !!isExample);
+// Touch browsers may leave tapped buttons unfocused.
+document.getElementById('qaResults').addEventListener('click', event => {
+  const info = event.target.closest('.qr-info');
+  if (info) info.focus({ preventScroll: true });
+});
 
-  let badge = document.getElementById('qaExampleBadge');
-  if (!badge && results) {
-    badge = document.createElement('span');
-    badge.id = 'qaExampleBadge';
-    badge.className = 'qa-example-badge';
-    badge.textContent = 'Example Data';
-    const info = document.querySelector('#qaResultsBar .qa-results-info');
-    if (info) info.insertAdjacentElement('afterbegin', badge);
-    else results.insertAdjacentElement('afterbegin', badge);
-  }
-  if (!badge) return;
-
-  if (isExample) {
-    badge.hidden = false;
-    badge.removeAttribute('hidden');
-    badge.style.display = '';
-  } else {
-    badge.hidden = true;
-    badge.setAttribute('hidden', '');
-    badge.style.display = 'none';
-  }
+function renderQualityResults(report) {
+  const {metrics: m, sample, quality_score: scores} = report;
+  document.getElementById('qaResultsFile').textContent = qaRows.find(row => row.id === report.dataset_id || row.ref_name === report.dataset_id)?.name || report.dataset_id;
+  document.getElementById('qaResults').hidden = false;
+  const tags = [
+    m && m.n_rows.toLocaleString('en-US') + ' records',
+    m && m.n_cells + (m.n_cells === 1 ? ' cell' : ' cells'),
+    sample && `Sampled from ${sample.shards_used} of ${sample.shards_total} files`
+  ];
+  document.getElementById('qaResultsSource').innerHTML = tags.filter(Boolean)
+    .map(tag => `<span>${esc(tag)}</span>`).join('');
+  document.getElementById('qaOverallRing').style.setProperty('--score', report.overall * 100 + '%');
+  document.getElementById('qaOverallScore').textContent = report.overall.toFixed(2);
+  const gate = document.getElementById('qaOverallGateChip');
+  gate.textContent = qaGateLabel(report) + (report.gate === 'ready_with_warning' && report.warn_count > 1 ? 's' : '');
+  gate.className = report.gate;
+  const dimensions = [
+    ['Completeness', 'Checks for missing channels and readings.'],
+    ['Consistency', 'Checks time order, capacity trends and current direction.'],
+    ['Accuracy', 'Checks whether battery readings are physically plausible.'],
+    ['Validity', 'Checks required fields and numeric values.']
+  ];
+  document.getElementById('qaDimensions').innerHTML = dimensions.map(([name, hint]) => {
+    const key = name.toLowerCase();
+    const score = scores[key];
+    return `<div class="qr-dimension">
+      <img src="assets/logos/quality/${key}.svg" width="40" height="40" alt="">
+      <div class="qr-label"><strong>${name}</strong>
+        <button type="button" class="qr-info" aria-label="About ${name}" aria-describedby="qr-${key}">i</button>
+        <span role="tooltip" id="qr-${key}">${hint}</span>
+      </div>
+      <div class="qr-track"><div style="width:${score * 100}%"></div></div><b>${score.toFixed(2)}</b>
+    </div>`;
+  }).join('');
+  qaRenderChecks(report.checks_detail);
+  document.querySelector('#qaResults .qr-preview').open = false;
+  document.getElementById('qaCode').textContent = qaReportJSON(report);
 }
 
-function renderQualityResults(report, options = {}) {
-  const isExample = options.isExample === true;
-  setQualityExampleMode(isExample);
-  const dims = report.quality_score;
-
-  Object.entries(dims).forEach(([dim, score]) => {
-    const card = document.querySelector(`.quality-card[data-dim="${dim}"]`);
-    if (!card) return;
-    const scoreEl = card.querySelector('.qc-score');
-    if (scoreEl) scoreEl.textContent = score.toFixed(2);
-    const bar = card.querySelector('.qa-progress');
-    if (bar) bar.style.setProperty('--score', Math.round(score * 100) + '%');
-    const footVal = card.querySelectorAll('.qa-card-foot span')[1];
-    const m = report.metrics || null;
-    if (footVal) {
-      if (dim === 'completeness') footVal.textContent = m ? (m.missing_pct.toFixed(1) + '%' + (m.channels_missing && m.channels_missing.length ? ' · ' + m.channels_missing.length + ' channel' + (m.channels_missing.length > 1 ? 's' : '') + ' absent' : '')) : ((1 - score) * 100).toFixed(1) + '%';
-      if (dim === 'consistency') footVal.textContent = (m ? m.sequence_flags : Math.max(0, Math.round((1 - score) * 55))) + ' flags';
-      if (dim === 'accuracy') footVal.textContent = `${QA_CHECK_DEFS.length - report.warn_count} / ${QA_CHECK_DEFS.length} pass`;
-      if (dim === 'validity') footVal.textContent = String(m ? m.schema_errors : Math.round((1 - score) * 20));
-    }
-  });
-  const sourceEl = document.getElementById('qaResultsSource');
-  if (sourceEl) sourceEl.innerHTML = qaSourceLabel(report, isExample);
-
-  const ring = document.getElementById('qaOverallRing');
-  if (ring) ring.style.setProperty('--pct', Math.round(report.overall * 100));
-  const overallScoreEl = document.getElementById('qaOverallScore');
-  if (overallScoreEl) overallScoreEl.textContent = report.overall.toFixed(2);
-
-  const gateLabel = qaGateLabel(report);
-  const warnLabel = `${report.warn_count} warning${report.warn_count === 1 ? '' : 's'}`;
-  [['qaOverallGateChip', 'qaOverallWarnChip'], ['qaGateChip', 'qaGateWarnChip']].forEach(([gateId, warnId]) => {
-    const gateEl = document.getElementById(gateId);
-    const warnEl = document.getElementById(warnId);
-    if (gateEl) { gateEl.textContent = gateLabel; gateEl.classList.toggle('review', report.gate === 'needs_review'); }
-    if (warnEl) { warnEl.style.display = report.warn_count ? '' : 'none'; warnEl.textContent = warnLabel; }
-  });
-
-  const fileEl = document.getElementById('qaResultsFile');
-  if (fileEl) fileEl.textContent = report.file_name;
-  const timeEl = document.getElementById('qaResultsTime');
-  if (timeEl) timeEl.textContent = 'Assessed ' + new Date(report.generated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-  const passCount = report.checks_detail.filter(c => c.status === 'pass').length;
-  const badge = document.getElementById('qaDiagBadge');
-  if (badge) badge.textContent = `${passCount} passed - ${warnLabel}`;
-
-  const list = document.getElementById('qaDiagList');
-  if (list) {
-    list.innerHTML = report.checks_detail.map(c => `
-      <li class="diag-item ${c.status}">
-        <div class="diag-icon ${c.status}">${qaDiagIcon(c.status)}</div>
-        <div><div class="diag-name">${esc(c.name)}</div><div class="diag-detail">${esc(c.detail)}${c.note ? ' <span class="diag-note">(' + esc(c.note) + ')</span>' : ''}</div></div>
-      </li>`).join('');
-  }
-
-  const code = document.getElementById('qaCode');
-  if (code) {
-    const checksJson = report.checks.map(c => c.passed
-      ? `    { <span class="k">"name"</span>: "${esc(c.name)}", <span class="k">"passed"</span>: true }`
-      : `    { <span class="k">"name"</span>: "${esc(c.name)}", <span class="k">"status"</span>: <span class="w">"review"</span> }`
-    ).join(',\n');
-    code.innerHTML = `{
-  <span class="k">"dataset_id"</span>: "${esc(report.dataset_id)}",
-  <span class="k">"quality_score"</span>: {
-    <span class="qa-line" data-dim="completeness"><span class="k">"completeness"</span>: <span class="n">${dims.completeness.toFixed(2)}</span></span>,
-    <span class="qa-line" data-dim="consistency"><span class="k">"consistency"</span>: <span class="n">${dims.consistency.toFixed(2)}</span></span>,
-    <span class="qa-line" data-dim="accuracy"><span class="k">"accuracy"</span>: <span class="n">${dims.accuracy.toFixed(2)}</span></span>,
-    <span class="qa-line" data-dim="validity"><span class="k">"validity"</span>: <span class="n">${dims.validity.toFixed(2)}</span></span>
-  },
-  <span class="k">"overall"</span>: <span class="n">${report.overall.toFixed(2)}</span>,
-  <span class="k">"gate"</span>: "${report.gate}",${report.metrics ? `
-  <span class="k">"metrics"</span>: { <span class="k">"n_rows"</span>: <span class="n">${Number(report.metrics.n_rows || 0)}</span>, <span class="k">"n_cells"</span>: <span class="n">${Number(report.metrics.n_cells || 1)}</span>, <span class="k">"missing_pct"</span>: <span class="n">${Number(report.metrics.missing_pct || 0)}</span>, <span class="k">"sequence_flags"</span>: <span class="n">${Number(report.metrics.sequence_flags || 0)}</span>, <span class="k">"schema_errors"</span>: <span class="n">${Number(report.metrics.schema_errors || 0)}</span> },` : ''}
-  <span class="k">"checks"</span>: [
-${checksJson}
-  ],
-  <span class="k">"generated_at"</span>: "${report.generated_at}"
-}`;
-  }
-}
-
-async function runQualityAssessment() {
-  const select = document.getElementById('qaReportSelect');
-  const datasetId = select ? select.value : '';
-  if (!datasetId) { showToast('Choose a dataset first.', 'error'); return; }
-  if (window.BatteryLakeAnalytics && typeof window.BatteryLakeAnalytics.trackSkillDownload === 'function') {
-    window.BatteryLakeAnalytics.trackSkillDownload({ skill_source: 'quality_assessment' });
-  }
-  const runBtn = document.getElementById('qaRunBtn');
-  if (runBtn) { runBtn.disabled = true; runBtn.textContent = 'Analyzing...'; }
+document.getElementById('qaCopy').addEventListener('click', async () => {
   try {
-    const report = await loadQualityReport(datasetId);
-    if (!report) {
-      showToast('No quality report for ' + datasetId + ' yet. Datasets without canonical v2 time series are not assessed.', 'info', 5000);
-      return;
-    }
-    qaLastReport = report;
-    qaActiveDatasetId = datasetId;
-    qaHasAssessed = true;
-    history.replaceState(null, '', '#quality-' + datasetId);
-    renderQualityResults(report, { isExample: false });
-    showToast('Assessment complete - report ready to download.', 'success');
-    document.getElementById('qaResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } catch (err) {
-    console.error(err);
-    showToast('Quality assessment failed: ' + (err && err.message || 'unknown error'), 'error', 6000);
-  } finally {
-    if (runBtn) runBtn.textContent = 'Run Assessment';
-    qaUpdateRunButton();
+    await navigator.clipboard.writeText(document.getElementById('qaCode').textContent);
+    showToast('Report copied.', 'success');
+  } catch {
+    showToast('Select the preview text to copy it manually.', 'info');
   }
-}
+});
 
-/* Retired upload-based runQualityAssessment (precomputed / browser engine / local backend paths). */
-// function runQualityAssessment() {
-//   if (!qaSelectedFile) { showToast('Choose a dataset file first.', 'error'); return; }
-//   if (window.BatteryLakeAnalytics && typeof window.BatteryLakeAnalytics.trackSkillDownload === 'function') {
-//     window.BatteryLakeAnalytics.trackSkillDownload({ skill_source: 'quality_assessment' });
-//   }
-//   const runBtn = document.getElementById('qaRunBtn');
-//   const originalLabel = runBtn ? runBtn.textContent : 'Run Assessment';
-//   if (runBtn) { runBtn.disabled = true; runBtn.textContent = 'Analyzing...'; }
-//   showToast('Running quality assessment...', 'info', 1600);
-//
-//   (async () => {
-//     const file = qaSelectedFile;
-//     const stem = String(file.name || '').replace(/\.[^.]+$/, '');
-//     const exact = DATASETS.find(d => d.id === stem || d.ref_name === stem ||
-//       stem === d.id + '_quality_report' || stem === d.ref_name + '_quality_report');
-//     const idPrefix = (stem.match(/^(dataset_\d{2,3})/) || [])[1];
-//     const match = exact || DATASETS.find(d => d.id === idPrefix) ||
-//       DATASETS.find(d => d.ref_name && stem.startsWith(d.ref_name));
-//     const datasetId = match ? match.id : stem;
-//
-//     // 1. Precomputed report, only when the upload *is* the dataset / its report
-//     //    (a sample excerpt must be analysed for real).
-//     let report = null;
-//     let sourceLabel = 'precomputed report';
-//     if (exact) report = await loadQualityReport(exact.id);
-//     if (!report && qaFileExtension(file) === 'json') {
-//       try {
-//         const parsed = JSON.parse(await file.text());
-//         if (parsed && parsed.quality_score && parsed.checks_detail) { report = parsed; sourceLabel = 'report file'; }
-//       } catch (_) { /* not a report: fall through to analysis */ }
-//     }
-//
-//     // 2. Real analysis in the browser for text formats.
-//     if (!report && QA_BROWSER_EXTENSIONS.has(qaFileExtension(file))) {
-//       try {
-//         report = await assessQualityInBrowser(file, datasetId);
-//         sourceLabel = 'analysed in browser';
-//       } catch (err) {
-//         console.warn('Browser quality assessment failed:', err);
-//       }
-//     }
-//
-//     // 3. Local Python backend (Parquet / HDF5, or when browser parsing failed).
-//     if (!report) {
-//       try {
-//         report = await assessQualityOnBackend(file, datasetId);
-//         sourceLabel = 'analysed by local backend';
-//       } catch (err) {
-//         console.warn('Backend quality assessment unavailable:', err);
-//       }
-//     }
-//
-//     if (runBtn) { runBtn.disabled = false; runBtn.textContent = originalLabel; }
-//     if (!report) {
-//       const ext = qaFileExtension(file);
-//       const hint = QA_BROWSER_EXTENSIONS.has(ext)
-//         ? 'The file could not be parsed as a table.'
-//         : ext.toUpperCase() + ' files need the local backend: run "python app.py" and retry, or upload the CSV export.';
-//       showToast('No assessment available for ' + file.name + '. ' + hint, 'error', 7000);
-//       return;
-//     }
-//
-//     qaLastReport = report;
-//     qaActiveDatasetId = report.dataset_id || datasetId;
-//     qaHasAssessed = true;
-//     renderQualityResults(report, { isExample: false });
-//     showToast('Assessment complete (' + sourceLabel + ') - report ready to download.', 'success');
-//     document.getElementById('qaResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-//   })().catch(err => {
-//     console.error(err);
-//     if (runBtn) { runBtn.disabled = false; runBtn.textContent = originalLabel; }
-//     showToast('Quality assessment failed: ' + (err && err.message || 'unknown error'), 'error', 6000);
-//   });
-// }
-
-function downloadQualityReport() {
-  const report = qaLastReport || QA_DEFAULT_REPORT;
+function qaReportJSON(report) {
   const payload = {
     dataset_id: report.dataset_id,
     file_name: report.file_name,
@@ -6614,7 +6282,13 @@ function downloadQualityReport() {
     generated_at: report.generated_at,
     source: report.source || 'precomputed'
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  return JSON.stringify(payload, null, 2);
+}
+
+function downloadQualityReport() {
+  const report = qaLastReport;
+  if (!report) return;
+  const blob = new Blob([qaReportJSON(report)], { type: 'application/json;charset=utf-8' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
   link.download = `${report.dataset_id || 'quality_report'}_quality_report.json`;
@@ -6648,60 +6322,32 @@ async function showDatasetQuality(datasetId) {
   if (datasetId) history.replaceState(null, '', '#quality-' + datasetId);
   else history.replaceState(null, '', '#quality');
 
-  document.getElementById('qaCatalogSelect')?.closest('.qa-catalog-picker')?.remove();
-
-  // void qaLoadSamples();
-  await qaRenderDatasetSelect(datasetId);
-  const report = await loadQualityReport(datasetId);
-  if (report) {
-    qaLastReport = report;
-    qaActiveDatasetId = datasetId;
-    qaHasAssessed = true;
-    qaPageInitialized = true;
-    renderQualityResults(report, { isExample: false });
-    document.getElementById('qaResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return report;
-  }
-  showToast('No precomputed quality report for this dataset yet. Datasets without canonical v2 time series are not assessed.', 'info', 5000);
-  return null;
+  return ensureQualityPageReady(datasetId);
 }
 
 async function ensureQualityPageReady(datasetId) {
-  // Remove any leftover catalog picker from earlier builds.
-  document.getElementById('qaCatalogSelect')?.closest('.qa-catalog-picker')?.remove();
-  // void qaLoadSamples();
-  void qaRenderDatasetSelect(datasetId);
-
-  // Deep-link / modal: load a real catalog report and clear the example label.
-  if (datasetId) {
-    const report = await loadQualityReport(datasetId);
-    if (report) {
-      qaLastReport = report;
-      qaActiveDatasetId = datasetId;
-      qaHasAssessed = true;
-      qaPageInitialized = true;
-      renderQualityResults(report, { isExample: false });
-      return;
-    }
+  const id = datasetId || QA_DEFAULT_ID;
+  qaRows = getCatalogDatasets().slice().sort((a,b) => a.id.localeCompare(b.id));
+  const selected = qaRows.find(row => row.id === id || row.ref_name === id);
+  if (!selected) {
+    ++qaRequest;
+    qaInput.defaultValue = qaInput.value = '';
+    qaLastReport = null;
+    document.getElementById('qaResults').hidden = true;
+    qaNotice.textContent = 'Unknown dataset.';
+    return null;
   }
-
-  if (qaPageInitialized && qaHasAssessed) return;
-  qaPageInitialized = true;
-  qaHasAssessed = false;
-  // Landing state: a real precomputed report, labelled as the example.
-  const example = await loadQualityReport(QA_LANDING_EXAMPLE_ID);
-  if (qaHasAssessed) return;   // the user assessed something while we were fetching
-  qaLastReport = example || QA_DEFAULT_REPORT;
-  renderQualityResults(qaLastReport, { isExample: true });
+  void qaLoadReportIndex().then(() => {
+    if (!qaChoices.hidden) qaFilterChoices();
+  });
+  return qaChoose(selected, false);
 }
 
-// window.handleQualityFileInput = handleQualityFileInput;
-window.runQualityAssessment = runQualityAssessment;
 window.downloadQualityReport = downloadQualityReport;
 window.loadQualityReport = loadQualityReport;
 window.showDatasetQuality = showDatasetQuality;
 
-// Ensure Example data badge + results mode are correct once this block has loaded.
+// Load the requested dataset on direct navigation.
 (function initQualityPageOnReady() {
   const hash = (location.hash || '').replace(/^#/, '');
   const deepId = hash.startsWith('quality-') || hash.startsWith('quality/')
@@ -6715,5 +6361,5 @@ window.showDatasetQuality = showDatasetQuality;
     void ensureQualityPageReady(null);
     return;
   }
-  setQualityExampleMode(true);
+
 })();
