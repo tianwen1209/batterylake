@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Accuracy">
+  <title>Accuracy</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="31.5" cy="32.5" r="22" stroke="#33465E" stroke-width="1.9"/>
+    <circle cx="31.5" cy="32.5" r="14.5" stroke="#3589D2" stroke-width="1.8"/>
+    <circle cx="31.5" cy="32.5" r="7" fill="#C9E3F6" fill-opacity=".55" stroke="#3589D2" stroke-width="1.8"/>
+    <path d="M31.5 5v9m0 37v9M4 32.5h9m37 0h9" stroke="#33465E" stroke-width="1.8"/>
+    <circle cx="31.5" cy="32.5" r="2.8" fill="#195F9C"/>
+    <circle cx="35.5" cy="28.5" r="1.65" fill="#3589D2"/>
+    <circle cx="27.5" cy="29" r="1.65" fill="#8DC5E9"/>
+    <circle cx="34.5" cy="37" r="1.65" fill="#3589D2"/>
+
+  </g>
+</svg>
