@@ -909,6 +909,7 @@ window.copyTermsBibTeX = copyTermsBibTeX;
 var pendingInitialModelId = null;
 window.mlLibraryReady = false;
 function showPage(name, navEl, options = {}) {
+  document.getElementById('model-modal')?.close();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
   const page = document.getElementById('page-' + name);
@@ -961,11 +962,8 @@ function applyInitialPageFromHash() {
   }
   if (name.startsWith('model-')) {
     const modelId = name.replace(/^model-/, '');
-    pendingInitialModelId = modelId;
-    if (window.mlLibraryReady && typeof renderModelDetailsPage === 'function') {
-      renderModelDetailsPage(modelId);
-      showPage('model-details', document.getElementById('nav-models'), { preserveHash: true });
-    }
+    if (window.mlLibraryReady) mlRestoreDetail(modelId);
+    else pendingInitialModelId = modelId;
     return;
   }
   if (name.startsWith('quality-') || name.startsWith('quality/')) {
@@ -5423,7 +5421,6 @@ const ML_PACKAGE_MODEL = {
   ]
 };
 
-let mlSel = 'linear';
 let activeModelFrameworks = new Set();
 let activeModelStatuses = new Set();
 let activeModelTasks = new Set();
@@ -5461,18 +5458,25 @@ function mlUsageTagsHTML(m) {
     + '<span class="ml-usage-tag ml-usage-runs" data-ml-stat="runs" data-model-id="' + escAttr(m.id) + '">' + mlFormatUsageCount(usage.runs, 'run', 'runs') + '</span>'
   + '</div>';
 }
+function mlLogoHTML(m, className) {
+  const logo = ML_CARD_LOGOS[m.id];
+  if (!logo) return '';
+  return '<span class="' + className + '" aria-hidden="true">'
+    + '<img class="ml-card-logo-light" src="' + logo.light + '" alt="">'
+    + '<img class="ml-card-logo-dark" src="' + logo.dark + '" alt="">'
+  + '</span>';
+}
 function mlDetailHeadHTML(m) {
-  const iconHTML = m.isPackage ? ML_SVG.file : mlIcon(m.icon);
-  return '<div class="ml-d-head">'
-      + '<div class="ml-d-ic" style="background:' + m.grad + '">' + iconHTML + '</div>'
+  return '<div class="modal-header ml-d-head">'
+      + mlLogoHTML(m, 'ml-detail-logo')
       + '<div class="ml-d-head-meta">'
         + '<div class="ml-d-head-copy">'
-          + '<div class="ml-d-name">' + esc(m.name) + '</div>'
+          + '<div class="ml-d-name" id="model-modal-title">' + esc(m.name) + '</div>'
           + '<div class="ml-d-sub">' + esc(m.sub) + '</div>'
         + '</div>'
         + mlUsageTagsHTML(m)
       + '</div>'
-      + '<button class="ml-d-close" onclick="showModelsPage()" title="Close">&times;</button>'
+      + '<button class="modal-close" onclick="mlCloseDetail()" aria-label="Close" autofocus>&times;</button>'
     + '</div>';
 }
 function mlCatalogModels() {
@@ -5765,14 +5769,13 @@ function mlRunBenchmark(id) {
   showPage('benchmarks', document.querySelector('.sidebar-nav a[onclick*=benchmarks]'));
 }
 function mlCardHTML(m) {
-  const logo = ML_CARD_LOGOS[m.id] || '';
   return '<div class="ml-card edge-glow-hover-effect" role="button" tabindex="0" data-id="' + m.id + '" onclick="mlOpenDetails(\'' + m.id + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();mlOpenDetails(\'' + m.id + '\')}">'
     + '<div class="ml-card-head">'
       + '<div class="ml-card-head-copy">'
         + '<span class="ml-type-badge">' + esc(m.sub) + '</span>'
         + '<div class="ml-card-name">' + esc(m.name) + '</div>'
       + '</div>'
-      + (logo ? '<span class="ml-card-logo" aria-hidden="true"><img class="ml-card-logo-light" src="' + logo.light + '" alt=""><img class="ml-card-logo-dark" src="' + logo.dark + '" alt=""></span>' : '')
+      + mlLogoHTML(m, 'ml-card-logo')
     + '</div>'
     + '<div class="ml-card-desc">' + esc(m.desc) + '</div>'
     + '<div class="ml-card-actions">'
@@ -5932,16 +5935,6 @@ function mlRender() {
 function mlArchitectureHTML(m) {
   const layers = m.arch || [];
   if (!layers.length) return '';
-  const colors = {
-    linear: ['#2a5fea', '#eaf1ff'],
-    rf: ['#15a05a', '#e8f8ef'],
-    xgboost: ['#d9810a', '#fff4e3'],
-    lstm: ['#7a45e6', '#f1ecfe'],
-    transformer: ['#7a45e6', '#f1ecfe'],
-    cnn: ['#1e40af', '#eaf1ff'],
-    pinn: ['#0e9b8e', '#e5f7f4']
-  };
-  const c = colors[m.id] || ['#2a5fea', '#eaf1ff'];
   const stageW = 377, nodeW = 82, nodeH = 72, startX = 14;
   const gap = layers.length > 1 ? (stageW - startX * 2 - nodeW) / (layers.length - 1) : 0;
   const points = layers.map((layer, i) => ({
@@ -5974,7 +5967,7 @@ function mlArchitectureHTML(m) {
       + '</div>'
     + '</div>';
   }).join('');
-  return '<div class="ml-arch ml-arch3d" style="--arch-accent:' + c[0] + ';--arch-tint:' + c[1] + '">'
+  return '<div class="ml-arch ml-arch3d">'
     + '<div class="ml-arch3d-head"><span class="ml-arch3d-title">' + esc(m.name) + ' 3D structure</span><span class="ml-arch3d-meta">input / latent / head</span></div>'
     + '<div class="ml-arch3d-stage" role="img" aria-label="' + esc(m.name) + ' professional 3D architecture diagram">'
       + '<span class="ml-arch3d-floor"></span>'
@@ -5986,7 +5979,7 @@ function mlArchitectureHTML(m) {
 function mlDetailHTML(m) {
   if (m.isPackage) return mlPackageDetailHTML(m);
   return mlDetailHeadHTML(m)
-    + '<div class="ml-d-chips">'
+    + '<div class="modal-body"><div class="ml-d-chips">'
       + '<div class="ml-chip"><span class="ml-chip-k">' + ML_SVG.code + ' Framework</span><span class="ml-chip-v">' + m.framework + '</span></div>'
       + '<div class="ml-chip"><span class="ml-chip-k">' + ML_SVG.target + ' Task</span><span class="ml-chip-v">' + m.taskLabel + '</span></div>'
       + '<div class="ml-chip"><span class="ml-chip-k">' + ML_SVG.bars + ' Difficulty</span><span class="ml-chip-v diff-' + m.difficulty + '">' + m.difficulty + '</span></div>'
@@ -6000,16 +5993,16 @@ function mlDetailHTML(m) {
       + '<div class="ml-d-sec"><div class="ml-d-h">Included Files</div><div class="ml-files">'
         + mlBuildModelFiles(m).map(f => '<div class="ml-file"><span class="ml-file-ic">' + ML_SVG.file + '</span><span class="ml-file-n">' + esc(f.name) + '</span><span class="ml-file-d">' + esc(f.desc) + '</span><span class="ml-file-s">' + mlFileSizeLabel(f.data) + '</span></div>').join('')
       + '</div></div>'
-      + '<div class="ml-d-sec"><div class="ml-d-h">Quick Actions</div><div class="ml-actions">'
+      + '</div></div>'
+    + '<div class="ml-actions">'
         + '<button class="ml-btn ml-btn-primary" onclick="mlDownloadModel(\'' + m.id + '\', \'model_detail\')">' + ML_SVG.dl + ' Download Code</button>'
         + '<a class="ml-btn ml-btn-ghost" href="https://github.com/tianwen1209/batterylake#-benchmark-tasks" target="_blank" rel="noopener noreferrer">' + ML_SVG.ext + ' Docs</a>'
         + '<button class="ml-btn ml-btn-ghost" onclick="mlRunBenchmark(\'' + m.id + '\')">' + ML_SVG.play + ' Run Benchmark</button>'
-      + '</div></div>'
     + '</div>';
 }
 function mlPackageDetailHTML(m) {
   return mlDetailHeadHTML(m)
-    + '<div class="ml-d-chips">'
+    + '<div class="modal-body"><div class="ml-d-chips">'
       + '<div class="ml-chip"><span class="ml-chip-k">' + ML_SVG.code + ' Format</span><span class="ml-chip-v">Python package</span></div>'
       + '<div class="ml-chip"><span class="ml-chip-k">' + ML_SVG.target + ' Coverage</span><span class="ml-chip-v">All baseline models</span></div>'
       + '<div class="ml-chip"><span class="ml-chip-k">' + ML_SVG.bars + ' Files</span><span class="ml-chip-v">' + mlBuildModelFiles(m).length + ' files</span></div>'
@@ -6019,44 +6012,31 @@ function mlPackageDetailHTML(m) {
       + '<div class="ml-d-sec"><div class="ml-d-h">Included Files</div><div class="ml-files ml-package-files">'
         + mlBuildModelFiles(m).map(f => '<div class="ml-file"><span class="ml-file-ic">' + ML_SVG.file + '</span><span class="ml-file-n">' + esc(f.name) + '</span><span class="ml-file-d">' + esc(f.desc) + '</span><span class="ml-file-s">' + mlFileSizeLabel(f.data) + '</span></div>').join('')
       + '</div></div>'
-      + '<div class="ml-d-sec"><div class="ml-d-h">Quick Actions</div><div class="ml-actions">'
+      + '</div></div>'
+    + '<div class="ml-actions">'
         + '<button class="ml-btn ml-btn-primary" onclick="mlDownloadModel(\'' + m.id + '\', \'model_detail\')">' + ML_SVG.dl + ' Download Package</button>'
         + '<button class="ml-btn ml-btn-ghost" onclick="mlRunBenchmark(\'' + m.id + '\')">' + ML_SVG.play + ' Run Benchmark</button>'
-      + '</div></div>'
     + '</div>';
 }
-function mlSelect(id) {
-  const m = mlFindModel(id); if (!m) return;
-  mlSel = id;
-  const det = document.getElementById('ml-detail');
-  if (det) det.innerHTML = mlDetailHTML(m);
-  const wrap = document.getElementById('ml-wrap'); if (wrap) wrap.classList.remove('no-detail');
-  document.querySelectorAll('.ml-card').forEach(c => c.classList.toggle('active', c.dataset.id === id));
-  if (det && window.innerWidth <= 1080) det.scrollTop = 0;
+function mlOpenDetails(id, fromHash = false) {
+  const model = mlFindModel(id);
+  if (!model) return;
+  const dialog = document.getElementById('model-modal');
+  dialog.querySelector('.modal').innerHTML = mlDetailHTML(model);
+  if (!fromHash) history.pushState({ modelModal: true }, '', '#model-' + id);
+  dialog.showModal();
+  if (!fromHash) window.BatteryLakeAnalytics?.trackPageView?.();
 }
-function mlOpenDetails(id) {
-  const m = mlFindModel(id); if (!m) return;
-  mlSel = id;
-  renderModelDetailsPage(id);
-  showPage('model-details', document.getElementById('nav-models'), { preserveHash: true });
-  history.pushState(null, '', '#model-' + id);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function renderModelDetailsPage(id) {
-  const m = mlFindModel(id) || MODELS_LIB[0];
-  if (!m) return;
-  mlSel = m.id;
-  const page = document.getElementById('model-detail-page-content');
-  if (page) page.innerHTML = mlDetailHTML(m);
-}
-function showModelsPage() {
-  showPage('models', document.getElementById('nav-models'), { preserveHash: true });
-  history.pushState(null, '', '#models');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function mlRestoreDetail(id) {
+  showPage('models', document.getElementById('nav-models'), { preserveHash: !!mlFindModel(id) });
+  mlOpenDetails(id, true);
 }
 function mlCloseDetail() {
-  const wrap = document.getElementById('ml-wrap'); if (wrap) wrap.classList.add('no-detail');
-  document.querySelectorAll('.ml-card.active').forEach(c => c.classList.remove('active'));
+  const dialog = document.getElementById('model-modal');
+  if (!dialog.open) return;
+  dialog.close();
+  if (history.state?.modelModal) history.back();
+  else history.replaceState(null, '', '#models');
 }
 function mlClear() {
   mlClearFilters();
@@ -6068,10 +6048,7 @@ function mlInit() {
   window.mlLibraryReady = true;
   mlRenderAppliedFilterChips();
   mlRender();
-  if (pendingInitialModelId && mlCatalogModels().some(m => m.id === pendingInitialModelId)) {
-    renderModelDetailsPage(pendingInitialModelId);
-    showPage('model-details', document.getElementById('nav-models'), { preserveHash: true });
-  }
+  if (pendingInitialModelId) mlRestoreDetail(pendingInitialModelId);
 }
 mlInit();
 
