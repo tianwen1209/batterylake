@@ -113,6 +113,7 @@
       const article = root.querySelector(`[data-studio-step="${step}"]`);
       article.classList.toggle('is-locked', !active);
     });
+    el('model-dataset').textContent = selectedDataset()?.dataset_name || 'Confirm a dataset in Step 01';
     el('initialize').disabled = !state.confirmed || state.initialized;
     el('validate').disabled = !state.estimated;
     el('run').disabled = !state.validated;

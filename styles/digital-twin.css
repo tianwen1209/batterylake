@@ -429,23 +429,6 @@
 #page-studio .studio-parameter-grid strong { font-size: 20px; font-variant-numeric: tabular-nums; }
 #page-studio .studio-parameter-grid strong small { color: var(--text3); font-size: 11px; font-weight: 500; }
 #page-studio .studio-demo-note { display: block; margin-top: 10px; color: var(--text4); font-size: 10px; line-height: 1.5; }
-#page-studio .studio-model-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-#page-studio .studio-model-grid > section, #page-studio .studio-model-illustration { min-width: 0; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: none; }
-#page-studio .studio-model-grid h4 { margin: 0; color: var(--text2); font-size: 13px; font-weight: 700; letter-spacing: 0; }
-#page-studio .studio-model-grid > .studio-model-identity { min-height: 190px; display: grid; grid-template-rows: auto 1fr; }
-#page-studio .studio-model-identity p { align-self: center; justify-self: center; max-width: 100%; margin: 0 0 8px; color: var(--text1); font-family: var(--sans); font-size: clamp(15px,1.3vw,17px); font-weight: 500; letter-spacing: -.015em; line-height: 1.5; text-align: center; }
-#page-studio .studio-model-illustration { min-height: 190px; align-items: center; justify-content: center; overflow: hidden; }
-#page-studio .studio-model-illustration img { display: block; width: min(100%,360px); max-height: 160px; object-fit: contain; }
-#page-studio .studio-model-inputs { min-height: 190px; }
-#page-studio .studio-input-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 0; }
-#page-studio .studio-input-list span { min-width: 0; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; color: var(--text2); background: var(--surface-alt); font-size: 12px; font-weight: 600; line-height: 1.3; }
-#page-studio .studio-input-list i { flex: 0 0 23px; display: grid; place-items: center; width: 23px; height: 23px; font-style: normal; }
-#page-studio .studio-input-list svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#page-studio .studio-model-grid .studio-piml-formula-card { min-height: 190px; gap: 8px; justify-content: flex-start; }
-#page-studio .studio-piml-formula-card::before, #page-studio .studio-piml-formula-card::after { display: none; }
-#page-studio .studio-model-grid .studio-formula { flex: 1; display: grid; place-items: center; min-height: 0; width: 100%; padding: 0; border: 0; color: var(--text1); background: transparent; font-size: clamp(16px,1.6vw,22px); white-space: nowrap; }
-#page-studio .studio-model-grid .studio-formula-expression { color: var(--text1); font-weight: 500; }
-#page-studio .studio-model-grid .studio-formula-expression b { color: var(--accent); font-weight: 700; }
 #page-studio .studio-step-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
 #page-studio .studio-inline-status, #page-studio .studio-placeholder-copy { color: var(--text3); font-size: 12px; }
 #page-studio .studio-inline-status:empty { display: none; }
@@ -490,7 +473,7 @@
 }
 @media (max-width:780px) {
   #page-studio .studio-parameter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  #page-studio .studio-model-grid, #page-studio .studio-validation-charts { grid-template-columns: minmax(0,1fr); }
+  #page-studio .studio-validation-charts { grid-template-columns: minmax(0,1fr); }
   #page-studio .studio-calibration-workbench { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width:600px) {
