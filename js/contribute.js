@@ -35,8 +35,8 @@
     ['soc_estimation', 'SOC estimation'], ['eis', 'EIS / impedance'], ['thermal_runaway', 'Thermal runaway / safety'], ['ev', 'EV fleet']
   ];
   var FIELDS = [
-    { key: 'name', group: 'meta', label: 'Dataset name', required: true, placeholder: 'e.g. NTU LFP 18650 fast-charge aging' },
-    { key: 'institution', group: 'meta', label: 'Institution / lab', required: true, placeholder: 'e.g. NTU_EEE', hint: 'Becomes the Source token of the reference name' },
+    { key: 'name', group: 'meta', label: 'Dataset name', required: true, placeholder: 'e.g. LFP fast-charge aging' },
+    { key: 'institution', group: 'meta', label: 'Institution / lab', required: true, placeholder: 'e.g. NTU_EEE' },
     { key: 'year', group: 'meta', label: 'Year', required: true, type: 'number', placeholder: String(new Date().getFullYear()), min: 2000, max: 2100 },
     { key: 'chemistry', group: 'meta', label: 'Chemistry', required: true, type: 'select', options: ['LFP', 'NMC', 'NMC811', 'NCA', 'LCO', 'LMO', 'LTO', 'LiIon', 'MultiChem'] },
     { key: 'form', group: 'meta', label: 'Form factor', required: true, type: 'select', options: ['18650', '21700', 'Pouch', 'Prismatic', 'Cyl', 'Auto', 'EV-BMS'] },
@@ -49,9 +49,9 @@
     { key: 'doi', group: 'meta', label: 'Paper or data DOI / URL', placeholder: 'https://doi.org/…' },
     { key: 'license', group: 'meta', label: 'License', type: 'select', options: ['CC BY 4.0', 'CC BY-NC 4.0', 'CC BY-SA 4.0', 'CC0 1.0', 'MIT', 'ODC-By 1.0', 'Custom (state in notes)'] },
     { key: 'contact', group: 'meta', label: 'Contact email', type: 'email', placeholder: 'name@university.edu' },
-    { key: 'protocol', group: 'skill', label: 'Test protocol', required: true, type: 'textarea', wide: true, placeholder: 'Charge / discharge procedure, rest periods, formation cycles, RPT schedule, cut-off voltages, equipment, sampling rate…', hint: 'The skill decides cycle boundaries and labels from this' },
-    { key: 'layout', group: 'skill', label: 'File layout and cell identifiers', type: 'textarea', wide: true, placeholder: 'One file per cell? How are cells named in the files? Which columns hold time, voltage, current, temperature, capacity? Units? Any clock resets or duplicated cycle numbers?', hint: 'Saves the reviewers a round of questions' },
-    { key: 'notes', group: 'skill', label: 'Known issues / notes', type: 'textarea', wide: true, placeholder: 'Missing channels, interrupted tests, partial cycles, publication status…' }
+    { key: 'protocol', group: 'skill', label: 'Test protocol', required: true, type: 'textarea', wide: true, placeholder: 'Charge, discharge, rest periods and cut-off voltages' },
+    { key: 'layout', group: 'skill', label: 'File layout & cell IDs', type: 'textarea', wide: true, placeholder: 'Cell IDs, columns and units' },
+    { key: 'notes', group: 'skill', label: 'Notes', type: 'textarea', wide: true, placeholder: 'Missing data or interrupted tests' }
   ];
   var GATES = [
     ['I', 'Inventory', 'Every archive member is listed with size and SHA-256.'],
@@ -136,14 +136,13 @@
         }).join('');
         control = '<select id="' + id + '" data-key="' + f.key + '"><option value="">' + (f.required ? 'Select…' : 'Optional…') + '</option>' + opts + '</select>';
       } else if (f.type === 'textarea') {
-        control = '<textarea id="' + id + '" data-key="' + f.key + '" rows="4" placeholder="' + escapeHtml(f.placeholder || '') + '"></textarea>';
+        control = '<textarea id="' + id + '" data-key="' + f.key + '" rows="2" placeholder="' + escapeHtml(f.placeholder || '') + '"></textarea>';
       } else {
         control = '<input id="' + id + '" data-key="' + f.key + '" type="' + (f.type || 'text') + '" placeholder="' + escapeHtml(f.placeholder || '') + '"' +
           (f.min != null ? ' min="' + f.min + '"' : '') + (f.max != null ? ' max="' + f.max + '"' : '') + (f.step ? ' step="' + f.step + '"' : '') + '>';
       }
       var html = '<label class="cb-field' + (f.wide ? ' is-wide' : '') + '" for="' + id + '">' +
-        '<span class="cb-field-label">' + escapeHtml(f.label) + (f.required ? ' <b>*</b>' : '') + '</span>' + control +
-        (f.hint ? '<span class="cb-field-hint">' + escapeHtml(f.hint) + '</span>' : '') + '</label>';
+        '<span class="cb-field-label">' + escapeHtml(f.label) + (f.required ? ' <b>*</b>' : '') + '</span>' + control + '</label>';
       (groups[f.group] || groups.meta).insertAdjacentHTML('beforeend', html);
     });
     ['meta', 'skill'].forEach(function (g) { if (groups[g]) { groups[g].addEventListener('input', onFieldInput); groups[g].addEventListener('change', onFieldInput); } });
@@ -178,21 +177,21 @@
     var bytes = done.reduce(function (a, u) { return a + (Number(u.size) || 0); }, 0);
     var link = val('data_url');
     var items = [
-      { key: 'identity', label: 'Identity and reference name', tag: 'Required',
+      { key: 'identity', label: 'Dataset details', tag: 'Required',
         state: identityMissing.length ? 'todo' : 'ok',
         text: identityMissing.length ? 'Fill ' + identityMissing.map(labelOf).join(', ') + ' to complete the reference name.' : 'ref_name `' + rn.name + '`' },
-      { key: 'metadata', label: 'Cell and protocol metadata', tag: 'Required',
+      { key: 'metadata', label: 'Test conditions', tag: 'Required',
         state: protoMissing.length ? 'todo' : 'ok',
         text: protoMissing.length ? 'Missing ' + protoMissing.map(labelOf).join(', ') + '.' : val('cells') + ' cells · ' + val('capacity_ah') + ' Ah · ' + rateToken(val('charge_c')) + '/' + rateToken(val('discharge_c')) + ' · ' + tempToken(val('temperature')) },
-      { key: 'skill', label: 'Notes for the processing skill', tag: 'Required',
+      { key: 'skill', label: 'Protocol and file layout', tag: 'Required',
         state: val('protocol').length >= 80 ? (val('layout') ? 'ok' : 'warn') : (val('protocol') ? 'warn' : 'todo'),
-        text: val('protocol').length >= 80 ? (val('layout') ? 'Protocol and file layout described.' : 'Protocol described; add a line on the file layout and cell identifiers.') : (val('protocol') ? 'A few more protocol details please (rest periods, cut-offs, RPT schedule).' : 'Describe the test protocol (charge / discharge steps, rests, RPT schedule, cut-offs).') },
+        text: val('protocol').length >= 80 ? (val('layout') ? 'Protocol and file layout described.' : 'Add file layout and cell IDs.') : (val('protocol') ? 'Add protocol details (80 characters minimum).' : 'Describe the test protocol (charge / discharge steps, rests, RPT schedule, cut-offs).') },
       { key: 'attribution', label: 'Attribution and license', tag: 'Required',
         state: val('doi') && val('license') ? 'ok' : (val('doi') || val('license') ? 'warn' : 'todo'),
         text: val('doi') && val('license') ? val('license') + ' · ' + val('doi') : (val('doi') ? 'Choose a license.' : (val('license') ? 'Add the paper or data DOI / URL.' : 'Add a DOI (or source URL) and choose a license.')) },
       { key: 'data', label: 'Raw data', tag: 'Required',
         state: done.length ? 'ok' : (isUrl(link) ? 'ok' : (state.uploading ? 'warn' : (link ? 'warn' : 'todo'))),
-        text: done.length ? done.length + ' file' + (done.length === 1 ? '' : 's') + ' uploaded (' + fmtBytes(bytes) + ')' + (isUrl(link) ? ' · link ' + link : '') : (isUrl(link) ? 'Linked: ' + link : (state.uploading ? 'Upload in progress…' : (link ? 'The link should start with https://' : (endpoint() ? 'Upload the raw files in step 2, or paste a public download link.' : 'Paste the download link to the raw files in step 2 (Zenodo, Figshare, a share link).')))) }
+        text: done.length ? done.length + ' file' + (done.length === 1 ? '' : 's') + ' uploaded (' + fmtBytes(bytes) + ')' + (isUrl(link) ? ' · link ' + link : '') : (isUrl(link) ? 'Linked: ' + link : (state.uploading ? 'Upload in progress…' : (link ? 'The link should start with https://' : (endpoint() ? 'Upload files or add a link.' : 'Add a public download link.')))) }
     ];
     var ok = items.filter(function (i) { return i.state === 'ok'; }).length;
     return { items: items, ok: ok, total: items.length, refName: rn, required: requiredFilled(), readyToSubmit: ok === items.length, packageable: rn.complete, uploads: done, bytes: bytes };
@@ -255,8 +254,7 @@
       '<div class="cb-result-head"><div class="cb-result-title">Quick check of ' + escapeHtml(state.precheckName || 'sample') + ' · ' + Number(p.n_rows).toLocaleString('en-US') + ' rows' + (p.metrics && p.metrics.n_cells > 1 ? ' · ' + p.metrics.n_cells + ' cells' : '') + '</div>' +
       '<div class="cb-result-score ' + (p.gate === 'ready' ? 'is-ok' : p.gate === 'needs_review' ? 'is-bad' : 'is-warn') + '"><strong>' + p.overall.toFixed(2) + '</strong><span>' + gate + '</span></div></div>' +
       '<div class="cb-chips">' + chips + '</div>' +
-      (warns ? '<ul class="cb-checks">' + warns + '</ul>' : '') +
-      '<div class="cb-result-foot">Detected channels are noted for the reviewers. Same engine as the <a href="#quality" onclick="showPage(\'quality\'); return false;">Quality page</a>; the full assessment runs after processing.</div>';
+      (warns ? '<ul class="cb-checks">' + warns + '</ul>' : '');
   }
 
   /* ── optional status.json ────────────────────────────────────── */
@@ -432,19 +430,17 @@
     var block = $('cb-upload-block');
     var direct = !!endpoint();
     if (block) block.hidden = !direct;
-    var title = $('cb-step2-title'), sub = $('cb-step2-sub'), linkLabel = $('cb-data-link-label');
-    if (title) title.textContent = direct ? 'Upload the raw data' : 'Provide the raw data';
-    if (sub) sub.textContent = direct ? 'Drop the original cycler exports (or the whole dataset folder); files are uploaded in chunks and resume if a chunk fails. Or paste a download link.' : 'Host the original cycler exports where the team can download them and paste the link. Keep the original file names; do not resample or clean.';
-    if (linkLabel) linkLabel.innerHTML = direct ? 'Already hosted somewhere? Paste the download link instead' : 'Download link to the raw data <b>*</b>';
+    var linkLabel = $('cb-data-link-label');
+    if (linkLabel) linkLabel.innerHTML = direct && state.uploadEnabled !== false ? 'Public link or file upload' : 'Public download link <b>*</b>';
     if (!note || !direct) return;
     if (state.uploadEnabled === false) {
       note.className = 'cb-upload-note is-off';
-      note.innerHTML = '<strong>Direct upload is not enabled on this site yet.</strong> Paste a public download link below (Zenodo, Figshare, an institutional share link) and submit; the team will fetch the files.';
+      note.textContent = 'Upload unavailable. Use a public link.';
       if (zone) zone.classList.add('is-disabled');
     } else if (state.uploadEnabled === true) {
       var info = state.uploadInfo || {};
       note.className = 'cb-upload-note is-on';
-      note.innerHTML = 'Files go straight from your browser to the BatteryLake contribution store in ' + fmtBytes(info.part_size || 16 * 1024 * 1024) + ' chunks' + (info.max_gb ? ', up to ' + info.max_gb + ' GB per file' : '') + '. Keep the original names; do not resample or clean. You can close the page after the list shows every file as stored.';
+      note.textContent = info.max_gb ? info.max_gb + ' GB per file' : '';
       if (zone) zone.classList.remove('is-disabled');
     } else {
       note.className = 'cb-upload-note';
@@ -568,7 +564,7 @@
   function submit(options) {
     options = options || {};
     var r = readiness();
-    if (!r.packageable) { toast('Complete the reference name first.', 'error', 5000); focusStep(1); return Promise.resolve({ ok: false, reason: 'incomplete reference name' }); }
+    if (!r.packageable) { toast('Fill in the institution, year, chemistry, form, rates and temperature.', 'error', 5000); focusStep(1); return Promise.resolve({ ok: false, reason: 'incomplete reference name' }); }
     if (!endpoint()) {
       // No upload store: the GitHub issue *is* the submission. Open it right away
       // (synchronously, so the click is still a user gesture) and remember it.
@@ -578,7 +574,6 @@
       state.submitted = { at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), key: null, stored: false, ref_name: r.refName.name, via: 'github' };
       save();
       refresh();
-      if (options.fromClick) toast(opened ? 'GitHub issue opened — press "Submit new issue" there to finish.' : 'Pop-up blocked: use the "Open GitHub issue" button.', opened ? 'success' : 'error', 6000);
       return Promise.resolve({ ok: true, stored: false, key: null, refName: r.refName.name, issueUrl: issue, readiness: r.ok + ' / ' + r.total, opened: !!opened });
     }
     var btn = $('cb-submit-btn');
@@ -603,8 +598,8 @@
     if (!state.submitted) { box.hidden = true; return; }
     box.hidden = false;
     box.innerHTML = state.submitted.stored
-      ? '<strong>Submitted</strong> · <code>' + escapeHtml(state.submitted.ref_name) + '</code> on ' + escapeHtml(state.submitted.at) + '. The team has your metadata, notes and file list; you will be contacted at ' + (escapeHtml(val('contact')) || 'the address in the GitHub issue') + '.'
-      : '<strong>Submission prepared</strong> · <code>' + escapeHtml(state.submitted.ref_name) + '</code> on ' + escapeHtml(state.submitted.at) + '. Finish by pressing <em>Submit new issue</em> on the GitHub page that opened (or use the "Open GitHub issue" button); the team then downloads the files from your link.';
+      ? '<strong>Submitted</strong> · ' + escapeHtml(state.submitted.ref_name)
+      : 'Select “Submit new issue” on GitHub to finish.';
   }
 
   /* ── render everything ───────────────────────────────────────── */
@@ -615,35 +610,27 @@
     var r = readiness();
     var rn = r.refName;
     var refEl = $('cb-refname');
-    if (refEl) refEl.innerHTML = rn.parts.map(function (p, i) { return '<span class="cb-ref-part' + (p ? '' : ' is-missing') + '" data-part="' + i + '">' + escapeHtml(p || '?') + '</span>'; }).join('<i>_</i>');
-    var refNote = $('cb-refname-note');
-    if (refNote) refNote.textContent = rn.complete ? 'Follows the naming standard: Year_Source_Chemistry_Form_ChargeRate_DischargeRate_Temperature. Files are stored under this name.' : 'Fill the required fields to complete the reference name; uploads use it as the folder name.';
+    if (refEl) refEl.textContent = rn.complete ? rn.name : 'Reference name pending';
     var json = $('cb-json');
     if (json) json.textContent = metadataJson();
     var list = $('cb-readiness');
     if (list) list.innerHTML = r.items.map(function (i) {
-      return '<li class="cb-ready is-' + i.state + '"><span class="cb-ready-icon">' + (i.state === 'ok' ? '✓' : i.state === 'warn' ? '!' : '○') + '</span><div><strong>' + escapeHtml(i.label) + '</strong><small>' + escapeHtml(i.text).replace(/`([^`]+)`/g, '<code>$1</code>') + '</small></div><span class="cb-ready-tag">' + i.tag + '</span></li>';
+      return '<li class="cb-ready is-' + i.state + '"><span class="cb-ready-icon">' + (i.state === 'ok' ? '✓' : i.state === 'warn' ? '!' : '○') + '</span><div><strong>' + escapeHtml(i.label) + '</strong><small>' + escapeHtml(i.text).replace(/`([^`]+)`/g, '<code>$1</code>') + '</small></div></li>';
     }).join('');
     var score = $('cb-score');
-    if (score) { score.textContent = r.ok + ' / ' + r.total; score.className = 'cb-score-value ' + (r.readyToSubmit ? 'is-ok' : r.ok >= 3 ? 'is-warn' : 'is-todo'); }
-    var scoreNote = $('cb-score-note');
-    if (scoreNote) scoreNote.textContent = r.readyToSubmit ? 'Everything the team needs is here.' : (r.total - r.ok) + ' item' + (r.total - r.ok === 1 ? '' : 's') + ' left. You can submit anyway; the reviewers will ask for what is missing.';
-    var bar = $('cb-score-bar');
-    if (bar) bar.style.setProperty('--pct', Math.round(r.ok / r.total * 100) + '%');
+    if (score) score.textContent = r.ok + ' of ' + r.total + ' checks passed';
+    var submitBtn = $('cb-submit-btn');
+    if (submitBtn && !submitBtn.disabled) submitBtn.textContent = endpoint() ? 'Submit contribution' : 'Continue to GitHub ↗';
     renderPrecheck();
     renderStatus();
     renderUploads();
     renderUploadState();
     renderSubmitState();
     var gh = $('cb-github');
-    if (gh) gh.href = submitLink();
-    var filled = r.required.filter(function (x) { return x.ok; }).length;
-    var rail = { 1: filled + ' / ' + r.required.length + ' required fields', 2: r.uploads.length ? r.uploads.length + ' file' + (r.uploads.length === 1 ? '' : 's') + ' · ' + fmtBytes(r.bytes) : (isUrl(val('data_url')) ? 'link given' : (state.uploading ? 'uploading…' : (endpoint() ? 'no files yet' : 'no link yet'))), 3: state.submitted ? 'submitted' : (r.readyToSubmit ? 'ready' : r.ok + ' / ' + r.total + ' ready') };
-    Object.keys(rail).forEach(function (k) { var e = $('cb-rail-' + k); if (e) e.textContent = rail[k]; });
-    document.querySelectorAll('#cb-rail li').forEach(function (li) {
-      var n = Number(li.dataset.step);
-      li.classList.toggle('is-done', (n === 1 && filled === r.required.length) || (n === 2 && r.items[4].state === 'ok') || (n === 3 && !!state.submitted));
-    });
+    if (gh) {
+      gh.hidden = !state.submitted;
+      gh.href = submitLink();
+    }
   }
 
   /* ── agent-facing API ────────────────────────────────────────── */
@@ -677,7 +664,6 @@
   function focusStep(n) {
     var el = $('cb-step-' + n);
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    document.querySelectorAll('#cb-rail li').forEach(function (li) { li.classList.toggle('is-active', Number(li.dataset.step) === n); });
   }
   function clearDraft() {
     state.fields = {}; state.precheck = null; state.status = null; state.uploads = []; state.submitted = null; queue.length = 0;
@@ -721,7 +707,6 @@
     var cp = $('cb-copy-btn'); if (cp) cp.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(summaryText()).then(function () { toast('Submission summary copied.', 'success'); }); });
     var cj = $('cb-copy-json'); if (cj) cj.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(metadataJson()).then(function () { toast('metadata.json copied.', 'success'); }); });
     var cl = $('cb-clear-btn'); if (cl) cl.addEventListener('click', clearDraft);
-    document.querySelectorAll('#cb-rail li').forEach(function (li) { li.addEventListener('click', function () { focusStep(Number(li.dataset.step)); }); });
     window.addEventListener('beforeunload', function (e) { if (state.uploading) { e.preventDefault(); e.returnValue = ''; } });
     refresh();
     probeUpload();

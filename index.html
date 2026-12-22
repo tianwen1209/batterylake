@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="styles/showcase.css?v=hero-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
 <link rel="stylesheet" href="styles/preprocessing.css?v=hero-1">
-<link rel="stylesheet" href="styles/contribute.css?v=workflow-1">
+<link rel="stylesheet" href="styles/contribute.css?v=compact-1">
 <link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
@@ -2100,112 +2100,84 @@ for dataset in resp.json()["items"]:
   <div class="page" id="page-contribute">
     <div class="page-header contribute-upload-hero visual-page-hero">
       <div class="page-title">Contribute a dataset</div>
-      <div class="page-desc">Three steps: describe the dataset, point us to the raw files, submit. The team then runs the batterylake-processing skill on your files and publishes the dataset with your attribution.</div>
-      <div class="contribute-actions visual-page-actions">
-        <button class="dataset-contribute-btn" type="button" onclick="BatteryLakeContribute.focusStep(1)">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-          Start a contribution
-        </button>
-      </div>
       <img class="contribute-hero-art visual-page-hero-art" src="assets/images/contribute-hero-transparent.png" alt="" aria-hidden="true">
     </div>
 
-    <ol class="cb-rail cb-rail--3" id="cb-rail">
-      <li data-step="1" class="is-active"><span class="cb-rail-num">01</span><span>Describe</span><em id="cb-rail-1">0 / 12 required fields</em></li>
-      <li data-step="2"><span class="cb-rail-num">02</span><span>Raw data</span><em id="cb-rail-2">no link yet</em></li>
-      <li data-step="3"><span class="cb-rail-num">03</span><span>Submit</span><em id="cb-rail-3">0 / 5 ready</em></li>
-    </ol>
+    <div class="cb-layout">
+      <section class="cb-step" id="cb-step-1">
+        <div class="cb-step-head">
+          <span class="cb-step-num">01</span>
+          <h2>Dataset details</h2>
+          <button class="cb-mini-btn" id="cb-clear-btn" type="button">Clear draft</button>
+        </div>
+        <form class="cb-form" id="cb-form-meta" autocomplete="off" onsubmit="return false"></form>
+        <form class="cb-form" id="cb-form-skill" autocomplete="off" onsubmit="return false"></form>
+        <details class="cb-preview">
+          <summary>Metadata & export</summary>
+          <div class="cb-refname" id="cb-refname"></div>
+          <div class="cb-card-label">metadata.json<button class="cb-mini-btn" id="cb-copy-json" type="button">Copy</button></div>
+          <pre class="cb-json" id="cb-json"></pre>
+          <div class="cb-submit-more">
+            <button class="cb-mini-btn" id="cb-download-btn" type="button">Download ZIP</button>
+            <button class="cb-mini-btn" id="cb-copy-btn" type="button">Copy summary</button>
+          </div>
+        </details>
+      </section>
 
-    <section class="cb-step reveal" id="cb-step-1">
-      <div class="cb-step-head">
-        <span class="cb-step-num">01</span>
-        <div><h2>Describe the dataset</h2><p>Only what the catalog needs and what the processing skill needs to convert your files. Your draft stays in this browser.</p></div>
-        <div class="cb-head-actions"><button class="cb-mini-btn" id="cb-clear-btn" type="button">Clear draft</button></div>
-      </div>
-      <div class="cb-describe">
-        <div class="cb-form-wrap">
-          <div class="cb-group-title">Dataset metadata</div>
-          <form class="cb-form" id="cb-form-meta" autocomplete="off" onsubmit="return false"></form>
-          <div class="cb-group-title">For the processing skill</div>
-          <form class="cb-form" id="cb-form-skill" autocomplete="off" onsubmit="return false"></form>
-        </div>
-        <aside class="cb-preview">
-          <div class="cb-refname-card">
-            <div class="cb-card-label">Reference name</div>
-            <div class="cb-refname" id="cb-refname"></div>
-            <div class="cb-refname-note" id="cb-refname-note"></div>
+      <div class="cb-side">
+        <section class="cb-step" id="cb-step-2">
+          <div class="cb-step-head">
+            <span class="cb-step-num">02</span>
+            <h2>Raw data</h2>
           </div>
-          <div class="cb-json-card">
-            <div class="cb-card-label"><span>metadata.json</span><button class="cb-mini-btn" id="cb-copy-json" type="button">Copy</button></div>
-            <pre class="cb-json" id="cb-json"></pre>
+          <label class="cb-field" for="cb-data-link">
+            <span class="cb-field-label" id="cb-data-link-label">Public download link <b>*</b></span>
+            <input id="cb-data-link" type="url" placeholder="https://zenodo.org/records/…">
+          </label>
+          <div id="cb-upload-block" hidden>
+            <div class="cb-upload-note" id="cb-upload-note">Checking the upload service…</div>
+            <div class="cb-upload-drop" id="cb-upload-drop">
+              <span class="cb-drop-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span>
+              <div class="cb-upload-text">
+                <strong>Drop files or a folder here</strong>
+                <small>Keep original files and names.</small>
+              </div>
+              <div class="cb-upload-buttons">
+                <label class="prep-btn">Choose files<input id="cb-upload-files" type="file" multiple hidden></label>
+                <label class="prep-btn secondary">Choose folder<input id="cb-upload-folder" type="file" webkitdirectory multiple hidden></label>
+              </div>
+            </div>
+            <ul class="cb-upload-list" id="cb-upload-list" hidden></ul>
+            <div class="cb-upload-foot">
+              <span id="cb-upload-summary"></span>
+              <button class="cb-mini-btn" id="cb-upload-retry" type="button" hidden>Retry failed uploads</button>
+            </div>
           </div>
-        </aside>
-      </div>
-    </section>
+          <label class="cb-drop" id="cb-sample-drop">
+            <input id="cb-sample-input" type="file" accept=".csv,.tsv,.txt,.json">
+            <span class="cb-drop-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <span><strong>Check a sample</strong><small>CSV or JSON · Optional</small></span>
+          </label>
+          <div class="cb-result" id="cb-sample-result" hidden></div>
+          <label class="cb-status">Add status.json<input id="cb-status-input" type="file" accept=".json"></label>
+          <div class="cb-result" id="cb-status-result" hidden></div>
+        </section>
 
-    <section class="cb-step reveal" id="cb-step-2">
-      <div class="cb-step-head">
-        <span class="cb-step-num">02</span>
-        <div><h2 id="cb-step2-title">Provide the raw data</h2><p id="cb-step2-sub">Host the original cycler exports where the team can download them and paste the link. Keep the original file names; do not resample or clean.</p></div>
-      </div>
-      <div class="cb-link-block" id="cb-link-block">
-        <label class="cb-field" for="cb-data-link">
-          <span class="cb-field-label" id="cb-data-link-label">Download link to the raw data <b>*</b></span>
-          <input id="cb-data-link" type="url" placeholder="https://zenodo.org/records/… · Figshare · OneDrive / SharePoint share link · institutional repository">
-          <span class="cb-field-hint">Zenodo and Figshare are free for research data and give you a DOI; a OneDrive, Google Drive or institutional share link works too. Include every file of the release (all cells, all batches).</span>
-        </label>
-      </div>
-      <div id="cb-upload-block" hidden>
-        <div class="cb-upload-note" id="cb-upload-note">Checking the upload service…</div>
-        <div class="cb-upload-drop" id="cb-upload-drop">
-          <span class="cb-drop-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span>
-          <div class="cb-upload-text">
-            <strong>Drop files or a folder here</strong>
-            <small>Any format your cycler exports: CSV, Excel, MATLAB, Parquet, HDF5, zip… Keep the original names.</small>
+        <section class="cb-step" id="cb-step-3">
+          <div class="cb-step-head">
+            <span class="cb-step-num">03</span>
+            <h2>Submit</h2>
           </div>
-          <div class="cb-upload-buttons">
-            <label class="prep-btn">Choose files<input id="cb-upload-files" type="file" multiple hidden></label>
-            <label class="prep-btn secondary">Choose folder<input id="cb-upload-folder" type="file" webkitdirectory multiple hidden></label>
-          </div>
-        </div>
-        <ul class="cb-upload-list" id="cb-upload-list" hidden></ul>
-        <div class="cb-upload-foot">
-          <span id="cb-upload-summary"></span>
-          <button class="cb-mini-btn" id="cb-upload-retry" type="button" hidden>Retry failed uploads</button>
-        </div>
+          <details>
+            <summary id="cb-score">Submission checks</summary>
+            <ul class="cb-readiness" id="cb-readiness"></ul>
+          </details>
+          <button class="prep-btn cb-submit-btn" id="cb-submit-btn" type="button">Continue to GitHub ↗</button>
+          <div class="cb-submitted" id="cb-submitted" role="status" hidden></div>
+          <a id="cb-github" target="_blank" rel="noopener" hidden>Open GitHub issue ↗</a>
+        </section>
       </div>
-      <div class="cb-alt-row cb-alt-row--check">
-        <label class="cb-drop cb-drop--inline" id="cb-sample-drop">
-          <input id="cb-sample-input" type="file" accept=".csv,.tsv,.txt,.json">
-          <span class="cb-drop-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
-          <span><strong>Quick-check a sample <em>optional</em></strong><small>Drop one CSV or JSON excerpt (a cell, a few thousand rows). The quality engine runs locally and notes the detected channels for the reviewers.</small></span>
-        </label>
-        <label class="cb-alt-status" for="cb-status-input"><span class="cb-field-label">Already ran the processing skill?</span><span class="prep-btn secondary">Add status.json<input id="cb-status-input" type="file" accept=".json" hidden></span></label>
-      </div>
-      <div class="cb-result" id="cb-sample-result" hidden></div>
-      <div class="cb-result" id="cb-status-result" hidden></div>
-    </section>
-
-    <section class="cb-step reveal" id="cb-step-3">
-      <div class="cb-step-head">
-        <span class="cb-step-num">03</span>
-        <div><h2>Submit</h2><p>Opens a GitHub issue prefilled with your metadata, notes, checklist and data link; attach nothing else. The team takes it from there.</p></div>
-      </div>
-      <div class="cb-readiness-wrap">
-        <ul class="cb-readiness" id="cb-readiness"></ul>
-        <div class="cb-score-card">
-          <div class="cb-score-label">Readiness</div>
-          <div class="cb-score-value" id="cb-score">0 / 5</div>
-          <div class="cb-score-bar" id="cb-score-bar"></div>
-          <div class="cb-score-note" id="cb-score-note"></div>
-          <button class="prep-btn cb-submit-btn" id="cb-submit-btn" type="button">Submit contribution</button>
-          <a class="prep-btn secondary cb-submit-btn" id="cb-github" href="https://github.com/tianwen1209/BatteryLake-Benchmark-DataPrep/issues/new" target="_blank" rel="noopener">Open GitHub issue</a>
-          <div class="cb-submit-more"><button class="cb-mini-btn" id="cb-download-btn" type="button">Download a copy (.zip)</button><button class="cb-mini-btn" id="cb-copy-btn" type="button">Copy summary</button></div>
-        </div>
-      </div>
-      <div class="cb-submitted" id="cb-submitted" hidden></div>
-      <p class="cb-review-note">After submission the team runs the <a href="#preprocessing" onclick="showPage('preprocessing'); return false;">batterylake-processing skill</a> on your files. You get a <code>status.json</code> and a <a href="#quality" onclick="showPage('quality'); return false;">quality report</a>, and the dataset appears in the <a href="#datasets" onclick="showPage('datasets'); return false;">catalog</a> under your reference name with your DOI and license.</p>
-    </section>
+    </div>
   </div>
 
 </div><!-- .main -->
@@ -2255,7 +2227,7 @@ for dataset in resp.json()["items"]:
 <script src="js/digital-twin.js?v=studio-workflow-32"></script>
 <script src="js/benchmark-results.js?v=lab-3"></script>
 <script src="js/preprocessing.js"></script>
-<script src="js/contribute.js"></script>
+<script src="js/contribute.js?v=compact-1"></script>
 <script src="js/naming-sequencer.js"></script>
 <div class="ai-chat-widget" aria-live="polite">
   <button class="ai-chat-fab" id="aiChatToggle" type="button" aria-label="Open AI assistant">
