@@ -19,10 +19,14 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+class PreviewServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
+
 class BenchmarkCurvesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT)))
+        cls.server = PreviewServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT)))
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.playwright = sync_playwright().start()
         cls.browser = cls.playwright.chromium.launch(headless=True, args=['--no-sandbox'])
@@ -41,6 +45,13 @@ class BenchmarkCurvesTest(unittest.TestCase):
         self.page.route('https://**/*', lambda route:route.abort())
         self.page.goto(self.url+'#benchmarks', wait_until='networkidle')
         expect(self.page.locator('#pbr-real-chart')).to_be_visible()
+        self.ready('dataset_03','soh_estimation','xgboost')
+        expect(self.page.locator('#page-benchmarks .visual-page-hero .page-title')).to_have_text('Benchmarks')
+
+    def select_nasa_cnn(self):
+        self.page.locator('#pbr-dataset').select_option('dataset_01')
+        self.page.locator('#pbr-model').select_option('cnn')
+        self.ready('dataset_01','soh_estimation')
 
     def tearDown(self):
         self.page.close()
@@ -56,7 +67,7 @@ class BenchmarkCurvesTest(unittest.TestCase):
         self.assertNotIn('No experimental data',section.inner_text())
         self.assertNotIn('illustration',section.inner_text().lower())
         self.assertEqual(section.locator('table, a[download], svg, canvas').count(),0)
-        self.assertEqual(section.locator('select').count(),3)
+        self.assertEqual(section.locator('select:visible').count(),3)
         self.assertEqual(section.locator('[title], [data-tooltip]').count(),0)
         self.assertFalse(any('/assets/data/benchmark-results/' in u for u in self.requests))
         self.assertFalse((ROOT/'assets/data/benchmark-results').exists())
@@ -85,23 +96,27 @@ class BenchmarkCurvesTest(unittest.TestCase):
         self.assertEqual(result.returncode,0)
 
     def test_real_animation_and_training_wizard(self):
+        self.select_nasa_cnn()
         button=self.page.locator('#pbr-preview-play')
-        self.assertEqual(button.inner_text(),'Play prediction')
+        self.assertEqual(button.inner_text(),'Replay experiment')
         button.click()
         self.assertEqual(button.get_attribute('aria-pressed'),'true')
         self.assertEqual(self.page.evaluate('document.getAnimations().filter(a=>a.effect.target.id==="pbr-curve-image" && a.playState==="running").length'),1)
         button.click()
-        self.assertEqual(button.inner_text(),'Resume prediction')
+        self.assertEqual(button.inner_text(),'Resume replay')
         self.assertEqual(self.page.evaluate('document.getAnimations().filter(a=>a.effect.target.id==="pbr-curve-image" && a.playState==="paused").length'),1)
         self.page.locator('#pbr-task').select_option('rul_prediction')
         self.ready('dataset_01','rul_prediction')
-        self.assertEqual(button.inner_text(),'Play prediction')
+        self.assertEqual(button.inner_text(),'Replay experiment')
         self.assertEqual(self.page.evaluate('document.getAnimations().filter(a=>a.effect.target.id==="pbr-curve-image").length'),0)
+        self.page.locator('.lab-nav a').last.click()
         self.page.locator('#bw-flow [data-bwr-task="SOH Estimation"]').click()
         self.page.locator('#bw-wizard-next').click()
         self.assertTrue(self.page.locator('#bw-flow [data-bwr-panel="2"]').is_visible())
 
     def test_all_dataset_task_choices_and_censored_results(self):
+        self.select_nasa_cnn()
+        self.page.locator('.pbr-details summary').click()
         datasets=self.page.locator('#pbr-dataset option').evaluate_all('(options)=>options.map(o=>o.value)')
         expected=[f'dataset_{i:02d}' for i in [1,3,4,5,6,7,8,9,11,17,18,19,21,23,27,36,37,38,41]]
         self.assertEqual(datasets,expected)
@@ -114,7 +129,7 @@ class BenchmarkCurvesTest(unittest.TestCase):
                     self.ready(dataset,task)
                 self.assertEqual(self.page.locator('#pbr-status').get_attribute('data-state'),'unavailable' if unavailable else 'completed')
                 self.assertEqual(self.page.locator('#pbr-unavailable').is_visible(),unavailable)
-                self.assertEqual(self.page.locator('#pbr-models').is_visible(),not unavailable)
+                self.assertEqual(self.page.locator('#pbr-model').is_enabled(),not unavailable)
                 self.assertEqual(self.page.locator('#pbr-preview-play').is_disabled(),unavailable)
                 self.assertEqual(self.page.locator('#pbr-real-chart').is_visible(),not unavailable)
                 self.assertEqual(self.page.locator('#pbr-task').input_value(),task)
@@ -122,6 +137,8 @@ class BenchmarkCurvesTest(unittest.TestCase):
                     self.assertIn('right-censored',self.page.locator('#pbr-task-note').inner_text())
 
     def test_models_change_real_images_and_scopes_remain_distinct(self):
+        self.select_nasa_cnn()
+        self.page.locator('.pbr-details summary').click()
         hashes=[]
         for model in ['linear','rf','xgboost','lstm','transformer','cnn','pinn']:
             self.page.locator('#pbr-model').select_option(model)
@@ -153,6 +170,7 @@ class BenchmarkCurvesTest(unittest.TestCase):
             self.assertIn('Author-endpoint profile',self.page.locator('#pbr-chart-subtitle').inner_text())
 
     def test_image_failure_and_late_response_do_not_show_wrong_result(self):
+        self.select_nasa_cnn()
         pending=[]
         pattern='**/dataset_03-soh_estimation-cnn.png*'
         self.page.route(pattern,lambda route:pending.append(route))
@@ -171,12 +189,55 @@ class BenchmarkCurvesTest(unittest.TestCase):
         self.assertFalse(self.page.locator('#pbr-real-chart').is_visible())
         self.assertTrue(self.page.locator('#pbr-preview-play').is_disabled())
 
+    def test_guided_comparison_and_setup(self):
+        self.ready('dataset_03','soh_estimation','xgboost')
+        self.page.locator('#pbr-preview-controls').scroll_into_view_if_needed()
+        images=set()
+        for mode in ['source','processed','both']:
+            self.page.locator(f'#pbr-focus [data-focus="{mode}"]').click()
+            images.add(self.page.locator('#pbr-curve-image').screenshot())
+        self.assertEqual(len(images),3)
+        self.page.locator('#lab-mode button').last.click()
+        expect(self.page.locator('#lab-image')).to_be_visible()
+        self.page.locator('#lab-other').select_option('rf')
+        expect(self.page.locator('#lab-image')).to_have_attribute('src', self.url + 'assets/images/benchmark-curves/dataset_03-soh_estimation-rf.png?v=real-curves-1')
+        self.page.locator('#lab-input').select_option('source')
+        expect(self.page.locator('#lab-image')).to_have_attribute('data-focus','source')
+        self.page.locator('#published-benchmarks').screenshot(path='/tmp/bl-pair.png')
+        self.page.locator('#pbr-reuse').click()
+        expect(self.page.locator('#lab-builder')).to_be_visible()
+        self.page.screenshot(path='/tmp/bl-builder.png')
+        self.assertEqual(self.page.evaluate('[BWR.current,BWR.datasetId,BWR.task,[...BWR.models]]'),
+                         [2,'dataset_03','SOH Estimation',['XGBoost','Random Forest']])
+        self.page.locator('.lab-nav a').first.click()
+        self.page.locator('#pbr-dataset').select_option('dataset_09')
+        self.page.locator('#pbr-task').select_option('rul_prediction')
+        self.ready('dataset_09','rul_prediction','xgboost')
+        expect(self.page.locator('#pbr-focus')).to_be_hidden()
+
+    def test_search_and_builder_route(self):
+        self.page.locator('.lab-find').first.click()
+        self.page.locator('#lab-search input').fill('HUST')
+        self.page.locator('#lab-search div button').click()
+        self.ready('dataset_41','soh_estimation','xgboost')
+        self.page.goto(self.url+'#benchmarks/run')
+        expect(self.page.locator('#lab-builder')).to_be_visible()
+        self.page.reload(wait_until='networkidle')
+        expect(self.page.locator('#lab-builder')).to_be_visible()
+        expect(self.page.locator('#page-benchmarks .visual-page-hero .page-title')).to_have_text('Run Your Own Benchmark')
+        for width in (1440, 1024, 390):
+            self.page.set_viewport_size({'width':width,'height':900})
+            self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+            self.page.screenshot(path=f'/tmp/lab-run-{width}.png')
+
     def test_responsive_light_and_dark(self):
         for width in [1440,390]:
             self.page.set_viewport_size({'width':width,'height':1000})
             for theme in ['light','dark']:
                 self.page.evaluate('(theme)=>document.documentElement.dataset.theme=theme',theme)
                 self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+                self.page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+                self.page.screenshot(path=f'/tmp/bl-intro-{width}-{theme}.png')
                 self.page.locator('#published-benchmarks').screenshot(path=f'/tmp/batterylake-real-curves-{width}-{theme}.png')
 
 

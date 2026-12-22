@@ -27,7 +27,7 @@
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
 <link rel="stylesheet" href="styles/preprocessing.css?v=numbered-cards-8">
 <link rel="stylesheet" href="styles/contribute.css?v=workflow-1">
-<link rel="stylesheet" href="styles/benchmark-results.css?v=real-curves-1">
+<link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-1">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
 <link rel="stylesheet" href="styles/quality.css?v=6">
@@ -581,54 +581,223 @@ for ds in resp.json()["items"]:
        ═══════════════════════════════════════ -->
   <div class="page" id="page-benchmarks">
     <div class="page-header benchmarks-hero visual-page-hero">
-      <div class="page-title">Benchmarks</div>
-      <div class="page-desc">Configure SOH &amp; RUL benchmarking experiments, build reproducible training packages, and compare model performance across curated BatteryLake datasets.</div>
+      <div class="page-title" id="lab-title">Benchmarks</div>
+      <div class="page-desc" id="lab-description">Explore battery health and lifetime predictions across 19 datasets and 7 models. Compare two data preparation methods or two models on the same test cell.</div>
       <img class="benchmarks-hero-art visual-page-hero-art" src="assets/images/benchmarks-hero-reference.png?v=1" alt="" aria-hidden="true">
     </div>
+    <nav class="lab-nav" aria-label="Benchmarks">
+      <a href="#benchmarks" aria-current="page">Benchmark Results</a>
+      <a href="#benchmarks/run">Run Experiments</a>
+    </nav>
+    <section class="published-benchmarks pbr-intro">
+      <div class="pbr-heading"><h2>How it works</h2><span class="lab-tag">Paired runs · Schematic</span></div>
+      <div class="lab-diagram" role="img" aria-label="Paired experiment schematic. Voltage, current and temperature records from one dataset follow two paths. Train the same model on source and BatteryLake processed inputs. Compare both predictions with the same test cell reference.">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs>
+            <!-- Original schematic artwork. All paths are conceptual. -->
+            <pattern id="ga-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+              <path d="M0 4L4 0" stroke="currentColor" opacity=".45" stroke-width=".8"/>
+            </pattern>
+            <pattern id="ga-grid" width="40" height="32" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0V32" stroke="currentColor" opacity=".18" fill="none"/>
+            </pattern>
+            <g id="ga-cell" stroke="currentColor" stroke-width="1.65" fill="none">
+              <ellipse rx="41" ry="14"/>
+              <ellipse rx="35" ry="11" stroke-width="1"/>
+              <path d="M-41 0v12q5 6 0 10v104a41 14 0 0 0 82 0V22q-5-4 0-10V0"/>
+              <path d="M-41 8a41 14 0 0 0 82 0M-41 13a41 14 0 0 0 82 0M-41 21a41 14 0 0 0 82 0M-41 120a41 14 0 0 0 82 0" stroke-width="1"/>
+              <path d="M-18 -10v10a18 6 0 0 0 36 0v-10" class="ga-paper"/>
+              <ellipse cy="-10" rx="18" ry="6" class="ga-paper"/>
+              <path d="M-6 -10H6M0 -12v4M-34 33v83M-30 35v82M-25 37v80" stroke-width="1"/>
+              <path d="M-15 42Q18 46 41 32V111Q18 125-15 121Z" fill="url(#ga-hatch)"/>
+              <path d="M-10 46Q18 50 37 39V109Q16 119-10 117Z" class="ga-paper"/>
+              <path d="M-4 47v70M1 47v70M6 47v70M11 47v69M16 46v69M21 45v69M26 44v69M31 42v69" stroke-width="1.2"/>
+              <path d="M-28 133v5M-24 134v5M-20 135v5M-16 136v5M-12 137v5" stroke-width=".8"/>
+            </g>
+            <g id="ga-data">
+              <text id="ga-input-heading" class="ga-head" x="0" y="21"><tspan class="ga-index">a</tspan>　Battery data</text>
+              <g id="ga-sensor" transform="translate(65 80)">
+                <use href="#ga-cell"/>
+                <g fill="none" stroke="currentColor" stroke-width="1.25">
+                  <path d="M0 -17V-30H66V16H87M0 140V151H66V102H87M36 74H54V59H87"/>
+                  <circle cx="36" cy="74" r="3" class="ga-paper"/>
+                  <circle cx="101" cy="16" r="14"/><circle cx="101" cy="59" r="14"/><circle cx="101" cy="102" r="14"/>
+                </g>
+                <g text-anchor="middle" font-style="italic"><text x="101" y="21">V</text><text x="101" y="64">T</text><text x="101" y="107">I</text></g>
+              </g>
+              <text x="96" y="269" text-anchor="middle" class="ga-note">Cycling records</text>
+            </g>
+            <!-- Conceptual signal traces only. Uneven samples above, aligned cycles below. -->
+            <g id="ga-source-signals" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M0 18L4 12 7 15 11 8 16 10 19 4 23 7 29 3 35 5 37 2 40 7 45 6 49 11 52 8 55 20 57 10 64 14 67 12 73 19 77 16 81 20 85 12 89 15 93 7 98 10 103 5 110 7 114 3 122 5 125 2 128 8 135 6 140 12 145 8 150 14 155 12 160 17 166 14 171 20 177 17 180 21 184 11 188 14 193 6 198 8 206 3 210 6 216 3 218 8 225 7 231 13 236 10 240 16 244 14 252 20"/>
+              <path d="M0 43L6 46 10 41 15 44 19 37 24 40 29 34 35 36 38 31 43 35 46 32 54 39 58 36 61 42 68 40 71 45 76 42 82 46 89 43 94 45 99 39 103 42 107 36 111 39 116 33 121 35 124 28 127 37 131 33 136 39 143 36 147 42 154 40 157 45 163 42 170 46 175 43 181 45 185 41 191 43 195 36 201 39 205 33 210 35 216 31 222 37 226 34 231 41 236 38 239 44 244 42 252 46"/>
+              <path d="M0 64H5V57L11 59 15 55 23 58 26 56 31 59 35 57 40 64H45V73L52 70 57 74 62 72 65 60 68 73 73 71 79 73V64H84V56L90 59 94 56 103 58 107 55 113 59 118 57 123 64H130V72L136 74 144 70 149 73 156 71 161 74 167 72 174 73V64H181V57L188 59 195 56 198 58 204 55 210 58 215 57 220 64H224V73L231 71 235 74 241 71 246 73 252 72"/>
+              <g fill="currentColor" stroke="none">
+                <circle cx="55" cy="20" r="2.5"/><circle cx="124" cy="28" r="2.5"/><circle cx="65" cy="60" r="2.5"/>
+              </g>
+            </g>
+            <g id="ga-processed-signals" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M0 16Q9 4 32 3H44V6Q75 11 80 18L86 16Q96 4 118 3H130V6Q161 11 166 18L172 16Q182 4 204 3H216V6Q247 11 252 18"/>
+              <path d="M0 44Q9 44 23 36T44 35C53 37 60 47 86 44Q95 44 109 36T130 35C139 37 146 47 172 44Q181 44 195 36T216 35C225 37 232 47 252 44"/>
+              <path d="M0 57H33Q40 57 43 64H47V72H80V64H86V57H119Q126 57 129 64H133V72H166V64H172V57H205Q212 57 215 64H219V72H252V64"/>
+            </g>
+            <g id="ga-network">
+              <g stroke="currentColor" fill="none" opacity=".47" stroke-width="1.25">
+                <path d="M0 10L44 0 0 34 44 22 0 58 44 44 0 10 44 22M0 34L44 44M0 10L44 66 0 58 44 0M0 34L44 66"/>
+                <path d="M44 0L88 10 44 22 88 34 44 44 88 58 44 66 88 34 44 0 88 58 44 22M44 44L88 10 44 66M88 10L128 34H88M88 58L128 34"/>
+              </g>
+              <g stroke="currentColor" stroke-width="2" class="ga-paper">
+                <circle cy="10" r="5"/><circle cy="34" r="5"/><circle cy="58" r="5"/>
+                <circle cx="44" r="5"/><circle cx="44" cy="22" r="5"/><circle cx="44" cy="44" r="5"/><circle cx="44" cy="66" r="5"/>
+                <circle cx="88" cy="10" r="5"/><circle cx="88" cy="34" r="5"/><circle cx="88" cy="58" r="5"/>
+                <circle cx="128" cy="34" r="7" fill="currentColor"/>
+              </g>
+            </g>
+            <g id="ga-arm">
+              <rect width="298" height="82" rx="6" fill="currentColor" opacity=".065"/>
+              <g font-size="12" text-anchor="middle" font-style="italic" fill="currentColor"><text x="16" y="19">V</text><text x="16" y="45">T</text><text x="16" y="71">I</text></g>
+              <path d="M31 28H284M31 54H284" stroke="currentColor" opacity=".23" stroke-dasharray="3 3"/>
+              <path d="M306 41H348m-7-5 7 5-7 5" stroke="currentColor" stroke-width="2" fill="none"/>
+              <use href="#ga-network" x="364" y="8"/>
+            </g>
+            <g id="ga-pair">
+              <text class="ga-head" y="21"><tspan class="ga-index">b</tspan>　Input preparation</text>
+              <text class="ga-head" x="342" y="21"><tspan class="ga-index">c</tspan>　Same model</text>
+              <g class="ga-source">
+                <text fill="currentColor" x="1" y="56">Source data</text>
+                <use href="#ga-arm" y="65"/>
+                <use href="#ga-source-signals" x="31" y="68"/>
+              </g>
+              <g class="ga-processed">
+                <text fill="currentColor" x="1" y="181">BatteryLake processed</text>
+                <use href="#ga-arm" y="190"/>
+                <path d="M117 195V267M203 195V267" stroke="currentColor" opacity=".45" stroke-dasharray="3 3"/>
+                <use href="#ga-processed-signals" x="31" y="193"/>
+              </g>
+              <path d="M-2 159H508" class="ga-rule" stroke-dasharray="3 5"/>
+              <text class="ga-note" x="428" y="164" text-anchor="middle" stroke="var(--surface)" stroke-width="10" paint-order="stroke">Fixed split</text>
+            </g>
+            <g id="ga-output">
+              <text id="ga-output-heading" class="ga-head" y="21"><tspan class="ga-index">d</tspan>　Prediction comparison</text>
+              <g id="ga-plot" transform="translate(22 60)" fill="none">
+                <rect width="240" height="160" fill="url(#ga-grid)"/>
+                <path d="M0 0V160H240" stroke="currentColor" stroke-width="1.3"/>
+                <g stroke-width="2.6">
+                  <path stroke="#0aa38b" d="M7 16C51 22 61 39 106 47S174 57 196 92 213 123 235 143"/>
+                  <path class="ga-source" stroke="currentColor" stroke-dasharray="6 5" d="M7 27Q40 10 73 37T140 51Q168 42 193 103T235 134"/>
+                  <path class="ga-processed" stroke="currentColor" d="M7 10Q34 30 62 29T106 53Q137 69 157 58T198 89Q216 129 235 150"/>
+                </g>
+                <g fill="var(--surface)" stroke="#0aa38b" stroke-width="2">
+                  <circle cx="7" cy="16" r="3.5"/><circle cx="106" cy="47" r="3.5"/><circle cx="196" cy="92" r="3.5"/><circle cx="235" cy="143" r="3.5"/>
+                </g>
+              </g>
+              <g class="ga-note">
+                <text x="23" y="51">SOH</text><text x="262" y="239" text-anchor="end">Cycle</text>
+                <g id="ga-key-0"><path d="M0 265h17" stroke="#0aa38b" stroke-width="2.5"/><text x="22" y="269">Reference</text></g>
+                <g id="ga-key-1"><path d="M94 265h17" class="ga-source" stroke="currentColor" stroke-dasharray="5 3" stroke-width="2.5"/><text x="116" y="269">Source</text></g>
+                <g id="ga-key-2"><path d="M171 265h17" class="ga-processed" stroke="currentColor" stroke-width="2.5"/><text x="193" y="269">Processed</text></g>
+              </g>
+            </g>
+          </defs>
+        </svg>
+        <svg class="ga-wide" viewBox="0 0 1100 284" aria-hidden="true">
+          <use href="#ga-data" x="4"/>
+          <use href="#ga-pair" x="249"/>
+          <use href="#ga-output" x="826"/>
+          <g fill="none" stroke-width="2">
+            <path d="M191 139H201Q214 139 214 126V118Q214 106 226 106H241m-7-5 7 5-7 5" class="ga-source" stroke="currentColor"/>
+            <path d="M201 139Q214 139 214 152V219Q214 231 226 231H241m-7-5 7 5-7 5" class="ga-processed" stroke="currentColor"/>
+            <path d="M755 107H775Q789 107 789 121V145Q789 159 803 159" class="ga-source" stroke="currentColor"/>
+            <path d="M755 232H775Q789 232 789 218V173Q789 159 803 159" class="ga-processed" stroke="currentColor"/>
+            <path d="M803 159H837m-7-5 7 5-7 5" stroke="currentColor"/>
+          </g>
+        </svg>
+        <svg class="ga-small" viewBox="0 0 325 442" aria-hidden="true">
+          <use href="#ga-input-heading" transform="translate(5 20) scale(.69)"/>
+          <text x="21" y="53" font-size="11">Cycling records</text>
+          <use href="#ga-sensor" transform="translate(159 -20) scale(.43)"/>
+          <path d="M5 88H320M5 285H320" class="ga-rule"/>
+          <use href="#ga-pair" transform="translate(5 99) scale(.63)"/>
+          <use href="#ga-output-heading" transform="translate(5 295) scale(.69)"/>
+          <use href="#ga-plot" transform="translate(-5 299) scale(.59)"/>
+          <g font-size="11">
+            <text x="8" y="329">SOH</text><text x="150" y="439" text-anchor="end">Cycle</text>
+            <use href="#ga-key-0" transform="translate(182 92)"/>
+            <use href="#ga-key-1" transform="translate(88 116)"/>
+            <use href="#ga-key-2" transform="translate(11 140)"/>
+          </g>
+        </svg>
+      </div>
+    </section>
 
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <!-- Dim blue or orange pixels in the public image. Keep the reference visible. -->
+        <filter id="pbr-source-focus" color-interpolation-filters="sRGB">
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 2 -2 0 1"/>
+          <feComposite in="SourceGraphic" operator="in"/>
+        </filter>
+        <filter id="pbr-processed-focus" color-interpolation-filters="sRGB">
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.5 2.5 0 0 1"/>
+          <feComposite in="SourceGraphic" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
+    <dialog id="lab-search" aria-label="Search options">
+      <form method="dialog"><input type="search" autofocus aria-label="Filter options"><button aria-label="Close search">×</button></form>
+      <div></div>
+    </dialog>
     <section class="published-benchmarks" id="published-benchmarks" aria-labelledby="pbr-title">
       <div class="pbr-heading">
-        <h2 id="pbr-title">Benchmark results</h2>
+        <h2 id="pbr-title">Explore results</h2>
+        <div class="lab-switch" id="lab-mode">
+          <button type="button" aria-pressed="true">Data comparison</button>
+          <button type="button" aria-pressed="false">Model comparison</button>
+        </div>
       </div>
       <div class="pbr-filters" aria-label="Browse benchmark experiments">
-        <label for="pbr-dataset">Dataset<select id="pbr-dataset"></select></label>
-        <label for="pbr-task">Task<select id="pbr-task"><option value="soh_estimation">SOH estimation</option><option value="rul_prediction">RUL prediction</option></select></label>
-        <label for="pbr-model">Model<select id="pbr-model"><option value="linear">Linear Regression</option><option value="rf">Random Forest</option><option value="xgboost">XGBoost</option><option value="lstm">LSTM</option><option value="transformer">Transformer</option><option value="cnn" selected>CNN</option><option value="pinn">PINN</option></select></label>
+        <label for="pbr-dataset">Dataset · 19<select id="pbr-dataset"></select></label>
+        <label for="pbr-task">Task · 2<select id="pbr-task"><option value="soh_estimation">SOH estimation</option><option value="rul_prediction">RUL prediction</option></select></label>
+        <label for="pbr-model"><span id="lab-first">Model · 7</span><select id="pbr-model"><option value="linear">Linear Regression</option><option value="rf">Random Forest</option><option value="xgboost">XGBoost</option><option value="lstm">LSTM</option><option value="transformer">Transformer</option><option value="cnn" selected>CNN</option><option value="pinn">PINN</option></select></label>
+        <label hidden>Model B<select id="lab-other"></select></label>
+        <label hidden>Input focus<select id="lab-input"><option value="processed">BatteryLake</option><option value="source">Source</option></select></label>
       </div>
       <div class="pbr-explorer">
-        <section class="pbr-scope" aria-labelledby="pbr-selection-title" aria-live="polite" aria-atomic="true">
-          <div class="pbr-scope-intro">
-            <p class="pbr-status" id="pbr-status"></p>
-            <h3 id="pbr-selection-title"></h3>
-            <p class="pbr-task-name" id="pbr-task-name"></p>
-          </div>
-          <dl class="pbr-fact-list">
-            <div><dt>Source</dt><dd id="pbr-source"></dd></div>
-            <div><dt>Experiment scope</dt><dd id="pbr-scope-note"></dd></div>
-            <div><dt>Task definition</dt><dd id="pbr-task-note"></dd></div>
-          </dl>
-          <div id="pbr-models">
-            <h4>Models evaluated <span>· Unranked</span></h4>
-            <ul class="pbr-model-list"><li>Linear Regression</li><li>Random Forest</li><li>XGBoost</li><li>LSTM</li><li>Transformer</li><li>CNN</li><li>PINN</li></ul>
-          </div>
-        </section>
         <div class="pbr-visual">
           <div class="pbr-preview-heading" id="pbr-preview-controls">
             <p id="pbr-curve-context"></p>
-            <button type="button" id="pbr-preview-play" aria-pressed="false" disabled>Play prediction</button>
+            <button type="button" id="pbr-preview-play" aria-pressed="false" disabled>Replay experiment</button>
           </div>
           <p class="pbr-chart-message" id="pbr-chart-message" role="status">Loading prediction curves…</p>
           <figure class="pbr-preview-card" id="pbr-real-chart" hidden>
             <figcaption><h3 id="pbr-chart-title"></h3><p id="pbr-chart-subtitle"></p></figcaption>
-            <div class="pbr-chart-plot">
-              <span class="pbr-axis-title" id="pbr-y-label"></span>
-              <img id="pbr-curve-image" width="1280" height="640" alt="" decoding="async">
+            <div class="pbr-actions" id="pbr-focus" role="group" aria-label="Highlight a prediction alongside the reference">
+              <button type="button" data-focus="both" aria-pressed="true">Compare both</button>
+              <button type="button" data-focus="source" aria-pressed="false">Focus on source</button>
+              <button type="button" data-focus="processed" aria-pressed="false">Focus on BatteryLake</button>
             </div>
-            <div class="pbr-x-labels"><span>Earlier</span><span id="pbr-x-label"></span><span>Later</span></div>
+            <div class="lab-plots">
+              <div>
+                <h4 id="lab-a" hidden></h4>
+                <div class="pbr-chart-plot">
+                  <span class="pbr-axis-title" id="pbr-y-label"></span>
+                  <img id="pbr-curve-image" width="1280" height="640" alt="" decoding="async">
+                </div>
+                <div class="pbr-x-labels"><span>Earlier</span><span id="pbr-x-label"></span><span>Later</span></div>
+              </div>
+              <div hidden id="lab-second">
+                <h4 id="lab-b"></h4>
+                <div class="pbr-chart-plot">
+                  <span class="pbr-axis-title" id="lab-y"></span>
+                  <img id="lab-image" width="1280" height="640" alt="" decoding="async">
+                </div>
+                <div class="pbr-x-labels"><span>Earlier</span><span id="lab-x"></span><span>Later</span></div>
+              </div>
+            </div>
             <div class="pbr-preview-legend">
-              <span><i class="pbr-reference-key"></i>Reference target</span>
+              <span><i class="pbr-reference-key"></i>Reference (ground truth)</span>
               <span id="pbr-raw-legend"><i class="pbr-raw-key"></i><span id="pbr-raw-label">Raw-input prediction</span></span>
-              <span><i class="pbr-prediction-key"></i>Processed-input prediction</span>
+              <span><i class="pbr-prediction-key"></i>BatteryLake prediction</span>
             </div>
           </figure>
           <div class="pbr-unavailable" id="pbr-unavailable" hidden>
@@ -640,11 +809,29 @@ for ds in resp.json()["items"]:
           <p class="pbr-footer" id="pbr-curve-note">Curves use recorded test targets and saved model predictions. Overlapping predictions may appear as one line.</p>
         </div>
       </div>
-      <p class="pbr-footer">Each chart shows a fixed test cell from the selected experiment. Numerical metrics and rankings are reserved for publication.</p>
+      <details class="pbr-details"><summary>Experiment details</summary>
+        <section class="pbr-scope" aria-labelledby="pbr-selection-title" aria-live="polite" aria-atomic="true">
+          <div class="pbr-scope-intro">
+            <p class="pbr-status" id="pbr-status"></p>
+            <h3 id="pbr-selection-title"></h3>
+            <p class="pbr-task-name" id="pbr-task-name"></p>
+          </div>
+          <dl class="pbr-fact-list">
+            <div><dt>Source</dt><dd id="pbr-source"></dd></div>
+            <div><dt>Experiment scope</dt><dd id="pbr-scope-note"></dd></div>
+            <div><dt>Task definition</dt><dd id="pbr-task-note"></dd></div>
+          </dl>
+        </section>
+      </details>
+      <div class="pbr-actions lab-cta">
+        <button type="button" id="pbr-reuse">Use current setup →</button>
+        <button type="button" id="pbr-new">New experiment</button>
+      </div>
     </section>
 
-    <section class="benchmark-workbench" aria-labelledby="benchmark-workbench-title">
-      <div class="pbr-workbench-heading"><h2 id="benchmark-workbench-title">Run your own benchmark</h2></div>
+    <section class="benchmark-workbench" id="lab-builder" hidden aria-label="Run experiments">
+      <p id="pbr-setup" role="status"></p>
+      <div class="lab-workspace">
       <div class="bw-flow" id="bw-flow">
       <div class="bw-progress bw-flow-progress" aria-label="Benchmark workflow steps">
         <button class="bw-pstep active" type="button" data-bwr-step="1" onclick="bwWizardGo(1)"><span class="bw-pnum">01</span><span class="bw-pcopy"><span class="bw-plabel">Select Task</span></span></button>
@@ -660,12 +847,12 @@ for ds in resp.json()["items"]:
           <div class="bw-step-title">Choose Evaluation Task</div>
           <div class="bw-task-grid">
             <button class="bw-choice-card" type="button" data-bwr-task="SOH Estimation" onclick="bwSelectTask('SOH Estimation')">
-              <span class="bw-choice-title">SOH Estimation</span>
-              <span class="bw-choice-sub">Assess the current health and capacity fade of the battery.</span>
+              <svg class="lab-task" viewBox="0 0 170 80" aria-hidden="true"><path d="M4 4V70H166" stroke="currentColor" opacity=".25" fill="none"/><path d="M5 11Q68 13 101 26T160 62" stroke="currentColor" stroke-width="3" fill="none"/></svg><span class="bw-choice-title">SOH Estimation</span>
+              <span class="bw-choice-sub">How healthy is the battery?</span>
             </button>
             <button class="bw-choice-card" type="button" data-bwr-task="RUL Prediction" onclick="bwSelectTask('RUL Prediction')">
-              <span class="bw-choice-title">RUL Prediction</span>
-              <span class="bw-choice-sub">Forecast how many cycles or hours the battery has left before retirement.</span>
+              <svg class="lab-task" viewBox="0 0 170 80" aria-hidden="true"><path d="M4 4V70H166" stroke="currentColor" opacity=".25" fill="none"/><path d="M5 10L160 65" stroke="currentColor" stroke-width="3" fill="none"/></svg><span class="bw-choice-title">RUL Prediction</span>
+              <span class="bw-choice-sub">How much useful life remains?</span>
             </button>
           </div>
           <span id="bw-sum-task" class="bw-hidden-sync">SOH Estimation</span>
@@ -874,8 +1061,12 @@ bash run_benchmark.sh</pre>
         </div>
       </div>
     </div>
+      <details class="lab-summary" open>
+        <summary>Experiment setup</summary>
+        <dl id="lab-summary"></dl>
+      </details>
+      </div>
     </section>
-
   </div>
 
   <!-- Battery Digital Twin Studio: local, illustrative workflow prototype. -->
@@ -2016,9 +2207,9 @@ for dataset in resp.json()["items"]:
 <script src="js/quality-engine.js"></script>
 <script src="js/dataset-metadata.js?v=catalog-redesign-4"></script>
 <script src="js/datasets-page.js?v=catalog-redesign-12"></script>
-<script src="js/main.js?v=quality-report-5"></script>
+<script src="js/main.js?v=lab-3"></script>
 <script src="js/digital-twin.js?v=studio-workflow-31"></script>
-<script src="js/benchmark-results.js?v=real-curves-1"></script>
+<script src="js/benchmark-results.js?v=lab-3"></script>
 <script src="js/preprocessing.js"></script>
 <script src="js/contribute.js"></script>
 <script src="js/naming-sequencer.js"></script>

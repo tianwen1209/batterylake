@@ -82,19 +82,147 @@
   const curveImage = document.getElementById('pbr-curve-image');
   const message = document.getElementById('pbr-chart-message');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let companion = null;
   let animation = null, started = false, inView = false, generation = 0, catalog = null;
   datasets.forEach(dataset => datasetSelect.add(new Option(`${dataset.id.replace('dataset_', '')} · ${dataset.name}`, dataset.id)));
   function text(id, value) {document.getElementById(id).textContent = value;}
+  datasetSelect.value = 'dataset_03';
+  modelSelect.value = 'xgboost';
+  const focusGroup = document.getElementById('pbr-focus');
+  const byId = id => document.getElementById(id);
+  const page = byId('page-benchmarks');
+  const other = byId('lab-other');
+  const input = byId('lab-input');
+  const secondImage = byId('lab-image');
+  const modes = byId('lab-mode').children;
+  let paired = false;
+  for (const option of modelSelect.options) other.add(option.cloneNode(true));
+  other.value = 'lstm';
+  const search = byId('lab-search');
+  const query = search.querySelector('input');
+  const matches = search.querySelector('div');
+  search.querySelector('form').addEventListener('submit', event => {
+    if (!event.submitter) {
+      event.preventDefault();
+      matches.querySelector('button')?.click();
+    }
+  });
+  for (const select of [datasetSelect, modelSelect, other]) {
+    const name = select === datasetSelect ? 'datasets' : 'models';
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'lab-find';
+    open.setAttribute('aria-label', 'Search ' + name);
+    open.addEventListener('click', () => {
+      query.value = '';
+      query.placeholder = 'Search ' + name;
+      query.oninput = () => {
+        matches.replaceChildren();
+        for (const option of select.options) {
+          const row = select === datasetSelect && bwrRows().find(d => d.dataset_id === option.value);
+          const chemistry = row?.cathode_chemistries?.join(' / ');
+          const label = option.text + (chemistry ? ' · ' + chemistry : '');
+          if (option.disabled || !label.toLowerCase().includes(query.value.trim().toLowerCase())) continue;
+          const pick = document.createElement('button');
+          pick.textContent = label;
+          pick.onclick = () => {
+            select.value = option.value;
+            search.close();
+            render();
+          };
+          matches.append(pick);
+        }
+        if (!matches.children.length) matches.textContent = 'No matches';
+      };
+      query.oninput();
+      search.showModal();
+    });
+    select.before(open);
+  }
+  const subtitle = byId('lab-description').textContent;
+  function showView() {
+    const run = page.dataset.view === 'run';
+    root.hidden = run;
+    page.querySelector('.pbr-intro').hidden = run;
+    byId('lab-builder').hidden = !run;
+    text('lab-title', run ? 'Run Your Own Benchmark' : 'Benchmarks');
+    text('lab-description', run ? 'Choose your data and models, download a training package and run it locally. Import your results here to explore the predictions.' : subtitle);
+    page.querySelectorAll('.lab-nav a').forEach((link, i) => {
+      link.setAttribute('aria-current', i === Number(run) ? 'page' : 'false');
+    });
+    if (run) pause();
+  }
+  new MutationObserver(showView).observe(page, {attributes:true, attributeFilter:['data-view']});
+  showView();
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#benchmarks')) page.scrollIntoView({block:'start'});
+  });
+  const compact = matchMedia('(max-width: 1150px)');
+  function sizeSummary() {page.querySelector('.lab-summary').open = !compact.matches;}
+  sizeSummary();
+  compact.addEventListener('change', sizeSummary);
+  Array.from(modes).forEach((mode, index) => mode.addEventListener('click', () => {
+    paired = index === 1;
+    root.classList.toggle('is-paired', paired);
+    for (const item of modes) item.setAttribute('aria-pressed', String(item === mode));
+    other.parentElement.hidden = input.parentElement.hidden = !paired;
+    byId('lab-second').hidden = byId('lab-a').hidden = !paired;
+    text('lab-first', paired ? 'Model A' : 'Model · 7');
+    render();
+  }));
+  other.addEventListener('change', render);
+  input.addEventListener('change', render);
+  function focusPrediction(mode) {
+    curveImage.dataset.focus = mode;
+    for (const control of focusGroup.children) {
+      control.setAttribute('aria-pressed', String(control.dataset.focus === mode));
+    }
+  }
+  focusGroup.addEventListener('click', event => {
+    if (event.target.dataset.focus) focusPrediction(event.target.dataset.focus);
+  });
+  function startSetup(reuse) {
+    if ((BWR.task || BWR.datasetId || BWR.models.size || BWR.uploaded) &&
+        !confirm('Replace the current setup and clear any imported results from this page?')) return;
+    bwRunAnotherBenchmark();
+    let note = '';
+    if (reuse) {
+      bwSelectTask(taskSelect.value === 'soh_estimation' ? 'SOH Estimation' : 'RUL Prediction');
+      bwToggleModel(document.querySelector('#bw-flow [data-model-id="' + modelSelect.value + '"]'));
+      if (paired) bwToggleModel(document.querySelector('#bw-flow [data-model-id="' + other.value + '"]'));
+      const id = datasetSelect.value;
+      const index = bwrDetailsReady ? bwFlowFilteredDatasets().findIndex(row => row.dataset_id === id) : -1;
+      if (index >= 0 && bwrDatasetRow(id)) {
+        BWR.datasetPage = Math.floor(index / BWR.datasetPageSize) + 1;
+        bwSelectDataset(id);
+      } else {
+        note = 'Dataset unavailable in the local builder. Choose a dataset and input signals.';
+      }
+      bwWizardNext();
+    }
+    text('pbr-setup', note);
+    location.hash = 'benchmarks/run';
+  }
+  document.getElementById('pbr-reuse').addEventListener('click', () => startSetup(true));
+  document.getElementById('pbr-new').addEventListener('click', () => startSetup(false));
   async function render() {
     const current = ++generation;
     if (animation) {animation.onfinish = null; animation.cancel();}
+    companion?.cancel(); companion = null;
     animation = null; started = false;
     chart.hidden = true; button.disabled = true;
-    button.textContent = 'Play prediction'; button.setAttribute('aria-pressed', 'false');
+    button.textContent = 'Replay experiment'; button.setAttribute('aria-pressed', 'false');
     const dataset = datasets.find(d => d.id === datasetSelect.value);
     const isSoh = taskSelect.value === 'soh_estimation';
     const definition = isSoh ? dataset.soh : dataset.rul;
     const available = Boolean(definition);
+    document.getElementById('pbr-reuse').disabled = !available;
+    if (other.value === modelSelect.value) other.value = modelSelect.value === 'lstm' ? 'xgboost' : 'lstm';
+    for (const option of other.options) option.disabled = option.value === modelSelect.value;
+    other.disabled = input.disabled = !available;
+    root.querySelectorAll('.lab-find').forEach(control => {
+      control.disabled = control.nextElementSibling !== datasetSelect && !available;
+    });
     text('pbr-selection-title', dataset.name);
     text('pbr-task-name', isSoh ? 'SOH estimation' : 'RUL prediction');
     text('pbr-status', available ? 'Experiments completed' : 'Point-value RUL unavailable');
@@ -103,7 +231,7 @@
     text('pbr-scope-note', dataset.scope);
     text('pbr-task-note', definition || dataset.unavailable);
     text('pbr-unavailable-note', dataset.unavailable || '');
-    document.getElementById('pbr-models').hidden = !available;
+
     document.getElementById('pbr-unavailable').hidden = available;
     document.getElementById('pbr-preview-controls').hidden = !available;
     document.getElementById('pbr-curve-note').hidden = !available;
@@ -114,22 +242,41 @@
     const entry = catalog?.entries.find(e => e.dataset_id === dataset.id && e.task === taskSelect.value && e.model === modelSelect.value);
     if (!entry) {message.textContent = 'This prediction chart is currently unavailable.'; return;}
     const modelName = catalog.models[entry.model];
+    const peer = paired && catalog.entries.find(e => e.dataset_id === entry.dataset_id &&
+      e.task === entry.task && e.model === other.value && e.cell === entry.cell && e.protocol === entry.protocol);
+    if (paired && !peer) {message.textContent = 'No matching test cell.'; return;}
+    input.disabled = !entry.raw_comparison;
+    if (input.disabled) input.value = 'processed';
+    focusGroup.hidden = paired || !entry.raw_comparison;
+    focusPrediction(paired ? input.value : 'both');
+    secondImage.dataset.focus = input.value;
+    text('lab-a', modelName);
+    text('lab-b', paired ? catalog.models[peer.model] : '');
+    text('lab-y', isSoh ? 'State of health' : 'Remaining useful life');
+    text('lab-x', entry.axis_label);
     text('pbr-curve-context', entry.protocol);
-    text('pbr-chart-title', `${isSoh ? 'SOH estimation' : 'RUL prediction'} · ${modelName}`);
+    text('pbr-chart-title', `${isSoh ? 'SOH estimation' : 'RUL prediction'} · ${paired ? dataset.name : modelName}`);
     text('pbr-chart-subtitle', `Test cell ${entry.cell} · ${entry.profile}`);
     text('pbr-y-label', isSoh ? 'State of health' : 'Remaining useful life');
     text('pbr-x-label', entry.axis_label);
     document.getElementById('pbr-raw-legend').hidden = !entry.raw_comparison;
-    text('pbr-raw-label', dataset.source === copySource ? 'Source-copy prediction' : 'Raw-input prediction');
-    text('pbr-curve-note', entry.raw_comparison
-      ? 'Curves use recorded test targets and saved model predictions. Overlapping predictions may appear as one line.'
-      : 'This temporal experiment compares recorded test targets with processed-input predictions. A paired raw-input run is not available for this protocol.');
+    text('pbr-raw-label', dataset.source === copySource ? 'Source-copy prediction' : 'Source prediction');
+    text('pbr-curve-note', (paired ? 'Independent scales · Compare shapes only. ' : '') +
+      (entry.raw_comparison ? 'One test cell · Focus dims the other line. Overlaps may hide predictions.' : 'Processed input only · No paired source run.'));
     try {
-      const next = new Image();
-      next.src = `assets/images/benchmark-curves/${entry.image}?v=real-curves-1`;
-      await next.decode();
+      const load = async item => {
+        const image = new Image();
+        image.src = 'assets/images/benchmark-curves/' + item.image + '?v=real-curves-1';
+        await image.decode();
+        return image.src;
+      };
+      const [first, second] = await Promise.all([load(entry), peer && load(peer)]);
       if (current !== generation) return;
-      curveImage.src = next.src;
+      curveImage.src = first;
+      if (peer) {
+        secondImage.src = second;
+        secondImage.alt = dataset.name + ', ' + catalog.models[peer.model] + ' predictions for cell ' + peer.cell;
+      }
       curveImage.alt = `${dataset.name}, ${isSoh ? 'SOH' : 'RUL'}, ${modelName}: recorded reference targets and ${entry.raw_comparison ? 'raw-input and ' : ''}processed-input test predictions for cell ${entry.cell}.`;
       chart.hidden = false; message.hidden = true; button.disabled = false;
       if (inView && !reducedMotion.matches && !document.hidden) toggle();
@@ -139,21 +286,23 @@
   }
   function pause() {
     if (animation?.playState === 'running') {
-      animation.pause(); button.textContent = 'Resume prediction'; button.setAttribute('aria-pressed', 'false');
+      companion?.pause(); animation.pause(); button.textContent = 'Resume replay'; button.setAttribute('aria-pressed', 'false');
     }
   }
   function toggle() {
     if (button.disabled) return;
     if (animation?.playState === 'running') {pause(); return;}
     started = true;
-    if (animation?.playState === 'paused') animation.play();
+    if (animation?.playState === 'paused') {animation.play(); companion?.play();}
     else {
       if (animation) animation.cancel();
       animation = curveImage.animate([{clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)'}],
         {duration: 7000, fill: 'forwards', easing: 'linear'});
-      animation.onfinish = () => {button.textContent = 'Replay prediction'; button.setAttribute('aria-pressed', 'false');};
+      companion?.cancel();
+      if (paired) companion = secondImage.animate(animation.effect.getKeyframes(), {duration:7000, fill:'forwards'});
+      animation.onfinish = () => {button.textContent = 'Replay experiment'; button.setAttribute('aria-pressed', 'false');};
     }
-    button.textContent = 'Pause prediction'; button.setAttribute('aria-pressed', 'true');
+    button.textContent = 'Pause replay'; button.setAttribute('aria-pressed', 'true');
   }
   datasetSelect.addEventListener('change', render);
   taskSelect.addEventListener('change', render);

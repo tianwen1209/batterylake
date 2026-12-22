@@ -916,6 +916,7 @@ function showPage(name, navEl, options = {}) {
   if (page) page.classList.add('active');
   if (navEl) navEl.classList.add('active');
   document.getElementById('sidebar').classList.remove('open');
+  if (name === 'benchmarks') page.dataset.view = options.run ? 'run' : 'results';
   if (name === 'datasets' && window.DatasetsPage) window.DatasetsPage.ensureLoaded();
   if (name === 'contribute' && window.BatteryLakeContribute && typeof window.BatteryLakeContribute.init === 'function') {
     window.BatteryLakeContribute.init();
@@ -940,6 +941,10 @@ window.showPage = showPage;
 
 function applyInitialPageFromHash() {
   const name = (location.hash || '').replace(/^#/, '');
+  if (name === 'benchmarks/run') {
+    showPage('benchmarks', document.querySelector('.sidebar-nav a[onclick*="benchmarks"]'), {preserveHash: true, run: true});
+    return;
+  }
   // Keep pre-rename Studio links working while making #studio canonical.
   if (name === 'digital-twin') {
     showPage('studio', document.getElementById('nav-studio'));
@@ -4835,6 +4840,23 @@ window.bwUpdateProgress = function() {
   }
   if (status) status.textContent = 'Step ' + BWR.current + ' of 6 - ' + BWR_STEP_LABELS[BWR.current];
   if (BWR.current === 5) bwSyncPackageState();
+  const summary = document.getElementById('lab-summary');
+  if (summary) {
+    const {train, val, test} = BWR.split;
+    const values = [
+      ['Task', BWR.task], ['Dataset', bwSelectedDataset()?.name],
+      ['Signals', [...BWR.signals].join(', ')],
+      ['Train / validation / test', [train, val, test].join(' / ') + ' %'],
+      ['Models', [...BWR.models].join(', ')]
+    ];
+    summary.innerHTML = values.map(([label, value]) =>
+      '<dt>' + label + '</dt><dd>' + esc(value || '—') + '</dd>').join('');
+    const bar = document.createElement('div');
+    bar.className = 'lab-bar';
+    bar.style.setProperty('--train', train + '%');
+    bar.style.setProperty('--val', (Number(train) + Number(val)) + '%');
+    summary.children[7].append(bar);
+  }
 };
 window.bwWizardGo = function(step) {
   const maxAllowed = Math.max(BWR.current, (BWR.completed.size ? Math.max(...Array.from(BWR.completed)) + 1 : 1));
@@ -5766,7 +5788,7 @@ function mlRunBenchmark(id) {
   if (window.BatteryLakeAnalytics && typeof window.BatteryLakeAnalytics.trackModelRun === 'function') {
     window.BatteryLakeAnalytics.trackModelRun({ model_id: id });
   }
-  showPage('benchmarks', document.querySelector('.sidebar-nav a[onclick*=benchmarks]'));
+  location.hash = 'benchmarks/run';
 }
 function mlCardHTML(m) {
   return '<div class="ml-card edge-glow-hover-effect" role="button" tabindex="0" data-id="' + m.id + '" onclick="mlOpenDetails(\'' + m.id + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();mlOpenDetails(\'' + m.id + '\')}">'
