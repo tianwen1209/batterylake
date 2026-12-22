@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="styles/showcase.css?v=hero-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
 <link rel="stylesheet" href="styles/preprocessing.css?v=hero-1">
-<link rel="stylesheet" href="styles/contribute.css?v=compact-1">
+<link rel="stylesheet" href="styles/contribute.css?v=stacked-1">
 <link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
@@ -2124,59 +2124,57 @@ for dataset in resp.json()["items"]:
         </details>
       </section>
 
-      <div class="cb-side">
-        <section class="cb-step" id="cb-step-2">
-          <div class="cb-step-head">
-            <span class="cb-step-num">02</span>
-            <h2>Raw data</h2>
-          </div>
-          <label class="cb-field" for="cb-data-link">
-            <span class="cb-field-label" id="cb-data-link-label">Public download link <b>*</b></span>
-            <input id="cb-data-link" type="url" placeholder="https://zenodo.org/records/…">
-          </label>
-          <div id="cb-upload-block" hidden>
-            <div class="cb-upload-note" id="cb-upload-note">Checking the upload service…</div>
-            <div class="cb-upload-drop" id="cb-upload-drop">
-              <span class="cb-drop-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span>
-              <div class="cb-upload-text">
-                <strong>Drop files or a folder here</strong>
-                <small>Keep original files and names.</small>
-              </div>
-              <div class="cb-upload-buttons">
-                <label class="prep-btn">Choose files<input id="cb-upload-files" type="file" multiple hidden></label>
-                <label class="prep-btn secondary">Choose folder<input id="cb-upload-folder" type="file" webkitdirectory multiple hidden></label>
-              </div>
+      <section class="cb-step" id="cb-step-2">
+        <div class="cb-step-head">
+          <span class="cb-step-num">02</span>
+          <h2>Raw data</h2>
+        </div>
+        <label class="cb-field" for="cb-data-link">
+          <span class="cb-field-label" id="cb-data-link-label">Public download link <b>*</b></span>
+          <input id="cb-data-link" type="url" placeholder="https://zenodo.org/records/…">
+        </label>
+        <div id="cb-upload-block" hidden>
+          <div class="cb-upload-note" id="cb-upload-note">Checking the upload service…</div>
+          <div class="cb-upload-drop" id="cb-upload-drop">
+            <span class="cb-drop-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg></span>
+            <div class="cb-upload-text">
+              <strong>Drop files or a folder here</strong>
+              <small>Keep original files and names.</small>
             </div>
-            <ul class="cb-upload-list" id="cb-upload-list" hidden></ul>
-            <div class="cb-upload-foot">
-              <span id="cb-upload-summary"></span>
-              <button class="cb-mini-btn" id="cb-upload-retry" type="button" hidden>Retry failed uploads</button>
+            <div class="cb-upload-buttons">
+              <label class="prep-btn">Choose files<input id="cb-upload-files" type="file" multiple hidden></label>
+              <label class="prep-btn secondary">Choose folder<input id="cb-upload-folder" type="file" webkitdirectory multiple hidden></label>
             </div>
           </div>
-          <label class="cb-drop" id="cb-sample-drop">
-            <input id="cb-sample-input" type="file" accept=".csv,.tsv,.txt,.json">
-            <span class="cb-drop-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
-            <span><strong>Check a sample</strong><small>CSV or JSON · Optional</small></span>
-          </label>
-          <div class="cb-result" id="cb-sample-result" hidden></div>
-          <label class="cb-status">Add status.json<input id="cb-status-input" type="file" accept=".json"></label>
-          <div class="cb-result" id="cb-status-result" hidden></div>
-        </section>
+          <ul class="cb-upload-list" id="cb-upload-list" hidden></ul>
+          <div class="cb-upload-foot">
+            <span id="cb-upload-summary"></span>
+            <button class="cb-mini-btn" id="cb-upload-retry" type="button" hidden>Retry failed uploads</button>
+          </div>
+        </div>
+        <label class="cb-drop" id="cb-sample-drop">
+          <input id="cb-sample-input" type="file" accept=".csv,.tsv,.txt,.json">
+          <span class="cb-drop-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <span><strong>Check a sample</strong><small>CSV or JSON · Optional</small></span>
+        </label>
+        <label class="cb-status">Add status.json<input id="cb-status-input" type="file" accept=".json"></label>
+        <div class="cb-result" id="cb-sample-result" hidden></div>
+        <div class="cb-result" id="cb-status-result" hidden></div>
+      </section>
 
-        <section class="cb-step" id="cb-step-3">
-          <div class="cb-step-head">
-            <span class="cb-step-num">03</span>
-            <h2>Submit</h2>
-          </div>
-          <details>
-            <summary id="cb-score">Submission checks</summary>
-            <ul class="cb-readiness" id="cb-readiness"></ul>
-          </details>
-          <button class="prep-btn cb-submit-btn" id="cb-submit-btn" type="button">Continue to GitHub ↗</button>
-          <div class="cb-submitted" id="cb-submitted" role="status" hidden></div>
-          <a id="cb-github" target="_blank" rel="noopener" hidden>Open GitHub issue ↗</a>
-        </section>
-      </div>
+      <section class="cb-step" id="cb-step-3">
+        <div class="cb-step-head">
+          <span class="cb-step-num">03</span>
+          <h2>Submit</h2>
+        </div>
+        <details>
+          <summary id="cb-score">Submission checks</summary>
+          <ul class="cb-readiness" id="cb-readiness"></ul>
+        </details>
+        <button class="prep-btn cb-submit-btn" id="cb-submit-btn" type="button">Continue to GitHub ↗</button>
+        <div class="cb-submitted" id="cb-submitted" role="status" hidden></div>
+        <a id="cb-github" target="_blank" rel="noopener" hidden>Open GitHub issue ↗</a>
+      </section>
     </div>
   </div>
 
