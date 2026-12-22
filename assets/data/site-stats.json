@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T23:40:24Z",
-  "total_visits": 6682,
-  "dataset_downloads": 650,
+  "updated_at": "2026-12-22T22:11:50Z",
+  "total_visits": 6924,
+  "dataset_downloads": 651,
   "skill_uses": 165,
   "model_downloads": {
     "cnn": 19,
@@ -18,22 +18,22 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-21T23:40:24Z",
+    "updatedAt": "2026-12-22T22:11:50Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-21"
+      "endDate": "2026-12-22"
     },
     "countries": [
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "visitors": 186
+      },
       {
         "country": "China",
         "countryCode": "CN",
         "visitors": 185
-      },
-      {
-        "country": "United States",
-        "countryCode": "US",
-        "visitors": 183
       },
       {
         "country": "Singapore",
@@ -61,13 +61,13 @@
         "visitors": 9
       },
       {
-        "country": "United Kingdom",
-        "countryCode": "GB",
-        "visitors": 8
-      },
-      {
         "country": "India",
         "countryCode": "IN",
+        "visitors": 9
+      },
+      {
+        "country": "United Kingdom",
+        "countryCode": "GB",
         "visitors": 8
       },
       {
@@ -249,7 +249,7 @@
         "country": "United States",
         "countryCode": "US",
         "city": "Council Bluffs",
-        "visitors": 55,
+        "visitors": 56,
         "lng": -95.861,
         "lat": 41.262
       },
@@ -286,6 +286,14 @@
         "lat": 39.907
       },
       {
+        "country": "United States",
+        "countryCode": "US",
+        "city": "San Jose",
+        "visitors": 14,
+        "lng": -121.895,
+        "lat": 37.339
+      },
+      {
         "country": "China",
         "countryCode": "CN",
         "city": "Guangzhou",
@@ -296,10 +304,10 @@
       {
         "country": "United States",
         "countryCode": "US",
-        "city": "San Jose",
-        "visitors": 13,
-        "lng": -121.895,
-        "lat": 37.339
+        "city": "Glenview",
+        "visitors": 11,
+        "lng": -87.788,
+        "lat": 42.07
       },
       {
         "country": "United States",
@@ -324,14 +332,6 @@
         "visitors": 10,
         "lng": 4.89,
         "lat": 52.374
-      },
-      {
-        "country": "United States",
-        "countryCode": "US",
-        "city": "Glenview",
-        "visitors": 10,
-        "lng": -87.788,
-        "lat": 42.07
       },
       {
         "country": "United States",
