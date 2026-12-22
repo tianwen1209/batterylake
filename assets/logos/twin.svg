@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 90" preserveAspectRatio="none">
+  <path fill="none" stroke="#0085ed" stroke-width="13" d="
+    M0 7H75 M37.5 7V90
+    M82 29V69Q82 83.5 97 83.5H146Q161 83.5 161 69V29 M121.5 29V83
+    M191 0V15 M191 29V90
+    M220 90V50Q220 35.5 235 35.5H264Q279 35.5 279 50V90"/>
+</svg>

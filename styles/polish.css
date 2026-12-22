@@ -6974,3 +6974,26 @@ body.ai-panel-open .main {
 }
 #page-terms .terms-paper-links a { color: var(--accent); font-weight: 700; text-decoration: none; }
 #page-terms .terms-paper-links a:hover { text-decoration: underline; }
+
+/* Keep the original icon, Battery lettering and circuit traces. */
+.sidebar-brand-logo, .sc-hero-wordmark { position: relative; }
+.sidebar-brand-logo img, .sc-hero-wordmark img { display: block; width: 100%; }
+.sidebar-brand-logo { aspect-ratio: 630 / 200; }
+.sidebar-brand-logo img { clip-path: polygon(0 0, 75.8% 0, 75.8% 67%, 100% 67%, 100% 100%, 0 100%); }
+.sc-hero-wordmark { aspect-ratio: 774 / 118; }
+.sc-hero-wordmark img { height: 100%; clip-path: inset(0 38% 0 0); }
+.sidebar-brand-logo::after, .sc-hero-wordmark::after {
+  content: "";
+  position: absolute;
+  background: url("../assets/logos/twin.svg") center / 100% 100% no-repeat;
+}
+.sc-hero-wordmark::after { inset: 1.7% .3% 22% 62.8%; }
+.sidebar-brand-logo::after { inset: 43% 2.7% 35% 76.3%; }
+[data-theme="dark"] .sidebar-brand-logo { aspect-ratio: 1448 / 512; }
+[data-theme="dark"] .sidebar-brand-logo img {
+  clip-path: polygon(0 0, 77.4% 0, 77.4% 63%, 100% 63%, 100% 100%, 0 100%);
+}
+[data-theme="dark"] .sidebar-brand-logo::after {
+  inset: 40% .2% 39% 78%;
+  filter: brightness(0) invert(1);
+}
