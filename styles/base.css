@@ -183,7 +183,7 @@ body { font-family: var(--sans); background: var(--bg2); color: var(--text1); mi
 .page { display: none; padding: 28px 32px 60px; }
 .page.active { display: block; }
 
-.page-header { margin-bottom: 4px; }
+.page-header, .sc-hero { margin-bottom: 22px; }
 .page-title { font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--text1); letter-spacing: -0.02em; }
 .page-desc { font-size: 15px; color: var(--text3); line-height: 1.6; margin-top: 6px; max-width: 720px; }
 
@@ -373,9 +373,8 @@ body { font-family: var(--sans); background: var(--bg2); color: var(--text1); mi
 }
 .visual-page-hero {
   position: relative;
-  min-height: 344px;
+  min-height: 320px;
   padding: 32px 0;
-  margin-bottom: 18px;
   overflow: hidden;
   box-sizing: border-box;
   display: flex;
@@ -395,36 +394,32 @@ body { font-family: var(--sans); background: var(--bg2); color: var(--text1); mi
   position: relative;
   z-index: 2;
 }
+/* Reserve a 4:3 slot. Scale around its centre to compensate for each
+   PNG's transparent margins, keeping the painted height close to 100%. */
 .visual-page-hero-art {
-  display: block; /* kill inline baseline gap under transparent PNGs */
-  vertical-align: middle;
   position: absolute;
-  z-index: 1;
-  right: 0;
+  right: min(68px, 6%);
   top: 50%;
-  width: min(454px, 44%);
+  width: min(340px, 29%);
   height: auto;
-  max-height: calc(100% - 24px);
-  min-width: 0;
-  object-fit: contain;
-  transform: translateY(-50%);
-  border: 0;
-  outline: 0;
-  box-shadow: none;
-  background: transparent;
-  /* drop-shadow draws along semi-transparent PNG edges → fake bottom border */
-  filter: none;
+  aspect-ratio: 4 / 3;
   pointer-events: none;
   user-select: none;
+  transform: translateY(-50%) scale(var(--art-scale, 1)) translateY(var(--art-offset, 0%));
 }
-/* Empty placeholders (no artwork yet) still reserve the right-side footprint */
-.visual-page-hero-art:empty {
-  aspect-ratio: 4 / 3;
-  filter: none;
-}
-@media (min-width: 901px) {
-  .models-hero-art { top: calc(50% - 22px); }
-}
+.datasets-hero-art { --art-scale: 1.12; }
+.benchmarks-hero-art { --art-scale: 1.56; }
+.studio-hero-art { --art-scale: 1.33; --art-offset: 5%; }
+.models-hero-art { --art-scale: 1.27; --art-offset: 1%; }
+.naming-hero-art { --art-scale: 1.28; --art-offset: 2%; }
+.docs-hero-art { --art-scale: 1.33; }
+.about-hero-art { --art-scale: 1.16; --art-offset: -5%; }
+.terms-hero-art { --art-scale: 1.18; }
+.quality-hero-art { --art-scale: 1.28; --art-offset: -2%; }
+.preprocessing-hero-art { --art-scale: 1.35; --art-offset: 2%; }
+.api-hero-art { --art-scale: 1.27; }
+.contribute-hero-art { --art-scale: 1.30; --art-offset: -2%; }
+
 .visual-page-actions { width: fit-content; max-width: min(680px, 58%); margin-top: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .dataset-upload-input { display: none; }
 .dataset-contribute-btn {
@@ -1300,9 +1295,6 @@ body { font-family: var(--sans); background: var(--bg2); color: var(--text1); mi
 .prep-kicker { display: none; }
 .prep-title { font-family: var(--sans); font-size: 23px; margin-top: 0; font-weight: 750; letter-spacing: -.01em; }
 .prep-lead { max-width: 980px; font-size: 14px; margin-top: 5px; }
-#page-preprocessing .prep-page-hero { margin-bottom: 18px; }
-#page-preprocessing .prep-page-hero .page-title { max-width: min(640px, 55%); }
-#page-preprocessing .prep-page-hero .page-desc { max-width: min(690px, 57%); }
 .prep-task-section { min-width: 0; }
 .prep-steps { grid-template-columns: repeat(4, 1fr); margin: 20px 0; gap: 10px; }
 .prep-step { padding: 11px 12px; border-radius: 10px; cursor: pointer; }
@@ -2095,9 +2087,6 @@ body { font-family: var(--sans); background: var(--bg2); color: var(--text1); mi
 #page-contribute .contrib-panel-title { font-family: var(--sans); letter-spacing: 0; }
 #page-apis .page-title,
 #page-contribute .page-title { font-size: 28px; font-weight: 800; }
-#page-apis .api-page-hero { margin-bottom: 18px; }
-#page-apis .api-page-hero .page-title { max-width: min(640px, 55%); }
-#page-apis .api-page-hero .page-desc { max-width: min(690px, 57%); }
 #page-apis > .api-grid,
 #page-apis > h3,
 #page-apis > table.model-table { display: none; }

@@ -39,7 +39,7 @@
   grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
   align-items: center;
   gap: 48px;
-  padding: 72px 8px 58px;
+  padding: 72px 8px 36px;
   overflow: visible;
 }
 .sc-hero-bg {

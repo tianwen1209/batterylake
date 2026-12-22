@@ -10,8 +10,6 @@
   padding-bottom: 80px;
 }
 [data-theme="dark"] #page-quality { --qr-good: #6fdbad; --qr-warn: #ffd089; }
-#page-quality .quality-page-hero { min-height: 242px; margin-bottom: 10px; }
-#page-quality .quality-hero-art { max-height: 100%; right: 0; }
 .qr-panel {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -236,8 +234,6 @@
   #qaDimensions { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 900px) {
-  #page-quality .quality-page-hero { min-height: 0; padding-block: 18px; }
-  #page-quality .quality-hero-art { max-height: 150px; }
   #page-quality .qr-picker { grid-template-columns: 1fr; gap: 10px; }
 }
 

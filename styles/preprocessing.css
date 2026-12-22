@@ -2,9 +2,6 @@
    Preprocessing page (redesigned 2026-09-08) — `px-` namespace.
    Hands off to the batterylake-processing agent skill.
    ═══════════════════════════════════════════════════════════════ */
-#page-preprocessing .prep-page-hero { margin-bottom: 22px; }
-#page-preprocessing .prep-page-hero .page-title { max-width: min(640px, 55%); }
-#page-preprocessing .prep-page-hero .page-desc { max-width: min(690px, 57%); }
 
 #page-preprocessing .px-section {
   margin-top: 26px; padding: 26px 28px 28px; border: 1px solid var(--border); border-radius: var(--radius-lg, 16px);
