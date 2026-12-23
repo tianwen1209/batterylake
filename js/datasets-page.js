@@ -142,6 +142,48 @@ function formTag(d) {
 }
 const formTagLabel = d => d.form_factors.map(formFactorLabel).join(' | ');
 
+const formatIcons = {
+  cylindrical: {
+    fill: 'M6 5Q12 9 18 5V19Q12 24 6 19Z',
+    outline: 'M6 5C6 2 18 2 18 5S6 8 6 5V19C6 22.5 18 22.5 18 19V5 M10 4V2Q12 1 14 2V4',
+    detail: 'M6 17Q12 20.8 18 17 M9 9.5v5'
+  },
+  pouch: {
+    fill: 'M5 8H19V19H5Z',
+    outline: 'M6 6V2H9V6 M15 6V2H18V6 M4 6H20L19 9V18L20 21.5H4L5 18V9Z',
+    detail: 'M5 8.8H19M5 18.5H19M8 11V16'
+  },
+  prismatic: {
+    fill: 'M3 7L7.5 4H21V18L16.5 21V7Z',
+    outline: 'M3 7L7.5 4H21V18L16.5 21H3Z M3 7H16.5L21 4 M16.5 7V21 M8 4V2H10.5V4M15 4V2H17.5V4',
+    detail: 'M6 10V18'
+  },
+  pack: {
+    fill: 'M2 10H22V18H2Z',
+    outline: 'M2 9Q2 7 4 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M5 7V4H9V7 M15 7V4H19V7',
+    detail: 'M2 10H22M7 13V17M12 13V17M17 13V17'
+  },
+  multiple: {
+    fill: 'M2 6Q6 9 10 6V19Q6 22 2 19Z M13 11H22V21H13Z',
+    outline: 'M2 6C2 3.8 10 3.8 10 6S2 8.2 2 6V19C2 21.6 10 21.6 10 19V6M4.5 4V2.5H7.5V4 M13 9H22V21H13Z M15 9V6M20 9V6',
+    detail: 'M13 12H22 M2 16.5Q6 19 10 16.5'
+  },
+};
+
+function formatIcon(d) {
+  const key = d.form_factors.length > 1 ? 'multiple' : d.form_factors[0];
+  if (!Object.hasOwn(formatIcons, key)) return '';
+  const { fill, outline, detail } = formatIcons[key];
+  const label = d.form_factors.map(formFactorLabel).join(' / ');
+  return `<span class="dc-icon dc-format-${key}" role="img" tabindex="0" aria-label="${esc(label).replace(/"/g, '&quot;')}">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${fill}" stroke="none" fill="currentColor" opacity=".13"/>
+      <path d="${outline}" stroke-width="1.55"/>
+      <path d="${detail}" stroke-width="1.25" opacity=".8"/>
+    </svg>
+  </span>`;
+}
+
 function getChemClass(d) {
   const c = d.cathode_chemistries;
   if (!c.length) return 'chem-Unknown';
@@ -290,7 +332,8 @@ const toggleIcon = ex => ex
   : '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 const fmtCycles = n => n > 0 ? (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'K' : n) : null;
 
-function cardHTML(d) {
+function cardHTML(d, useFormatIcon = true) {
+  const title = esc(d.ref_name || d.dataset_name);
   const cy = fmtCycles(Number(d.n_cycles_total) || 0);
   const unit = ENTITY_UNITS[d.entity_type] || d.entity_type || 'cells';
   const tags = [
@@ -303,11 +346,12 @@ function cardHTML(d) {
   return `
     <div class="dataset-card" onclick="openDatasetModal('${escAttr(d.dataset_id)}')">
       <div class="dc-top">
-        <div class="dc-icon ${getChemClass(d)}">${chemLetter(d)}</div>
+        ${useFormatIcon ? '' : `<div class="dc-icon ${getChemClass(d)}">${chemLetter(d)}</div>`}
         <div class="dc-body">
-          <div class="dc-name">${esc(d.ref_name || d.dataset_name)}</div>
+          <div class="dc-name">${useFormatIcon ? title.replaceAll('_', '_<wbr>') : title}</div>
           ${d.ref_name && d.dataset_name && d.dataset_name !== d.ref_name ? `<div class="dc-refname">${esc(d.dataset_name)}</div>` : ''}
         </div>
+        ${useFormatIcon ? formatIcon(d) : ''}
       </div>
       <div class="dc-stats">
         ${d.n_entities ? `<span class="dc-stat"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg> <span class="stat-val">${Number(d.n_entities).toLocaleString('en-US')}</span> ${esc(unit)}</span>` : ''}
@@ -335,7 +379,7 @@ function renderDatasets(data) {
   document.querySelector('.dataset-results-head').classList.toggle('browse', !rm);
   if (!data.length) { grid.innerHTML = '<div class="dataset-empty">No datasets match your filters.</div>'; count.textContent = '0 datasets found'; return; }
   count.textContent = data.length + ' datasets found';
-  if (rm) { grid.innerHTML = `<div class="dataset-card-grid">${data.map(cardHTML).join('')}</div>`; return; }
+  if (rm) { grid.innerHTML = `<div class="dataset-card-grid">${data.map(d => cardHTML(d)).join('')}</div>`; return; }
   grid.innerHTML = DATASET_CATEGORIES
     .map(cat => ({ cat, items: data.filter(d => pageCat(d.category) === cat.key) }))
     .filter(e => e.items.length)
@@ -352,7 +396,7 @@ function renderDatasets(data) {
           </div>
           <button class="dataset-see-all" type="button" aria-label="${ex ? 'Collapse' : 'Expand'} ${escAttr(cat.label)}" onclick="event.stopPropagation();toggleDatasetCategorySection('${cat.key}')">${toggleIcon(ex)}</button>
         </div>
-        ${ex ? `<div class="dataset-card-grid">${items.map(cardHTML).join('')}</div>` : ''}
+        ${ex ? `<div class="dataset-card-grid">${items.map(d => cardHTML(d)).join('')}</div>` : ''}
       </section>`;
     }).join('');
 }
@@ -824,7 +868,7 @@ function searchChanged() { allDatasetsApplied = false; syncPendingFromActive(); 
 
 window.DatasetsPage = { ensureLoaded, reload, showCategory, showAllCategories, searchChanged,
   /* Cards, filters and sorting, shared with the Studio's Data Preparation list (js/digital-twin.js). rows() is the loaded catalogue. */
-  catalogue: { rows: () => ROWS, newSelection: newSets, FILTER_KEYS, filterRows, sortDatasets, cardHTML, filterGridHTML,
+  catalogue: { rows: () => ROWS, newSelection: newSets, FILTER_KEYS, filterRows, sortDatasets, cardHTML: d => cardHTML(d, false), filterGridHTML,
     toggleSelection, removeSelection, syncFilterTags, selectionChips, filterTypeClass, chemistryLabel: chemTagLabel,
     /* resolves once every row has its record and research fields (a row whose files failed to load keeps them undefined) */
     detailsLoaded: () => Promise.all(ROWS.map(loadRowDetail)) } };

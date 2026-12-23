@@ -2112,7 +2112,8 @@ body.ai-panel-open #page-home .home-metrics .metric-val {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 26px;
+  padding: 28px 30px 26px;
+  border-radius: 8px;
   isolation: isolate;
   background: var(--input-bg) !important;
   border-color: color-mix(in srgb, var(--border) 70%, transparent) !important;
@@ -2126,7 +2127,7 @@ body.ai-panel-open #page-home .home-metrics .metric-val {
   position: absolute;
   inset: -2px;
   z-index: -1;
-  border-radius: 12px;
+  border-radius: 10px;
   pointer-events: none;
   background: linear-gradient(120deg, rgba(94, 213, 195, .19), rgba(135, 209, 235, .16) 48%, rgba(129, 167, 243, .22));
   opacity: 0;
@@ -2136,25 +2137,64 @@ body.ai-panel-open #page-home .home-metrics .metric-val {
   box-shadow: 0 4px 20px rgba(40, 125, 164, .10);
 }
 #page-datasets .dataset-card:is(:hover, :focus-within)::after { opacity: 1; }
-#page-datasets .dc-top { gap: 14px; }
-#page-datasets .dc-icon { width: 40px; height: 40px; box-shadow: none; }
-#page-datasets .dc-body { display: flex; flex-direction: column; gap: 5px; }
+#page-datasets .dc-top { min-height: 74px; gap: 18px; }
+#page-datasets .dc-icon { position: relative; width: 46px; height: 46px; box-shadow: none; }
+#page-datasets .dc-icon svg { width: 28px; height: 28px; }
+#page-datasets .dc-icon::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  max-width: min(220px, 65vw);
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, white);
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 4%, white);
+  box-shadow: 0 3px 10px rgba(30, 56, 86, .10);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+  visibility: hidden;
+}
+#page-datasets .dc-icon:is(:hover, :focus-visible)::after { visibility: visible; }
+#page-datasets .dc-format-cylindrical { background: #e6effb; color: #416894; }
+#page-datasets .dc-format-pouch { background: #dff3ec; color: #357664; }
+#page-datasets .dc-format-prismatic { background: #f9edd9; color: #916431; }
+#page-datasets .dc-format-pack { background: #eee9fa; color: #705893; }
+#page-datasets .dc-format-multiple { background: #f8e8e6; color: #985757; }
+#page-datasets .dc-body { display: flex; flex-direction: column; gap: 7px; }
 #page-datasets .dc-name {
+  text-wrap: balance;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 24px;
   color: var(--text1);
   overflow-wrap: anywhere;
   word-break: normal;
 }
-#page-datasets .dc-refname { margin: 0; overflow-wrap: anywhere; }
-#page-datasets .dc-stats { margin-top: 0; gap: 10px 28px; }
+#page-datasets .dc-refname { margin: 0; font-size: 14px; font-weight: 400; line-height: 19px; overflow-wrap: anywhere; }
+#page-datasets .dc-stats { margin-top: 0; gap: 10px 26px; }
 #page-datasets .dc-stats:not(:has(.dc-stat)) { display: none; }
-#page-datasets .dc-stat { gap: 6px; }
-#page-datasets .dc-stat svg { width: 16px; height: 16px; }
+#page-datasets .dc-stat { gap: 4px; font-size: 14px; color: var(--text2); align-items: baseline; }
+#page-datasets .dc-stat svg { display: none; }
 #page-datasets .dc-stat .stat-val {
-  font-size: 13px;
-  color: var(--text1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text2);
   font-variant-numeric: tabular-nums;
 }
-#page-datasets .dc-tags { gap: 7px; margin-top: 0; align-items: flex-start; align-content: flex-start; }
+#page-datasets .dataset-section .dc-tags .filter-type-category { display: none; }
+#page-datasets .dc-tags {
+  padding-top: 15px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  gap: 7px; margin-top: 0; align-items: flex-start; align-content: flex-start;
+}
 /* Share header, metrics and tag row heights across neighboring cards. */
 @supports (grid-template-rows: subgrid) {
   #page-datasets .dataset-card-grid .dataset-card {
@@ -2167,15 +2207,15 @@ body.ai-panel-open #page-home .home-metrics .metric-val {
 }
 @media (max-width: 640px) {
   #page-datasets .dataset-card-grid .dataset-card { padding: 20px 18px; gap: 16px; }
-  #page-datasets .dc-top { gap: 10px; }
-  #page-datasets .dc-icon { width: 34px; height: 34px; }
+  #page-datasets .dc-top { min-height: 0; gap: 10px; }
 }
 #page-datasets .dc-tags .dc-tag {
   font-size: 12px;
-  padding: 4px 8px;
+  padding: 5px 9px;
+  line-height: 15px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--tag-bg) 68%, var(--input-bg)) !important;
-  color: color-mix(in srgb, var(--tag-fg) 72%, var(--text1)) !important;
+  background: color-mix(in srgb, var(--text1) 5%, var(--input-bg)) !important;
+  color: var(--text2) !important;
 }
 :is(#page-datasets, #page-studio) .dataset-search input:hover,
 :is(#page-datasets, #page-studio) .dataset-search input:focus {
