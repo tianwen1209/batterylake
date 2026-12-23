@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T22:11:50Z",
-  "total_visits": 6924,
-  "dataset_downloads": 651,
+  "updated_at": "2026-12-23T21:59:38Z",
+  "total_visits": 7111,
+  "dataset_downloads": 670,
   "skill_uses": 165,
   "model_downloads": {
     "cnn": 19,
@@ -18,17 +18,17 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-22T22:11:50Z",
+    "updatedAt": "2026-12-23T21:59:38Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-23"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 186
+        "visitors": 187
       },
       {
         "country": "China",
@@ -38,12 +38,12 @@
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 150
+        "visitors": 151
       },
       {
         "country": "Hong Kong",
         "countryCode": "HK",
-        "visitors": 16
+        "visitors": 17
       },
       {
         "country": "Netherlands",
@@ -51,14 +51,14 @@
         "visitors": 14
       },
       {
-        "country": "Japan",
-        "countryCode": "JP",
+        "country": "France",
+        "countryCode": "FR",
         "visitors": 10
       },
       {
-        "country": "France",
-        "countryCode": "FR",
-        "visitors": 9
+        "country": "Japan",
+        "countryCode": "JP",
+        "visitors": 10
       },
       {
         "country": "India",
@@ -241,7 +241,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 128,
+        "visitors": 129,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -304,18 +304,18 @@
       {
         "country": "United States",
         "countryCode": "US",
-        "city": "Glenview",
-        "visitors": 11,
-        "lng": -87.788,
-        "lat": 42.07
+        "city": "Los Angeles",
+        "visitors": 12,
+        "lng": -118.244,
+        "lat": 34.052
       },
       {
         "country": "United States",
         "countryCode": "US",
-        "city": "Los Angeles",
+        "city": "Glenview",
         "visitors": 11,
-        "lng": -118.244,
-        "lat": 34.052
+        "lng": -87.788,
+        "lat": 42.07
       },
       {
         "country": "Hong Kong",
@@ -884,6 +884,14 @@
         "visitors": 1,
         "lng": 6.854,
         "lat": 47.642
+      },
+      {
+        "country": "France",
+        "countryCode": "FR",
+        "city": "Saint-Malo",
+        "visitors": 1,
+        "lng": -2.009,
+        "lat": 48.647
       },
       {
         "country": "United Kingdom",
