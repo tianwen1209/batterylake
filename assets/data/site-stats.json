@@ -1,12 +1,13 @@
 {
-  "updated_at": "2026-12-24T22:03:18Z",
-  "total_visits": 7137,
-  "dataset_downloads": 670,
+  "updated_at": "2026-12-25T21:59:25Z",
+  "total_visits": 7152,
+  "dataset_downloads": 680,
   "skill_uses": 165,
   "model_downloads": {
     "cnn": 19,
     "linear": 5,
-    "pinn": 2
+    "pinn": 2,
+    "xgboost": 1
   },
   "model_runs": {
     "cnn": 16,
@@ -18,11 +19,11 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-24T22:03:18Z",
+    "updatedAt": "2026-12-25T21:59:25Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-24"
+      "endDate": "2026-12-25"
     },
     "countries": [
       {
@@ -33,12 +34,12 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 186
+        "visitors": 188
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 154
+        "visitors": 155
       },
       {
         "country": "Hong Kong",
@@ -56,14 +57,14 @@
         "visitors": 10
       },
       {
-        "country": "Japan",
-        "countryCode": "JP",
+        "country": "India",
+        "countryCode": "IN",
         "visitors": 10
       },
       {
-        "country": "India",
-        "countryCode": "IN",
-        "visitors": 9
+        "country": "Japan",
+        "countryCode": "JP",
+        "visitors": 10
       },
       {
         "country": "United Kingdom",
@@ -181,6 +182,11 @@
         "visitors": 1
       },
       {
+        "country": "Algeria",
+        "countryCode": "DZ",
+        "visitors": 1
+      },
+      {
         "country": "Israel",
         "countryCode": "IL",
         "visitors": 1
@@ -241,7 +247,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 132,
+        "visitors": 133,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -297,7 +303,7 @@
         "country": "China",
         "countryCode": "CN",
         "city": "Guangzhou",
-        "visitors": 13,
+        "visitors": 14,
         "lng": 113.25,
         "lat": 23.117
       },
@@ -374,6 +380,14 @@
         "lat": 32.062
       },
       {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Tianjin",
+        "visitors": 7,
+        "lng": 117.177,
+        "lat": 39.142
+      },
+      {
         "country": "Italy",
         "countryCode": "IT",
         "city": "Milan",
@@ -388,14 +402,6 @@
         "visitors": 6,
         "lng": 120.38,
         "lat": 36.065
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Tianjin",
-        "visitors": 6,
-        "lng": 117.177,
-        "lat": 39.142
       },
       {
         "country": "United Kingdom",
