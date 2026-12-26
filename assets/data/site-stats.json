@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25T21:59:25Z",
-  "total_visits": 7152,
-  "dataset_downloads": 680,
+  "updated_at": "2026-12-26T20:59:02Z",
+  "total_visits": 7195,
+  "dataset_downloads": 683,
   "skill_uses": 165,
   "model_downloads": {
     "cnn": 19,
@@ -19,17 +19,17 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-25T21:59:25Z",
+    "updatedAt": "2026-12-26T20:59:02Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-25"
+      "endDate": "2026-12-26"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 189
+        "visitors": 190
       },
       {
         "country": "China",
@@ -39,7 +39,7 @@
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 155
+        "visitors": 156
       },
       {
         "country": "Hong Kong",
@@ -52,6 +52,11 @@
         "visitors": 14
       },
       {
+        "country": "Japan",
+        "countryCode": "JP",
+        "visitors": 11
+      },
+      {
         "country": "France",
         "countryCode": "FR",
         "visitors": 10
@@ -62,18 +67,13 @@
         "visitors": 10
       },
       {
-        "country": "Japan",
-        "countryCode": "JP",
-        "visitors": 10
+        "country": "Iran",
+        "countryCode": "IR",
+        "visitors": 9
       },
       {
         "country": "United Kingdom",
         "countryCode": "GB",
-        "visitors": 8
-      },
-      {
-        "country": "Iran",
-        "countryCode": "IR",
         "visitors": 8
       },
       {
@@ -97,13 +97,13 @@
         "visitors": 7
       },
       {
-        "country": "Canada",
-        "countryCode": "CA",
-        "visitors": 5
-      },
-      {
         "country": "Germany",
         "countryCode": "DE",
+        "visitors": 6
+      },
+      {
+        "country": "Canada",
+        "countryCode": "CA",
         "visitors": 5
       },
       {
@@ -117,13 +117,13 @@
         "visitors": 5
       },
       {
-        "country": "Czechia",
-        "countryCode": "CZ",
-        "visitors": 3
-      },
-      {
         "country": "Malaysia",
         "countryCode": "MY",
+        "visitors": 4
+      },
+      {
+        "country": "Czechia",
+        "countryCode": "CZ",
         "visitors": 3
       },
       {
@@ -247,7 +247,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 133,
+        "visitors": 134,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -311,7 +311,7 @@
         "country": "United States",
         "countryCode": "US",
         "city": "Los Angeles",
-        "visitors": 12,
+        "visitors": 13,
         "lng": -118.244,
         "lat": 34.052
       },
@@ -892,6 +892,14 @@
         "lat": 50.777
       },
       {
+        "country": "Germany",
+        "countryCode": "DE",
+        "city": "Frankfurt am Main",
+        "visitors": 1,
+        "lng": 8.684,
+        "lat": 50.116
+      },
+      {
         "country": "Finland",
         "countryCode": "FI",
         "city": "Helsinki",
@@ -1018,6 +1026,14 @@
         "visitors": 1,
         "lng": -103.419,
         "lat": 25.544
+      },
+      {
+        "country": "Malaysia",
+        "countryCode": "MY",
+        "city": "Ipoh",
+        "visitors": 1,
+        "lng": 101.083,
+        "lat": 4.584
       },
       {
         "country": "Malaysia",
