@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T20:59:02Z",
-  "total_visits": 7195,
+  "updated_at": "2026-12-27T21:29:19Z",
+  "total_visits": 7199,
   "dataset_downloads": 683,
   "skill_uses": 165,
   "model_downloads": {
@@ -19,11 +19,11 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-26T20:59:02Z",
+    "updatedAt": "2026-12-27T21:29:19Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-26"
+      "endDate": "2026-12-27"
     },
     "countries": [
       {
@@ -34,12 +34,12 @@
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 188
+        "visitors": 189
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 156
+        "visitors": 157
       },
       {
         "country": "Hong Kong",
@@ -54,7 +54,7 @@
       {
         "country": "Japan",
         "countryCode": "JP",
-        "visitors": 11
+        "visitors": 12
       },
       {
         "country": "France",
@@ -247,7 +247,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 134,
+        "visitors": 135,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -350,6 +350,14 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Nanjing",
+        "visitors": 8,
+        "lng": 118.778,
+        "lat": 32.062
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Quanzhou",
         "visitors": 8,
         "lng": 118.586,
@@ -370,14 +378,6 @@
         "visitors": 7,
         "lng": 104.067,
         "lat": 30.667
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Nanjing",
-        "visitors": 7,
-        "lng": 118.778,
-        "lat": 32.062
       },
       {
         "country": "China",
