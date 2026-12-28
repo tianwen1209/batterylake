@@ -1,34 +1,34 @@
-# 原始路径与标准路径的 benchmark 等价性契约
+# Benchmark equivalence contract for raw and standard paths
 
-## 比较对象
+## Comparison setup
 
-对每个数据集、每个 profile 固定一份配置，并保存 SHA-256：
+Fix one configuration per dataset and profile. Save its SHA-256. Match the following across both paths.
 
-- 数据版本、物理电芯/实验集合、测试窗口、源记录键、有效掩码、排除理由。
-- 输入通道及顺序、单位、时间/电压网格、插值/截断/padding、窗口长度、特征算法及 dtype。
-- 标签来源、容量基准、EOL、RUL 单位、删失处理、标签可用时间。
-- split 的电芯/模块/批次分组与固定顺序。窗口任务防止重叠窗口跨 split；同物理电芯的文件、派生副本和寿命阶段不可跨训练/测试。
-- scaler、缺失值估计器和任何训练得到的预处理仅拟合训练集；不使用测试统计、未来循环、RUL/EOL 或完整寿命长度构造输入。作者 split 另存为 author profile；若存在泄漏，应明确标注，另建严格 profile，不能在复现比较时悄悄换 split。
-- 相同初始化/checkpoint、随机种子列表、batch 及顺序、optimizer、损失、epoch、早停、代码/依赖/设备精度和确定性选项。
+- Data version, physical cells and experiments, test windows, source record keys, validity masks and reasons for exclusions.
+- Input channels and their order, units, time/voltage grids, interpolation, truncation, padding, window length, feature algorithms and dtype.
+- Label provenance, reference capacity, EOL, RUL units, censoring treatment and label availability time.
+- Split groups by cell, module or batch and fix their order. Keep overlapping windows within one split. Files, derived copies and life stages of the same physical cell must never span training and testing.
+- Fit scalers, missing-value imputers and any learned preprocessing on the training set only. Exclude test statistics, future cycles, RUL/EOL and total lifetime length from input construction. Save author splits in a separate author profile. Flag leakage and create a separate strict profile if needed. Never silently replace splits in a reproduction comparison.
+- Use identical initialization or checkpoint, seed list, batches and batch order, optimizer, loss, epochs, early stopping, code, dependencies, device precision and determinism settings.
 
-保真层不重采样；CNN 要定长张量时在双方共享的 benchmark 特征阶段进行。为了跨数据集统一训练而改变标签或输入协议，应命名为新 profile；它与作者任务的分数无需相同，不能包装成转换无误差的证据。
+Do not resample the fidelity layer. If a CNN needs fixed-length tensors, resample at the benchmark feature stage shared by both paths. Assign a new profile name when changing labels or input protocols for joint training across datasets. Its scores may differ from the author's task and cannot establish error-free conversion.
 
-## 分级检查
+## Verification levels
 
-1. **全量结构和数值**：遍历所有输入和输出，核对来源映射、记录数、ID、次序、重复记录、缺失模式和所有源字段覆盖。标准列按逆单位变换对照源值；二进制数组核对 dtype/shape/值。非一一映射有明确的矩阵/拆分规则。每个字段输出 count、max_abs_error、max_rel_error、p50/p95/p99 及差异源定位。
-2. **独立原始 loader**：按作者说明或独立实现直接读原文件，不调用 adapter 的单位/边界/标签映射函数。另一路只读标准产物。两条路径可以共享比较之后的特征/模型代码，但不能共享待验证的转换逻辑。若原始路径缺失，报告 not_run。
-3. **输入和目标一致**：同 source/sample key 排列，比较 X、y、mask、time grid、split、样本顺序及样本数量。ID、维度和掩码必须完全相同。固定若干边界病例仅用于快速调试；发布前全量比较全部目标样本，不把抽样通过写成全量通过。
-4. **固定模型推理**：同一个冻结 CNN/checkpoint，分别输入两路张量，比较每个预测和损失；这一步隔离训练随机性。记录模型结构及 checkpoint hash。合成模型可以验证管线，但必须标明不是作者模型复现。
-5. **配对训练**：对同一随机种子、同一初始化和 batch 顺序运行两路训练。记录每个种子的 MAE/RMSE、最大预测差、学习曲线和配对差异。可确定性复现时优先要求相同输入张量哈希和结果；存在不可消除的非确定性时，先测量 raw→raw 重复波动，再按预注册的种子数/等价界限评估 raw→standard。仅均值接近或统计“不显著”不足以证明等价。
+1. **Full structural and numerical comparison.** Traverse all inputs and outputs. Check provenance mappings, record counts, IDs, ordering, duplicates, missingness patterns and coverage of every source field. Apply inverse unit transforms to standard columns before comparing with source values. Check binary arrays for dtype, shape and values. Specify matrix or splitting rules for non-bijective mappings. For each field report count, max_abs_error, max_rel_error, p50/p95/p99 and source locations of discrepancies.
+2. **Independent raw loader.** Read original files directly following author instructions or an independent implementation. Never call the adapter's unit, boundary or label mapping functions. The other path reads only standard outputs. Both paths may share downstream feature and model code after comparison. Keep the conversion logic under test independent. Report `not_run` if the raw path is missing.
+3. **Input and target agreement.** Align by source/sample key. Compare X, y, mask, time grid, split, sample order and sample count. IDs, dimensions and masks must match exactly. Use a fixed set of boundary cases only for quick debugging. Compare every target sample before release and never report a sample check as full verification.
+4. **Fixed-model inference.** Feed both sets of tensors separately into the same frozen CNN/checkpoint. Compare each prediction and loss to isolate training randomness. Record the architecture and checkpoint hash. Label synthetic models explicitly as pipeline tests, distinct from reproductions of the author's model.
+5. **Paired training.** Train both paths with matching seeds, initialization and batch order. For each seed record MAE/RMSE, maximum prediction difference, learning curves and paired differences. Prefer identical input tensor hashes and results when deterministic reproduction is possible. For unavoidable nondeterminism, first measure repeated raw→raw variation. Then evaluate raw→standard with a preregistered seed count and equivalence bounds. Similar means or statistically nonsignificant differences alone cannot demonstrate equivalence.
 
-## 容差与报告
+## Tolerances and reporting
 
-不使用一个覆盖全部字段的宽松 epsilon。ID、记录次序、缺失掩码与整数要求 exact。仅重命名/无算术的 float64 数值要求相等；单位换算按预先声明的表达式评估舍入误差。可先以 `atol=1e-12`（标准单位）、`rtol=1e-12` 作为 float64 诊断起点，但须按数值范围、原始精度和变换链审查；不是所有数据自动使用此门槛。时间采用源时间分辨率对应的整数基准，不能随意放宽至 1 秒。
+Avoid a single loose epsilon across fields. Require exact IDs, record order, missingness masks and integers. Require equality for float64 values that undergo only renaming or no arithmetic. Evaluate unit conversion rounding against predeclared expressions. For float64 diagnostics, `atol=1e-12` in standard units and `rtol=1e-12` may serve as starting points. Review the range, source precision and transform chain before applying thresholds to each case. Use integer time ticks at the source resolution. Never arbitrarily relax the tolerance to one second.
 
-积分容量/派生特征的误差与直接存储误差分别报告；作者方法未知时不得通过调宽容差强行通过。定义阈值的配置先落盘再比较，失败时修复方法或记录真实差异，禁止结果出来后改阈值至通过。
+Report errors in integrated capacity and derived features separately from direct storage errors. Never widen tolerances to compensate for an unknown author method. Save the threshold configuration before comparison. On failure, fix the method or document the actual difference. Never adjust thresholds after seeing results to obtain a pass.
 
-SOH MAE 必须说明比例还是百分点；RUL MAE 必须说明 cycles/EFC/小时。模型层容差使用明确的业务等价界限和 raw→raw 波动证据，不强行规定任意百分比。
+Specify whether SOH MAE uses fractions or percentage points and whether RUL MAE uses cycles, EFC or hours. Base model tolerances on explicit application-level equivalence bounds and evidence of raw→raw variation. Avoid arbitrary percentages.
 
-每份报告记录实际 command、时间、输入/配置/模型/代码指纹、软件和硬件、比较数量、数值容差、结果、最差样本、未运行项及原因。某模型通过只证明这个数据版本和 profile；不代表任意 CNN 或任意原始数据处理方法都会一样。
+Each report must include the actual command, time, input/configuration/model/code fingerprints, software and hardware, comparison counts, numerical tolerances, results, worst samples, skipped checks and reasons. A passing model establishes equivalence only for that data version and profile. Do not generalize to arbitrary CNNs or raw processing methods.
 
-PyTorch 明确说明跨版本、平台的结果不保证完全可复现；固定随机源与确定性算法是对照条件的一部分，参见[官方说明](https://docs.pytorch.org/docs/stable/notes/randomness.html)。
+PyTorch does not guarantee exact reproducibility across versions or platforms. Control random sources and deterministic algorithms as part of the comparison. See the [official guidance](https://docs.pytorch.org/docs/stable/notes/randomness.html).

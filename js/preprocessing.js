@@ -21,12 +21,10 @@
 
   var AGENT_INSTALL = {
     claude: {
-      code: 'unzip batterylake-processing.zip -d .claude/skills/\n# -> .claude/skills/batterylake-processing/SKILL.md',
-      note: 'Claude Code discovers <code>.claude/skills/&lt;name&gt;/SKILL.md</code> automatically; invoke it with <code>/batterylake-processing</code> or by asking for it by name.'
+      code: 'unzip batterylake-processing.zip -d .claude/skills/'
     },
     codex: {
-      code: 'unzip batterylake-processing.zip -d .agents/skills/\n# -> .agents/skills/batterylake-processing/SKILL.md',
-      note: 'Codex loads skills from <code>.agents/skills/&lt;name&gt;/SKILL.md</code> in the repository; mention the skill by name in your request.'
+      code: 'unzip batterylake-processing.zip -d .agents/skills/'
     }
   };
 
@@ -55,14 +53,15 @@
     { key: 'E', name: 'Equivalence' }
   ];
   var DIMENSIONS = [
-    ['status', 'Status'],
+    ['adapter', 'Adapter'],
+    ['schema_version', 'Schema'],
     ['conversion', 'Conversion'],
     ['canonical_validation', 'Canonical validation'],
     ['benchmark_validation', 'Benchmark validation'],
     ['upstream_completeness', 'Upstream completeness']
   ];
 
-  /* Real status.json from the data server (dataset_21, eVTOL), shown until a file is dropped. */
+  /* Real status.json from the data server (dataset_21, eVTOL), available in the example menu. */
   var EXAMPLE_STATUS = {
     dataset_id: 'dataset_21',
     schema_version: '2.0.0',
@@ -77,48 +76,48 @@
     standard_signal_rows: 15309317
   };
 
-  var state = { agent: 'claude', fileSizes: {}, status: EXAMPLE_STATUS, isExample: true };
+  var state = { agent: 'claude', status: null, isExample: false };
 
   function $(id) { return document.getElementById(id); }
   function escapeHtml(s) { return typeof window.esc === 'function' ? window.esc(s) : String(s == null ? '' : s); }
   function toast(msg, type) { if (typeof window.showToast === 'function') window.showToast(msg, type || 'info'); }
-  function fmtBytes(n) {
-    if (!Number.isFinite(n)) return '';
-    return n >= 1024 ? (n / 1024).toFixed(1) + ' KB' : n + ' B';
-  }
   function fmtInt(n) { return Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US') : String(n); }
 
   /* ── 1. Skill package ─────────────────────────────────────── */
-  /* Directory-tree listing of the package: root -> dirs -> files, with descriptions and sizes. */
+  var previewFiles = [{ path: 'INSTALL.md' }].concat(SKILL_FILES);
   function renderFiles() {
-    var box = $('px-skill-files');
-    if (!box) return;
-    var tree = { dirs: {}, files: [] };
-    SKILL_FILES.forEach(function (f) {
-      var parts = f.path.split('/');
-      var node = tree;
-      parts.slice(0, -1).forEach(function (dir) { node.dirs[dir] = node.dirs[dir] || { dirs: {}, files: [] }; node = node.dirs[dir]; });
-      node.files.push({ name: parts[parts.length - 1], file: f });
+    var list = $('px-skill-files');
+    previewFiles.forEach(function (file, index) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = file.path;
+      var language = document.createElement('small');
+      language.textContent = file.view === 'standard-zh' ? '中文' : 'English';
+      button.appendChild(language);
+      button.onclick = function () { previewFile(index); };
+      list.appendChild(button);
     });
-    var rows = ['<div class="px-ft-row is-dir"><span class="px-ft-name">' + SKILL_NAME + '/</span><span class="px-ft-desc">skill package root</span><span class="px-ft-size"></span></div>'];
-    function walk(node, prefix) {
-      var entries = node.files.map(function (f) { return { kind: 'file', name: f.name, file: f.file }; })
-        .concat(Object.keys(node.dirs).map(function (d) { return { kind: 'dir', name: d, node: node.dirs[d] }; }));
-      entries.forEach(function (e, i) {
-        var last = i === entries.length - 1;
-        var branch = prefix + (last ? '└── ' : '├── ');
-        if (e.kind === 'file') {
-          var size = state.fileSizes[e.file.path];
-          rows.push('<div class="px-ft-row"><span class="px-ft-name"><span class="px-ft-branch">' + branch + '</span>' + escapeHtml(e.name) + '</span>'
-            + '<span class="px-ft-desc">' + escapeHtml(e.file.desc) + '</span><span class="px-ft-size">' + (size ? fmtBytes(size) : '') + '</span></div>');
-        } else {
-          rows.push('<div class="px-ft-row is-dir"><span class="px-ft-name"><span class="px-ft-branch">' + branch + '</span>' + escapeHtml(e.name) + '/</span><span class="px-ft-desc"></span><span class="px-ft-size"></span></div>');
-          walk(e.node, prefix + (last ? '    ' : '│   '));
-        }
-      });
+  }
+
+  async function previewFile(index) {
+    var file = previewFiles[index];
+    var content = $('px-file-content');
+    var link = $('px-doc-link');
+    Array.from($('px-skill-files').children).forEach(function (button, i) {
+      button.setAttribute('aria-pressed', String(i === index));
+    });
+    $('px-file-name').textContent = file.path;
+    link.hidden = !file.view;
+    if (file.view) link.href = 'skill/?doc=' + file.view;
+    content.textContent = 'Loading…';
+    content.scrollTop = 0;
+    var text;
+    try {
+      text = file.view ? await fetchSkillFile(file.path) : installMd();
+    } catch (err) {
+      text = 'Could not load this file. Select it again to retry.';
     }
-    walk(tree, '');
-    box.innerHTML = rows.join('');
+    if ($('px-file-name').textContent === file.path) content.textContent = text;
   }
 
   function fetchSkillFile(path) {
@@ -126,14 +125,6 @@
       if (!res.ok) throw new Error('Could not load ' + path + ' (' + res.status + ')');
       return res.text();
     });
-  }
-
-  function loadFileSizes() {
-    Promise.all(SKILL_FILES.map(function (f) {
-      return fetchSkillFile(f.path).then(function (text) {
-        state.fileSizes[f.path] = new TextEncoder().encode(text).length;
-      }).catch(function () { /* sizes are cosmetic */ });
-    })).then(renderFiles);
   }
 
   function installMd() {
@@ -187,9 +178,9 @@
       tab.setAttribute('aria-selected', tab.dataset.agent === agent ? 'true' : 'false');
     });
     var code = $('px-install-code');
-    var note = $('px-install-note');
+    $('px-agent-label').textContent = agent === 'claude' ? 'Claude Code' : 'Codex';
     if (code) code.textContent = AGENT_INSTALL[agent].code;
-    if (note) note.innerHTML = AGENT_INSTALL[agent].note;
+    $('px-install-agent').textContent = $('px-agent-label').textContent;
   }
 
   /* ── 2. Prompt builder ────────────────────────────────────── */
@@ -204,7 +195,7 @@
   function selectedDataset() {
     var sel = $('px-dataset-select');
     var id = sel ? sel.value : '';
-    return catalog().find(function (d) { return d.id === id; }) || catalog()[0] || null;
+    return catalog().find(function (d) { return d.id === id; }) || null;
   }
   function buildPrompt(d) {
     var id = d ? d.id : 'dataset_xx';
@@ -228,18 +219,15 @@
       var label = d.id + ' · ' + (d.ref_name && d.ref_name !== '—' ? d.ref_name : d.name);
       return '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(label) + '</option>';
     }).join('');
+    if (!items.length) sel.add(new Option('No matching datasets', ''));
     if (current && items.some(function (d) { return d.id === current; })) sel.value = current;
     else if (items.some(function (d) { return d.id === 'dataset_03'; })) sel.value = 'dataset_03';
     renderPrompt();
   }
   function renderPrompt() {
     var d = selectedDataset();
-    var pre = $('px-prompt');
-    if (pre) pre.textContent = buildPrompt(d);
-    var folder = folderFor(d);
-    var id = d ? d.id : 'dataset_xx';
-    var pin = $('px-path-in'); if (pin) pin.textContent = 'Raw_Dataset/' + folder + '/' + id + '/';
-    var pout = $('px-path-out'); if (pout) pout.textContent = 'Processed_Dataset/' + folder + '/' + id + '/';
+    $('px-copy-prompt').disabled = !d;
+    $('px-prompt').textContent = d ? buildPrompt(d) : 'Select a dataset from the list to generate a prompt.';
   }
 
   /* ── 2b. Output explorer ──────────────────────────────────── */
@@ -348,6 +336,8 @@
     if (!v || v === 'None' || v === 'null') return 'pending';
     if (/not_applicable|n\/a/i.test(v)) return 'na';
     if (/^(pending|not_run|not run|no_measurements|unverified|none)$/i.test(v) || /^blocked/i.test(v)) return 'pending';
+    if (/(^|[ _-])(failed|failure|error|invalid)([ _-]|$)/i.test(v)) return 'failed';
+    if (/incomplete|not_verified|not_validated/i.test(v)) return 'partial';
     if (PARTIAL_RE.test(v)) return 'partial';
     if (DONE_RE.test(v)) return 'done';
     return 'partial';
@@ -362,22 +352,36 @@
     if (idEl) idEl.textContent = st.dataset_id || 'unknown dataset';
     var overall = $('px-status-overall');
     if (overall) {
-      overall.textContent = st.status || '—';
+      overall.textContent = st.status ? labelize(st.status) : '—';
       overall.className = 'px-status-overall is-' + classify(st.status);
     }
     var stages = st.stages || {};
     var track = $('px-stage-track');
     if (track) {
-      track.innerHTML = GATES.map(function (g) {
+      var descriptions = ['Source files and archives', 'Cells, units and cycle boundaries', 'Standard tables', 'Agreement with raw values', 'Agreement between benchmark runs'];
+      var labels = {done:'Passed', pending:'Pending', partial:'Review', failed:'Failed', na:'N/A'};
+      track.innerHTML = GATES.map(function (g, i) {
         var raw = stages[g.key];
-        var cls = raw === undefined ? 'pending' : classify(raw);
-        var label = raw === undefined ? 'not recorded' : (cls === 'na' ? 'not applicable' : String(raw));
-        return '<div class="px-stage is-' + cls + '" title="' + escapeHtml(label) + '">'
-          + '<span class="px-stage-letter">' + g.key + '</span>'
-          + '<span class="px-stage-name">' + g.name + '</span>'
-          + '<span class="px-stage-value">' + escapeHtml(label) + '</span>'
-          + '</div>';
+        var cls = classify(raw);
+        var label = raw == null ? 'Not recorded' : labelize(raw);
+        return '<button type="button" class="px-stage is-' + cls + '" aria-pressed="false" title="' + escapeHtml(label) + '"' + (state.status ? '' : ' disabled') + '>'
+          + '<b>' + g.name + '</b><span>' + descriptions[i] + '</span>'
+          + (state.status ? '<em>' + (raw == null ? 'Missing' : labels[cls]) + '</em>' : '')
+          + '</button>';
       }).join('');
+      var detail = $('px-stage-detail');
+      detail.hidden = true;
+      track.querySelectorAll('button').forEach(function (button, index) {
+        button.onclick = function () {
+          var show = button.getAttribute('aria-pressed') !== 'true';
+          track.querySelectorAll('button').forEach(function (item) {
+            item.setAttribute('aria-pressed', String(show && item === button));
+          });
+          var gate = GATES[index];
+          detail.textContent = gate.name + ' · status.json → stages.' + gate.key + ' = ' + button.title;
+          detail.hidden = !show;
+        };
+      });
     }
     var dims = $('px-status-dims');
     if (dims) {
@@ -393,33 +397,40 @@
       if (st.source_table_rows !== undefined && st.source_table_rows !== null) items.push(['Source table rows', fmtInt(st.source_table_rows)]);
       if (st.standard_signal_rows !== undefined && st.standard_signal_rows !== null) items.push(['Standard signal rows', fmtInt(st.standard_signal_rows)]);
       if (st.parser_errors !== undefined) items.push(['Parser errors', fmtInt(st.parser_errors)]);
+      var metrics = items;
+      items = [];
       if (st.incremental_processing) {
         var ip = st.incremental_processing;
         items.push(['Sources processed / failed / pending', fmtInt(ip.processed_sources || 0) + ' / ' + fmtInt(ip.failed_sources || 0) + ' / ' + fmtInt(ip.pending_sources || 0)]);
       }
       EXTRA_COUNT_KEYS.forEach(function (k) { if (st[k] !== undefined && st[k] !== null) items.push([labelize(k), fmtInt(st[k])]); });
-      if (st.adapter) items.push(['Adapter', String(st.adapter)]);
-      if (st.schema_version) items.push(['Schema', String(st.schema_version)]);
-      counts.innerHTML = items.map(function (it) {
+
+      if (dims) dims.insertAdjacentHTML('beforeend', items.map(function (it) {
+        return '<div class="px-dim"><dt>' + escapeHtml(it[0]) + '</dt><dd>' + escapeHtml(it[1]) + '</dd></div>';
+      }).join(''));
+      counts.innerHTML = metrics.map(function (it) {
         return '<div class="px-count"><span>' + escapeHtml(it[0]) + '</span><strong>' + escapeHtml(it[1]) + '</strong></div>';
       }).join('');
     }
   }
-  function applyStatus(data, label) {
+  function applyStatus(data, label, example) {
     if (!data || typeof data !== 'object') throw new Error('not an object');
     if (!data.stages && !data.status && !data.conversion) throw new Error('no status fields');
     state.status = data;
-    state.isExample = false;
+    state.isExample = !!example;
+    $('px-status-panel').querySelector('.px-status-head').hidden = false;
+    $('px-metadata').hidden = false;
     renderStatus();
     toast('Loaded status for ' + (data.dataset_id || label), 'success');
     var panel = $('px-status-panel');
     if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   function loadExample(id) {
+    if (id === 'dataset_21') return applyStatus(EXAMPLE_STATUS, id, true);
     fetch('assets/examples/status/' + id + '.json', { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
-    }).then(function (data) { applyStatus(data, id); }).catch(function () {
+    }).then(function (data) { applyStatus(data, id, true); }).catch(function () {
       toast('Could not load the example for ' + id + '.', 'error');
     });
   }
@@ -503,11 +514,29 @@
   function init() {
     if (!$('page-preprocessing')) return;
     renderFiles();
-    loadFileSizes();
     setAgent(state.agent);
     renderDatasetOptions();
     renderOutputTree();
     renderStatus();
+    $('px-example').onchange = function () {
+      if (this.value) loadExample(this.value);
+      this.value = '';
+    };
+    $('page-preprocessing').querySelectorAll('dialog').forEach(function (dialog) {
+      dialog.addEventListener('click', function (event) {
+        if (event.target !== dialog) return;
+        var rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+    });
+    $('page-preprocessing').querySelectorAll('[data-output], [data-dialog]').forEach(function (button) {
+      button.onclick = function () {
+        if (button.dataset.dialog === 'px-package') previewFile(0);
+        if (button.dataset.output) selectOutput(button.dataset.output);
+        $(button.dataset.dialog || 'px-files').showModal();
+      };
+    });
     initDropZone();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

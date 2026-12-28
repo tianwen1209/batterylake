@@ -25,7 +25,7 @@
 <!-- SHOWCASE LAYER: Home / Quality / APIs redesign (scroll reveals, interactive console). -->
 <link rel="stylesheet" href="styles/showcase.css?v=hero-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
-<link rel="stylesheet" href="styles/preprocessing.css?v=hero-1">
+<link rel="stylesheet" href="styles/preprocessing.css?v=overview-6">
 <link rel="stylesheet" href="styles/contribute.css?v=stacked-1">
 <link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
@@ -1713,214 +1713,177 @@ bash run_benchmark.sh</pre>
   <div class="page" id="page-preprocessing">
     <div class="page-header quality-page-hero visual-page-hero prep-page-hero">
       <div class="page-title">Preprocessing</div>
-      <div class="page-desc">Turn a raw battery dataset into the BatteryLake v2.0.0 standard with one agent skill: provenance-preserving canonical data, explicit SOH / RUL task views, and auditable validation reports.</div>
+      <div class="page-desc">Use Claude Code or Codex to convert raw battery tests into standardized tables on your computer. Check the results here before comparing cells or training models.</div>
       <img class="preprocessing-hero-art visual-page-hero-art" src="assets/images/preprocessing-hero-transparent.png" alt="" aria-hidden="true">
     </div>
 
-    <!-- 1 · Skill card -->
-    <section class="px-skill reveal" aria-labelledby="px-skill-title">
-      <div class="px-skill-title-row">
-        <h2 class="px-skill-name" id="px-skill-title"><span class="px-section-number">01</span><span>Set Up the Processing Skill</span></h2>
+    <figure class="px-study px-section" aria-labelledby="px-study-title">
+      <h2 id="px-study-title">How Preprocessing Works</h2>
+      <div class="lab-diagram px-panels">
+        <div>
+          <h3><b class="ga-index">a</b>Install the skill</h3>
+          <svg viewBox="0 0 260 145" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M43 11h109l16 16v24H43zM152 11v16h16"/>
+              <rect x="24" y="78" width="212" height="59" rx="5"/>
+              <path d="M24 95h212M38 86h2m6 0h2m6 0h2"/>
+              <path stroke="var(--accent)" stroke-width="2" d="M102 53v21m-5-5 5 5 5-5"/>
+            </g>
+            <text x="101" y="36">Skill ZIP</text><text x="130" y="121">Claude Code / Codex</text>
+          </svg>
+          <p>Set up your agent in the project folder.</p>
+        </div>
+        <div>
+          <h3><b class="ga-index">b</b>Convert local data</h3>
+          <svg viewBox="0 0 260 145" aria-hidden="true">
+            <text x="130" y="21">Dataset + prompt</text>
+            <path stroke="currentColor" fill="none" d="M22 36h216M22 66h216M22 133h216M129 36v97"/>
+            <text x="74" y="56">Raw (mV)</text><text x="186" y="56">Standard (V)</text>
+            <g fill="var(--ga-orange,#bd671b)"><text x="74" y="86">3720</text><text x="74" y="105">3700</text><text x="74" y="124">3690</text></g>
+            <g fill="var(--accent)"><text x="186" y="86">3.720</text><text x="186" y="105">3.700</text><text x="186" y="124">3.690</text></g>
+          </svg>
+          <p>Paste the prompt to generate standard tables.</p>
+        </div>
+        <div>
+          <h3><b class="ga-index">c</b>Review the report</h3>
+          <svg viewBox="0 0 260 145" aria-hidden="true">
+            <text x="130" y="21">status.json</text>
+            <g stroke="currentColor" fill="none"><rect x="25" y="35" width="210" height="98" rx="4"/><path d="M113 35v98M39 50h46M39 68h46M39 86h46M39 104h46M39 122h46"/></g>
+            <path stroke="var(--green)" fill="none" stroke-width="2" d="M93 49l3 3 6-7m-9 22 3 3 6-7m-9 22 3 3 6-7m-9 22 3 3 6-7"/>
+            <circle cx="98" cy="120" r="4" fill="var(--ga-orange,#bd671b)"/>
+            <path d="M129 51v65h92" stroke="currentColor" fill="none"/>
+            <path d="M138 58l37 34 37 17" stroke="var(--accent)" stroke-width="2" fill="none"/>
+            <g fill="var(--bg)" stroke="var(--ga-orange,#bd671b)" stroke-width="2"><circle cx="138" cy="58" r="4"/><circle cx="175" cy="92" r="4"/><circle cx="212" cy="109" r="4"/></g>
+          </svg>
+          <p>Open the report here to see which checks passed.</p>
+        </div>
       </div>
-      <div class="px-skill-main">
-        <div class="px-flow-heading">
-          <span class="px-flow-number">01</span>
-          <div>
-            <h3>Download the skill package</h3>
-            <p>Save <code>batterylake-processing.zip</code> to your BatteryLake data repository.</p>
+      <figcaption>Raw files stay unchanged.
+        <button class="px-link" type="button" data-dialog="px-policy" aria-haspopup="dialog">View processing rules →</button>
+      </figcaption>
+    </figure>
+
+    <dialog id="px-policy" aria-labelledby="px-policy-name">
+      <form method="dialog" class="px-row"><h3 id="px-policy-name">Processing rules</h3><button class="ml-d-close" aria-label="Close" type="submit">×</button></form>
+      <ul class="px-rules" id="px-rules">
+        <li class="px-rule"><strong>Check source files</strong><span>Read the full contents of each file to detect missing or damaged data.</span></li>
+        <li class="px-rule"><strong>Preserve measurements</strong><span>Keep original values, gaps and precision. Apply any cleaning to task-specific copies.</span></li>
+        <li class="px-rule"><strong>Separate capacity types</strong><span>Keep rated capacity, test capacity and partial discharge separate.</span></li>
+        <li class="px-rule"><strong>Record uncertainty</strong><span>If the test ends before the cell reaches end of life, leave its remaining life unknown.</span></li>
+        <li class="px-rule"><strong>Keep test data separate</strong><span>Group each cell and its copies in one split. Fit scalers on training data only.</span></li>
+        <li class="px-rule"><strong>Verify each stage</strong><span>Require evidence for every check. Conversion alone cannot confirm benchmark accuracy.</span></li>
+      </ul>
+    </dialog>
+
+    <section class="px-section" aria-labelledby="px-skill-title">
+      <div class="px-section-head">
+        <h2 id="px-skill-title"><span class="px-section-number">01</span>Install the processing skill</h2>
+        <button type="button" class="px-btn" data-dialog="px-package">Preview files</button>
+      </div>
+      <ol class="px-setup">
+        <li>
+          <div class="px-row">
+            <strong>Save the ZIP in your BatteryLake project folder</strong>
+            <button class="px-btn px-btn-primary" type="button" id="px-download-btn" onclick="BatteryLakePreprocessing.downloadSkill()">Download skill (.zip)</button>
           </div>
-        </div>
-        <div class="px-actions">
-          <button class="px-btn px-btn-primary" type="button" id="px-download-btn" onclick="BatteryLakePreprocessing.downloadSkill()">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download skill (.zip)
-          </button>
-          <a class="px-btn" href="skill/?doc=skill">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            View SKILL.md
-          </a>
-          <a class="px-btn" href="skill/?doc=standard">Processing standard</a>
-        </div>
-        <details class="px-package-contents">
-          <summary>See package contents</summary>
-          <div class="px-filetree" id="px-skill-files" aria-label="Files in the skill package"></div>
-        </details>
-      </div>
-      <aside class="px-install">
-        <div class="px-install-head">
-          <div class="px-flow-heading">
-            <span class="px-flow-number">02</span>
-            <div>
-              <h3>Install it in your terminal</h3>
+          <p>Look for the folder containing <code>Raw_Dataset/</code> and <code>Processed_Dataset_Standard/</code>.</p>
+        </li>
+        <li>
+          <strong>Choose your agent and run this command in a terminal in that folder</strong>
+          <div class="px-command">
+            <div class="px-tabs" role="tablist" aria-label="Agent">
+              <button class="px-tab active" type="button" role="tab" data-agent="claude" onclick="BatteryLakePreprocessing.setAgent('claude')">Claude Code</button>
+              <button class="px-tab" type="button" role="tab" data-agent="codex" onclick="BatteryLakePreprocessing.setAgent('codex')">Codex</button>
+            </div>
+            <div class="px-code-wrap">
+              <button class="px-copy" type="button" onclick="BatteryLakePreprocessing.copy('px-install-code', this)">Copy</button>
+              <pre class="px-code" id="px-install-code">unzip batterylake-processing.zip -d .claude/skills/</pre>
             </div>
           </div>
-          <div class="px-tabs" role="tablist" aria-label="Agent">
-            <button class="px-tab active" type="button" role="tab" data-agent="claude" onclick="BatteryLakePreprocessing.setAgent('claude')">Claude Code</button>
-            <button class="px-tab" type="button" role="tab" data-agent="codex" onclick="BatteryLakePreprocessing.setAgent('codex')">Codex</button>
-          </div>
-        </div>
-        <ol class="px-install-steps">
-          <li>Open a terminal in your <strong>BatteryLake data repository</strong>, the folder that contains <code>Raw_Dataset/</code> and <code>Processed_Dataset_Standard/</code>.</li>
-          <li>Unzip the package into the agent's skill folder:</li>
-        </ol>
-        <div class="px-code-wrap">
-          <button class="px-copy" type="button" onclick="BatteryLakePreprocessing.copy('px-install-code', this)">Copy</button>
-          <pre class="px-code" id="px-install-code">unzip batterylake-processing.zip -d .claude/skills/
-# -> .claude/skills/batterylake-processing/SKILL.md</pre>
-        </div>
-        <p class="px-install-note" id="px-install-note">Claude Code discovers <code>.claude/skills/&lt;name&gt;/SKILL.md</code> automatically; invoke it with <code>/batterylake-processing</code> or by asking for it by name.</p>
-      </aside>
-    </section>
-
-    <!-- 2 · Run -->
-    <section class="px-section px-run reveal" aria-labelledby="px-run-title">
-      <div class="px-section-head">
-        <h2 id="px-run-title"><span class="px-section-number">02</span><span>Choose a Dataset and Send the Prompt to Your Agent</span></h2>
-      </div>
-      <ol class="px-steps">
-        <li class="px-step">
-          <div class="px-step-head"><span class="px-step-num">01</span><strong>Choose a dataset</strong></div>
-          <select class="px-select" id="px-dataset-select" onchange="BatteryLakePreprocessing.renderPrompt()" aria-label="Dataset"></select>
-          <div class="px-paths">
-            <div class="px-path"><span class="px-path-k">in</span><code id="px-path-in">Raw_Dataset/…</code></div>
-            <div class="px-path-arrow" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
-            <div class="px-path is-out"><span class="px-path-k">out</span><code id="px-path-out">Processed_Dataset/…</code></div>
-          </div>
         </li>
-        <li class="px-step">
-          <div class="px-step-head"><span class="px-step-num">02</span><strong>Paste the prompt to your agent</strong></div>
-          <div class="px-code-wrap">
-            <button class="px-copy" type="button" onclick="BatteryLakePreprocessing.copy('px-prompt', this)">Copy</button>
-            <pre class="px-code px-prompt" id="px-prompt"></pre>
-          </div>
-          <p class="px-step-note">The agent reads the standard and the dataset TODO, then continues from the first unfinished gate.</p>
-        </li>
-        <li class="px-step">
-          <div class="px-step-head"><span class="px-step-num">03</span><strong>Watch it work</strong></div>
-          <ul class="px-facts">
-            <li>
-              <span class="px-fact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
-              <span><strong>Progress lives in <code>status.json</code></strong>one line per gate, plus <code>TODO.md</code></span>
-            </li>
-            <li>
-              <span class="px-fact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
-              <span><strong>Interrupted runs resume</strong>finished steps are skipped when fingerprints match</span>
-            </li>
-            <li>
-              <span class="px-fact-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
-              <span><strong>Raw files stay untouched</strong>undecodable data is reported, never invented</span>
-            </li>
-          </ul>
-          <a class="px-step-link" href="#preprocessing" onclick="document.getElementById('px-verify-title').scrollIntoView({behavior:'smooth'});return false;">Check the result below
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </a>
+        <li><strong>Open the same project folder in <span id="px-install-agent">Claude Code</span></strong>
+          <p>The prompt in step 02 calls the installed skill automatically.</p>
         </li>
       </ol>
-
-      <div class="px-run-explainer" aria-labelledby="px-gates-title">
-        <div class="px-run-explainer-head">
-          <h3 id="px-gates-title">While processing, your agent runs these five checks</h3>
+      <dialog id="px-package" aria-labelledby="px-package-title">
+        <form method="dialog" class="px-row"><h3 id="px-package-title">Skill package</h3><button class="ml-d-close" aria-label="Close" type="submit">×</button></form>
+        <div class="px-package-grid">
+          <div id="px-skill-files" aria-label="Package files"></div>
+          <div class="px-reader">
+            <div class="px-row"><strong id="px-file-name"></strong><a id="px-doc-link">Open document ↗</a></div>
+            <pre id="px-file-content" tabindex="0"></pre>
+          </div>
         </div>
-        <ol class="px-gates">
-        <li class="px-gate" data-gate="I"><div class="px-gate-art" aria-hidden="true"><img src="assets/logos/preprocessing/inventory.png" alt=""></div><strong>Inventory</strong><span>List every file and archive member, hash each source.</span><em>inventoried</em></li>
-        <li class="px-gate" data-gate="S"><div class="px-gate-art" aria-hidden="true"><img src="assets/logos/preprocessing/semantics.png" alt=""></div><strong>Semantics</strong><span>Confirm cells, units, clocks, cycle boundaries and labels.</span><em>adapter design confirmed</em></li>
-        <li class="px-gate" data-gate="C"><div class="px-gate-art" aria-hidden="true"><img src="assets/logos/preprocessing/conversion.png" alt=""></div><strong>Conversion</strong><span>Write every source field to the canonical layer.</span><em>converted</em></li>
-        <li class="px-gate" data-gate="V"><div class="px-gate-art" aria-hidden="true"><img src="assets/logos/preprocessing/fidelity.png" alt=""></div><strong>Fidelity</strong><span>Compare raw and standard values record by record.</span><em>canonical_validated</em></li>
-        <li class="px-gate" data-gate="E"><div class="px-gate-art" aria-hidden="true"><img src="assets/logos/preprocessing/equivalence.png" alt=""></div><strong>Equivalence</strong><span>Raw and standard loaders train to the same result.</span><em>benchmark_verified</em></li>
-        </ol>
+      </dialog>
+    </section>
+
+    <section class="px-section px-run" aria-labelledby="px-run-title">
+      <div class="px-section-head">
+        <h2 id="px-run-title"><span class="px-section-number">02</span>Run the conversion locally</h2>
       </div>
-
-      <div class="px-run-explainer px-output-explainer" aria-labelledby="px-output-title">
-        <div class="px-run-explainer-head">
-          <h3 id="px-output-title">Your agent produces these files and follows these rules</h3>
+      <div class="px-builder">
+        <label for="px-dataset-select">Choose your downloaded BatteryLake dataset</label>
+        <div class="px-dropdown">
+          <select id="px-dataset-select" class="px-select" onchange="BatteryLakePreprocessing.renderPrompt()"></select>
         </div>
-        <div class="px-two-grid">
-        <div class="px-card px-explorer">
-        <div class="px-card-head">
-          <div class="px-mini-title">What the skill produces</div>
-          <span class="px-card-hint">click an item</span>
+        <div class="px-row">
+          <strong>Copy and paste this prompt into <span id="px-agent-label"></span></strong>
+          <button type="button" class="px-btn px-btn-primary" id="px-copy-prompt" onclick="BatteryLakePreprocessing.copy('px-prompt', this)">Copy Prompt</button>
         </div>
+        <pre class="px-code px-prompt expanded" id="px-prompt" tabindex="0"></pre>
+      </div>
+      <div class="px-outputs">
+        <strong><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3zM3 11h18"/></svg>Output files</strong>
+        <button type="button" data-output="canonical"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 10h18M3 15h18M10 10v10"/></svg><strong>Standard tables</strong></button>
+        <button type="button" data-output="views"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3v18h18M6 16l5-6 4 3 6-9"/></svg><strong>SOH / RUL views</strong></button>
+        <button type="button" data-output="validation"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 12a9 9 0 1 1-5-8M8 11l4 4 9-11"/></svg><strong>Validation reports</strong></button>
+        <button type="button" data-output="status"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"/></svg><strong>status.json</strong></button>
+      </div>
+      <dialog id="px-files" aria-labelledby="px-files-name">
+        <form method="dialog" class="px-row"><h3 id="px-files-name">Output files</h3><button class="ml-d-close" aria-label="Close" type="submit">×</button></form>
         <div class="px-explorer-body">
           <div class="px-out-tree" id="px-out-tree" role="listbox" aria-label="Output files"></div>
           <div class="px-out-detail" id="px-out-detail"></div>
         </div>
+      </dialog>
+    </section>
+
+    <section class="px-section px-verify" aria-labelledby="px-verify-title">
+      <div class="px-section-head">
+        <h2 id="px-verify-title"><span class="px-section-number">03</span>Review the results</h2>
+        <select class="px-select" id="px-example" aria-label="Load example">
+          <option value="">Load Example</option>
+          <option>dataset_05</option>
+          <option>dataset_07</option>
+          <option>dataset_18</option>
+          <option>dataset_21</option>
+          <option>dataset_35</option>
+          <option>dataset_38</option>
+        </select>
       </div>
-        <div class="px-card">
-        <div class="px-card-head">
-          <div class="px-mini-title">Rules the skill never skips</div>
-          <span class="px-card-hint">click to expand</span>
-        </div>
-        <ul class="px-rules" id="px-rules">
-          <li class="px-rule" onclick="this.classList.toggle('open')">
-            <span class="px-rule-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
-            <span class="px-rule-title">Identify files by content</span>
-            <span class="px-rule-body">Magic bytes, complete payloads and EOF are checked. A <code>.pkl</code> may hold several streams; extensions are only a hint.</span>
-          </li>
-          <li class="px-rule" onclick="this.classList.toggle('open')">
-            <span class="px-rule-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
-            <span class="px-rule-title">No cleaning in the fidelity layer</span>
-            <span class="px-rule-body">No resampling, interpolation, clipping, float32 down-casting or dropped diagnostics. Those belong to a named task view.</span>
-          </li>
-          <li class="px-rule" onclick="this.classList.toggle('open')">
-            <span class="px-rule-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="14" height="10" rx="2"/><path d="M17 10h2a1 1 0 011 1v2a1 1 0 01-1 1h-2M7 10v4M11 10v4"/></svg></span>
-            <span class="px-rule-title">Capacities are not interchangeable</span>
-            <span class="px-rule-body">Health capacity, partial-DoD throughput, RPT capacity, rated capacity and author SOH stay separate. Unclear labels are withheld, not guessed.</span>
-          </li>
-          <li class="px-rule" onclick="this.classList.toggle('open')">
-            <span class="px-rule-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19L20 5M4 5v14h14"/><circle cx="16" cy="9" r="2"/></svg></span>
-            <span class="px-rule-title">EOL is an observed event</span>
-            <span class="px-rule-body">The last row is not EOL. Sparse RPTs may only bound an interval, and right-censoring is recorded instead of a fake RUL.</span>
-          </li>
-          <li class="px-rule" onclick="this.classList.toggle('open')">
-            <span class="px-rule-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v18M3 12h18"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
-            <span class="px-rule-title">No leakage across splits</span>
-            <span class="px-rule-body">The same physical cell, duplicate copies and overlapping windows stay on one side; scalers are fit on training data only.</span>
-          </li>
-          <li class="px-rule" onclick="this.classList.toggle('open')">
-            <span class="px-rule-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l2 2 4-4"/></svg></span>
-            <span class="px-rule-title">Gates advance only with evidence</span>
-            <span class="px-rule-body"><code>inventoried</code>, <code>converted</code>, <code>canonical_validated</code> and <code>benchmark_verified</code> are separate; none is inferred from the one before.</span>
-          </li>
-        </ul>
+      <label class="px-drop" id="px-status-drop" for="px-status-input">
+        <input id="px-status-input" type="file" accept=".json,application/json" onchange="BatteryLakePreprocessing.handleStatusFile(event)">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>
+        <span class="px-drop-title">Drop or select <code>status.json</code></span>
+      </label>
+      <div class="px-pipeline">
+        <div class="px-row">
+          <strong id="px-check-title">Validation checks</strong>
         </div>
       </div>
+      <div id="px-status-panel">
+        <div class="px-status-head" hidden>
+          <span class="px-example-badge" id="px-status-badge">Example</span>
+          <span class="px-status-id" id="px-status-id"></span>
+          <span class="px-status-overall" id="px-status-overall"></span>
+        </div>
+        <div class="px-status-counts" id="px-status-counts"></div>
+        <div class="px-stage-track" id="px-stage-track" aria-label="Gate progress"></div>
+        <p id="px-stage-detail" aria-live="polite" hidden></p>
+        <details id="px-metadata" hidden><summary>Report details</summary><dl class="px-status-dims" id="px-status-dims"></dl></details>
       </div>
     </section>
 
-    <!-- 5 · Verify -->
-    <section class="px-section px-verify reveal" aria-labelledby="px-verify-title">
-      <div class="px-section-head">
-        <h2 id="px-verify-title"><span class="px-section-number">03</span><span>Upload status.json to Check Benchmark Readiness</span></h2>
-      </div>
-      <div class="px-verify-grid">
-        <div class="px-verify-left">
-          <label class="px-drop" id="px-status-drop" for="px-status-input">
-            <input id="px-status-input" type="file" accept=".json,application/json" hidden onchange="BatteryLakePreprocessing.handleStatusFile(event)">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>
-            <span class="px-drop-title">Drop status.json or a dataset folder here</span>
-            <span class="px-drop-sub">Processed_Dataset/&lt;category&gt;/dataset_xx/status.json</span>
-          </label>
-          <div class="px-examples">
-            <span>Try a real one:</span>
-            <button type="button" onclick="BatteryLakePreprocessing.loadExample('dataset_35')">dataset_35</button>
-            <button type="button" onclick="BatteryLakePreprocessing.loadExample('dataset_38')">dataset_38</button>
-            <button type="button" onclick="BatteryLakePreprocessing.loadExample('dataset_18')">dataset_18</button>
-            <button type="button" onclick="BatteryLakePreprocessing.loadExample('dataset_07')">dataset_07</button>
-            <button type="button" onclick="BatteryLakePreprocessing.loadExample('dataset_05')">dataset_05</button>
-          </div>
-        </div>
-        <div class="px-status" id="px-status-panel">
-          <div class="px-status-head">
-            <span class="px-example-badge" id="px-status-badge">Example</span>
-            <span class="px-status-id" id="px-status-id">dataset_21</span>
-            <span class="px-status-overall" id="px-status-overall">needs_semantic_review</span>
-          </div>
-          <div class="px-stage-track" id="px-stage-track" aria-label="Gate progress"></div>
-          <dl class="px-status-dims" id="px-status-dims"></dl>
-          <div class="px-status-counts" id="px-status-counts"></div>
-        </div>
-      </div>
-    </section>
   </div>
 
   <!-- ═══════════════════════════════════════
@@ -2224,7 +2187,7 @@ for dataset in resp.json()["items"]:
 <script src="js/studio-abstract.js?v=4"></script>
 <script src="js/digital-twin.js?v=studio-workflow-32"></script>
 <script src="js/benchmark-results.js?v=lab-3"></script>
-<script src="js/preprocessing.js"></script>
+<script src="js/preprocessing.js?v=overview-6"></script>
 <script src="js/contribute.js?v=compact-1"></script>
 <script src="js/naming-sequencer.js"></script>
 <div class="ai-chat-widget" aria-live="polite">
