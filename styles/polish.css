@@ -4733,10 +4733,6 @@ pre.api-code,
   color: var(--text1);
 }
 
-#page-about .about-team-section {
-  background-image: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 7%, transparent), transparent 65%);
-}
-
 #page-about .contributors {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4762,7 +4758,7 @@ pre.api-code,
   margin: 0 auto 15px;
   border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
   border-radius: 16px;
-  background: linear-gradient(145deg, var(--bg), var(--accent-light) 85%);
+  background: var(--accent-light);
   box-shadow: 0 4px 12px #285dd410;
   color: var(--accent);
   font: 700 19px var(--sans);
@@ -4793,10 +4789,6 @@ pre.api-code,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 18px;
   gap: 18px;
-}
-
-#page-about .about-info-card {
-  background-image: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
 }
 
 #page-about .about-info-card .qr-head {
