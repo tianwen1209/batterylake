@@ -21,7 +21,7 @@
 
 <link rel="stylesheet" href="styles/benchmark.css?v=numbered-cards-1">
 <!-- DESIGN POLISH LAYER: visual tokens and component refinements. -->
-<link rel="stylesheet" href="styles/polish.css?v=about-5">
+<link rel="stylesheet" href="styles/polish.css?v=terms-4">
 <!-- SHOWCASE LAYER: Home / Quality / APIs redesign (scroll reveals, interactive console). -->
 <link rel="stylesheet" href="styles/showcase.css?v=apis-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
-<link rel="stylesheet" href="styles/quality.css?v=about-1">
+<link rel="stylesheet" href="styles/quality.css?v=terms-1">
 <link rel="stylesheet" href="styles/studio-calibration-map.css?v=25">
 </head>
 <body>
@@ -1587,98 +1587,78 @@ bash run_benchmark.sh</pre>
     </div>
 
     <div class="terms-content">
-      <section class="terms-card terms-licence" aria-labelledby="terms-licence-title">
-        <div class="terms-card-head">
-          <span class="terms-card-icon" aria-hidden="true">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6M9 11h6"/></svg>
-          </span>
+      <section class="qr-panel terms-card terms-licence" aria-labelledby="terms-licence-title">
+        <header class="qr-head">
           <h2 id="terms-licence-title">Licence</h2>
-        </div>
+        </header>
         <div class="terms-licence-grid">
           <article class="terms-point">
-            <span class="terms-point-num" aria-hidden="true">01</span>
+            <h3><span class="terms-point-num" aria-hidden="true">01</span>Resources covered</h3>
             <p>BatteryLake provides access to battery datasets, metadata, benchmarking resources, and related research materials collected from multiple sources.</p>
           </article>
           <article class="terms-point">
-            <span class="terms-point-num" aria-hidden="true">02</span>
+            <h3><span class="terms-point-num" aria-hidden="true">02</span>Individual licences</h3>
             <p>Individual datasets, algorithms, and other resources may come with their own licences and citation requests. Please honour these requirements. BatteryLake will display the applicable licence and citation information whenever it is known.</p>
           </article>
           <article class="terms-point">
-            <span class="terms-point-num" aria-hidden="true">03</span>
+            <h3><span class="terms-point-num" aria-hidden="true">03</span>Which terms apply</h3>
             <p>Before downloading, redistributing, modifying, or using a resource, please review the licence and usage terms provided on its dataset or resource page. When source-specific terms are available, those terms take precedence over the general information provided on this page.</p>
           </article>
           <article class="terms-point">
-            <span class="terms-point-num" aria-hidden="true">04</span>
+            <h3><span class="terms-point-num" aria-hidden="true">04</span>Third-party rights</h3>
             <p>BatteryLake does not grant additional rights to third-party content beyond those provided by the original authors, institutions, or data owners.</p>
           </article>
         </div>
       </section>
 
-      <section class="terms-card terms-citation" aria-labelledby="terms-citation-title">
-        <div class="terms-card-head">
-          <span class="terms-card-icon" aria-hidden="true">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 10c0-3.3 2.2-5 5-5v3c-1.5 0-2 .9-2 2h2v6H3v-6z"/><path d="M14 10c0-3.3 2.2-5 5-5v3c-1.5 0-2 .9-2 2h2v6h-5v-6z"/></svg>
-          </span>
+      <section class="qr-panel terms-card terms-citation" aria-labelledby="terms-citation-title">
+        <header class="qr-head">
           <h2 id="terms-citation-title">Citation</h2>
-        </div>
+        </header>
         <p>If you use BatteryLake, its curated datasets, standardized outputs, benchmarking resources, or platform tools in academic work, please cite the BatteryLake paper below. If you use the Battery Digital Twin Studio, digital-twin calibration, or digital-twin-generated data, please also cite the BatteryTwin paper (KDD 2027).</p>
-        <div class="terms-citation-stack">
-          <div class="terms-publication">
-            <span class="terms-pub-icon" aria-hidden="true">
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M8 7h8M8 11h6"/></svg>
-            </span>
-            <div class="terms-pub-body">
-              <div class="terms-paper-title">BatteryLake: Agentic, Physics-Grounded Curation of Heterogeneous Battery Aging Data and Benchmarking</div>
-              <div class="terms-paper-authors">Tianwen Zhu, Hao Wang, and Yonggang Wen, 2026.</div>
+        <article class="terms-publication">
+          <h3 class="terms-paper-title">BatteryLake: Agentic, Physics-Grounded Curation of Heterogeneous Battery Aging Data and Benchmarking</h3>
+          <div class="terms-paper-authors">Tianwen Zhu, Hao Wang, and Yonggang Wen, 2026.</div>
+          <div class="terms-paper-actions">
+            <div class="terms-paper-links">
+              <a href="https://arxiv.org/abs/2607.09762" target="_blank" rel="noopener noreferrer">arXiv: 2607.09762</a>
             </div>
+            <button class="terms-copy-btn" id="terms-copy-btn" type="button" aria-live="polite" onclick="copyTermsBibTeX()">Copy BibTeX</button>
           </div>
-          <div class="terms-bibtex-wrap">
-            <div class="terms-bibtex-head">
-              <span>BibTeX</span>
-              <button class="terms-copy-btn" id="terms-copy-btn" type="button" onclick="copyTermsBibTeX()">Copy BibTeX</button>
+          <pre class="terms-bibtex" id="terms-bibtex">@misc{zhu2026batterylakeagenticphysicsgroundedcuration,
+      title         = {BatteryLake: Agentic, Physics-Grounded Curation of Heterogeneous Battery Aging Data and Benchmarking},
+      author        = {Tianwen Zhu and Hao Wang and Yonggang Wen},
+      year          = {2026},
+      eprint        = {2607.09762},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.AI},
+      url           = {https://arxiv.org/abs/2607.09762}
+}</pre>
+        </article>
+        <article class="terms-publication" id="terms-batterytwin">
+          <h3 class="terms-paper-title">BatteryTwin: A Physics-Grounded Digital Twin and Benchmark for Battery Data Curation</h3>
+          <div class="terms-paper-authors">Tianwen Zhu, Hao Wang, Yingpeng Du, Lingzhi Su, Yan Xu, and Yonggang Wen. Accepted to KDD 2027 (Research Track).</div>
+          <div class="terms-paper-actions">
+            <div class="terms-paper-links">
+              <a href="https://doi.org/10.1145/3862868.3871299" target="_blank" rel="noopener noreferrer">DOI: 10.1145/3862868.3871299</a>
+              <a href="https://github.com/tianwen1209/BatteryTwin-KDD2027" target="_blank" rel="noopener noreferrer">Code &amp; Dataset on GitHub</a>
             </div>
-            <pre class="terms-bibtex" id="terms-bibtex" tabindex="0"><span class="bt-type">@misc</span><span class="bt-punct">{</span><span class="bt-key">zhu2026batterylakeagenticphysicsgroundedcuration</span><span class="bt-punct">,</span>
-      <span class="bt-field">title</span>         <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">BatteryLake: Agentic, Physics-Grounded Curation of Heterogeneous Battery Aging Data and Benchmarking</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-      <span class="bt-field">author</span>        <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">Tianwen Zhu and Hao Wang and Yonggang Wen</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-      <span class="bt-field">year</span>          <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">2026</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-      <span class="bt-field">eprint</span>        <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">2607.09762</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-      <span class="bt-field">archivePrefix</span> <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">arXiv</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-      <span class="bt-field">primaryClass</span>  <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">cs.AI</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-      <span class="bt-field">url</span>           <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">https://arxiv.org/abs/2607.09762</span><span class="bt-punct">}</span>
-<span class="bt-punct">}</span></pre>
+            <button class="terms-copy-btn" id="terms-copy-btn-batterytwin" type="button" aria-live="polite" onclick="copyTermsBibTeX('terms-bibtex-batterytwin', 'terms-copy-btn-batterytwin')">Copy BibTeX</button>
           </div>
-        </div>
-        <div class="terms-citation-stack" id="terms-batterytwin">
-          <div class="terms-publication">
-            <span class="terms-pub-icon" aria-hidden="true">
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M8 7h8M8 11h6"/></svg>
-            </span>
-            <div class="terms-pub-body">
-              <div class="terms-paper-title">BatteryTwin: A Physics-Grounded Digital Twin and Benchmark for Battery Data Curation</div>
-              <div class="terms-paper-authors">Tianwen Zhu, Hao Wang, Yingpeng Du, Lingzhi Su, Yan Xu, and Yonggang Wen. KDD 2027 (Research Track).</div>
-              <div class="terms-paper-links"><span class="terms-paper-badge">🎉 Accepted to KDD 2027 Research Track</span><a href="https://doi.org/10.1145/3862868.3871299" target="_blank" rel="noopener noreferrer">DOI: 10.1145/3862868.3871299</a><a href="https://github.com/tianwen1209/BatteryTwin-KDD2027" target="_blank" rel="noopener noreferrer">Code &amp; Dataset on GitHub</a></div>
-            </div>
-          </div>
-          <div class="terms-bibtex-wrap">
-            <div class="terms-bibtex-head">
-              <span>BibTeX</span>
-              <button class="terms-copy-btn" id="terms-copy-btn-batterytwin" type="button" onclick="copyTermsBibTeX('terms-bibtex-batterytwin', 'terms-copy-btn-batterytwin')">Copy BibTeX</button>
-            </div>
-            <pre class="terms-bibtex" id="terms-bibtex-batterytwin" tabindex="0"><span class="bt-type">@inproceedings</span><span class="bt-punct">{</span><span class="bt-key">zhu2027batterytwin</span><span class="bt-punct">,</span>
-  <span class="bt-field">author</span>    <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">Zhu, Tianwen and Wang, Hao and Du, Yingpeng and
-               Su, Lingzhi and Xu, Yan and Wen, Yonggang</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-  <span class="bt-field">title</span>     <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">{BatteryTwin}: A Physics-Grounded Digital Twin and
-               Benchmark for Battery Data Curation</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-  <span class="bt-field">booktitle</span> <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">Proceedings of the 33rd ACM SIGKDD Conference on
-               Knowledge Discovery and Data Mining V.1</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-  <span class="bt-field">year</span>      <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">2027</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-  <span class="bt-field">publisher</span> <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">Association for Computing Machinery</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-  <span class="bt-field">address</span>   <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">San Jose, CA, USA</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-  <span class="bt-field">doi</span>       <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">10.1145/3862868.3871299</span><span class="bt-punct">}</span><span class="bt-punct">,</span>
-  <span class="bt-field">url</span>       <span class="bt-punct">=</span> <span class="bt-punct">{</span><span class="bt-value">https://doi.org/10.1145/3862868.3871299</span><span class="bt-punct">}</span>
-<span class="bt-punct">}</span></pre>
-          </div>
-        </div>
+          <pre class="terms-bibtex" id="terms-bibtex-batterytwin">@inproceedings{zhu2027batterytwin,
+  author    = {Zhu, Tianwen and Wang, Hao and Du, Yingpeng and
+               Su, Lingzhi and Xu, Yan and Wen, Yonggang},
+  title     = {{BatteryTwin}: A Physics-Grounded Digital Twin and
+               Benchmark for Battery Data Curation},
+  booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on
+               Knowledge Discovery and Data Mining V.1},
+  year      = {2027},
+  publisher = {Association for Computing Machinery},
+  address   = {San Jose, CA, USA},
+  doi       = {10.1145/3862868.3871299},
+  url       = {https://doi.org/10.1145/3862868.3871299}
+}</pre>
+        </article>
         <div class="terms-citation-notes">
           <p>When using an individual dataset, algorithm, model, or other contributed resource, please also cite its original authors and follow any citation instructions shown on the corresponding resource page.</p>
           <p>Citing both BatteryLake and the original resource helps ensure that the platform contributors, dataset creators, and research institutions receive appropriate credit.</p>

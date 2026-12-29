@@ -4726,8 +4726,9 @@ pre.api-code,
   opacity: .9;
 }
 
-/* About: contributor layout below shared visual-page-hero */
-#page-about .qr-panel {
+/* Shared resource panels and About contributors */
+#page-about .qr-panel,
+#page-terms .terms-card {
   padding-bottom: 22px;
   color: var(--text1);
 }
@@ -4864,351 +4865,136 @@ pre.api-code,
 
 #page-terms .terms-content {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  max-width: none;
-  width: 100%;
-  min-width: 0;
-  padding-bottom: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
 }
 
-#page-terms .terms-card {
-  min-width: 0;
-  padding: 22px 24px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface, var(--bg));
-  box-shadow: var(--card-shadow);
-  color: var(--text2);
-}
-
-#page-terms .terms-card-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-#page-terms .terms-card-icon {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background: var(--accent-light);
-  color: var(--accent);
-}
-
-#page-terms .terms-card h2 {
-  margin: 0;
-  color: var(--text1);
-  font-family: var(--sans);
-  font-size: 18px;
-  font-weight: 850;
-  letter-spacing: 0;
-}
-
-#page-terms .terms-card > p {
-  margin: 0 0 12px;
+#page-terms .terms-card p {
   color: var(--text2);
   font-size: 14px;
   line-height: 1.65;
-}
-
-#page-terms .terms-card > p:last-child {
-  margin-bottom: 0;
 }
 
 #page-terms .terms-licence-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-items: stretch;
+  gap: 20px 36px;
 }
 
-#page-terms .terms-point {
+#page-terms .terms-point h3 {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 100%;
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--bg2) 55%, var(--surface, var(--bg)));
-  box-shadow: none;
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
-}
-
-#page-terms .terms-point:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
-  box-shadow: var(--card-shadow);
-  background: var(--surface, var(--bg));
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 16px;
 }
 
 #page-terms .terms-point-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  background: var(--accent-light);
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: .04em;
-}
-
-#page-terms .terms-point p {
-  margin: 0;
-  color: var(--text2);
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-@media (max-width: 760px) {
-  #page-terms .terms-licence-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #page-terms .terms-point,
-  #page-terms .terms-publication,
-  #page-terms .terms-bibtex-wrap {
-    transition: none;
-  }
-
-  #page-terms .terms-point:hover,
-  #page-terms .terms-publication:hover,
-  #page-terms .terms-bibtex-wrap:hover {
-    transform: none;
-  }
-}
-
-#page-terms .terms-citation-stack {
-  display: grid;
-  gap: 12px;
-  margin: 4px 0 0;
-}
-
-#page-terms .terms-publication {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin: 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--bg2) 72%, #fff);
-  box-shadow: var(--card-shadow);
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-
-#page-terms .terms-pub-icon {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
   border-radius: 9px;
   background: var(--accent-light);
   color: var(--accent);
+  font: 700 13px var(--sans);
 }
 
-#page-terms .terms-pub-body {
-  min-width: 0;
-  flex: 1;
+#page-terms .terms-publication {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 84px;
+  overflow-wrap: anywhere;
 }
 
 #page-terms .terms-paper-title {
-  color: var(--text1);
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 17px;
   line-height: 1.4;
+  text-wrap: pretty;
 }
 
 #page-terms .terms-paper-authors {
   margin-top: 6px;
-  color: var(--text3);
-  font-size: 13.5px;
-  line-height: 1.45;
+  color: var(--text2);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-#page-terms .terms-bibtex-wrap {
-  min-width: 0;
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  overflow: hidden;
-  box-shadow: none;
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-
-#page-terms .terms-publication:hover,
-#page-terms .terms-bibtex-wrap:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
-  box-shadow: var(--card-shadow);
-}
-
-#page-terms .terms-bibtex-head {
+#page-terms .terms-paper-actions,
+#page-terms .terms-paper-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+#page-terms .terms-paper-actions {
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text3);
-  font-size: 12px;
-  font-weight: 850;
-  letter-spacing: 0;
-  text-transform: none;
-  background: #fff;
+  margin-top: 10px;
+  font: 600 14px/1.5 var(--sans);
+}
+
+#page-terms .terms-paper-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#page-terms .terms-paper-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 #page-terms .terms-copy-btn {
-  appearance: none;
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
-  border-radius: 8px;
-  background: color-mix(in srgb, #fff 86%, var(--accent-light));
-  color: var(--accent);
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0;
-  text-transform: none;
-  padding: 6px 10px;
+  background: transparent;
+  font: inherit;
+  padding: 6px 0;
   cursor: pointer;
-  transition: background .15s, border-color .15s, color .15s;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  min-width: 112px;
+  color: var(--text1);
 }
 
 #page-terms .terms-copy-btn:hover {
-  background: var(--accent-light);
-  border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+  color: var(--accent);
+  border-color: currentColor;
 }
 
 #page-terms .terms-bibtex {
-  margin: 0;
-  padding: 14px 16px 16px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  color: #374151;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.7;
-  white-space: pre;
-  tab-size: 2;
-  background: #fff !important;
-}
-
-#page-terms .terms-bibtex .bt-type {
-  color: #1e3a8a;
-  font-weight: 600;
-}
-
-#page-terms .terms-bibtex .bt-key {
-  color: #9f1239;
-  font-weight: 600;
-}
-
-#page-terms .terms-bibtex .bt-field {
-  color: #6b21a8;
-  font-weight: 600;
-}
-
-#page-terms .terms-bibtex .bt-value {
-  color: #166534;
-}
-
-#page-terms .terms-bibtex .bt-punct {
-  color: #4b5563;
+  --code-bg: var(--bg2);
+  --code-text: var(--text2);
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  font: 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 #page-terms .terms-citation-notes {
   display: grid;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
 }
 
-#page-terms .terms-citation-notes p {
-  margin: 0;
-  color: var(--text2);
-  font-size: 14px;
-  line-height: 1.65;
-}
+@container (max-width: 650px) {
+  #page-terms .terms-licence-grid {
+    grid-template-columns: 1fr;
+  }
 
-[data-theme="dark"] #page-terms .terms-point {
-  background: color-mix(in srgb, var(--bg3) 60%, var(--surface));
-}
-
-[data-theme="dark"] #page-terms .terms-point:hover {
-  background: var(--surface);
-}
-
-[data-theme="dark"] #page-terms .terms-publication {
-  background: color-mix(in srgb, var(--bg3) 70%, var(--surface));
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex-wrap {
-  background: var(--surface);
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex-head {
-  background: var(--surface);
-  border-bottom-color: var(--border);
-  color: var(--text3);
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex {
-  background: var(--surface) !important;
-  color: #cbd5e1;
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex .bt-type {
-  color: #93c5fd;
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex .bt-key {
-  color: #fda4af;
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex .bt-field {
-  color: #d8b4fe;
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex .bt-value {
-  color: #86efac;
-}
-
-[data-theme="dark"] #page-terms .terms-bibtex .bt-punct {
-  color: #94a3b8;
-}
-
-[data-theme="dark"] #page-terms .terms-copy-btn {
-  background: color-mix(in srgb, var(--surface) 70%, var(--accent-light));
-  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
-  color: var(--accent);
-}
-
-[data-theme="dark"] #page-terms .terms-copy-btn:hover {
-  background: var(--accent-light);
-}
-
-@media (max-width: 640px) {
-  #page-terms .terms-card {
-    padding: 18px;
+  #page-terms .terms-paper-actions {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   #page-terms .terms-bibtex {
+    padding: 12px;
+    white-space: pre-line;
     font-size: 12px;
   }
 }
@@ -6644,25 +6430,6 @@ body.ai-panel-open .main {
     transition: none;
   }
 }
-
-/* ── BatteryTwin (KDD 2027) citation ── */
-#page-terms .terms-citation-stack + .terms-citation-stack {
-  margin-top: 16px;
-  scroll-margin-top: 24px;
-}
-#page-terms .terms-paper-links {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
-  margin-top: 10px;
-  font-size: 13px;
-}
-#page-terms .terms-paper-badge {
-  padding: 3px 9px; border-radius: 999px;
-  font-size: 12px; font-weight: 800;
-  color: var(--accent); background: var(--accent-light);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
-}
-#page-terms .terms-paper-links a { color: var(--accent); font-weight: 700; text-decoration: none; }
-#page-terms .terms-paper-links a:hover { text-decoration: underline; }
 
 /* Keep the original icon, Battery lettering and circuit traces. */
 .sidebar-brand-logo, .sc-hero-wordmark { position: relative; }
