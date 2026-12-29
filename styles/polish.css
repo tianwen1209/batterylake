@@ -6666,21 +6666,6 @@ body.ai-panel-open .main {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent), 0 15px 30px -22px color-mix(in srgb, var(--token-color) 62%, transparent), inset 3px 0 var(--token-color);
 }
 
-#naming-sequencer .naming-sequencer-hint {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 15px;
-  color: var(--text3);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-#naming-sequencer .naming-sequencer-hint strong {
-  color: color-mix(in srgb, var(--accent) 62%, var(--text2));
-}
-
 [data-theme="dark"] #naming-sequencer .naming-pattern-shell::after {
   background: linear-gradient(90deg, transparent, rgba(148,163,184,.15), transparent);
 }
@@ -6694,8 +6679,6 @@ body.ai-panel-open .main {
 
 @media (max-width: 480px) {
   #naming-sequencer .naming-part { flex-basis: 100%; }
-  #naming-sequencer .naming-sequencer-hint { display: block; }
-  #naming-sequencer .naming-sequencer-hint span:last-child { display: block; margin-top: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
