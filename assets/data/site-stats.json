@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T21:29:19Z",
-  "total_visits": 7199,
-  "dataset_downloads": 683,
+  "updated_at": "2026-12-29T01:09:19Z",
+  "total_visits": 7279,
+  "dataset_downloads": 685,
   "skill_uses": 165,
   "model_downloads": {
     "cnn": 19,
@@ -19,22 +19,22 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-27T21:29:19Z",
+    "updatedAt": "2026-12-29T01:09:19Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-27"
+      "endDate": "2026-12-29"
     },
     "countries": [
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 190
+        "visitors": 192
       },
       {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 189
+        "visitors": 190
       },
       {
         "country": "Singapore",
@@ -271,7 +271,7 @@
         "country": "United States",
         "countryCode": "US",
         "city": "Ashburn",
-        "visitors": 22,
+        "visitors": 23,
         "lng": -77.487,
         "lat": 39.044
       },
@@ -364,6 +364,14 @@
         "lat": 24.914
       },
       {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Tianjin",
+        "visitors": 8,
+        "lng": 117.177,
+        "lat": 39.142
+      },
+      {
         "country": "Poland",
         "countryCode": "PL",
         "city": "Warsaw",
@@ -378,14 +386,6 @@
         "visitors": 7,
         "lng": 104.067,
         "lat": 30.667
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Tianjin",
-        "visitors": 7,
-        "lng": 117.177,
-        "lat": 39.142
       },
       {
         "country": "Italy",
