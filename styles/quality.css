@@ -1,4 +1,4 @@
-#page-quality, #page-naming { --qr-gap: clamp(16px, 2vw, 30px); }
+#page-quality, #page-naming, #page-about { --qr-gap: clamp(16px, 2vw, 30px); }
 #page-quality {
   /* Models card hover palette */
   --qr-blue: #60a5fa;
