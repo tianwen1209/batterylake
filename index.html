@@ -16,14 +16,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="js/theme-init.js"></script>
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles/base.css?v=hero-1">
+<link rel="stylesheet" href="styles/base.css?v=apis-1">
 <script src="assets/vendor/papaparse.min.js"></script>
 
 <link rel="stylesheet" href="styles/benchmark.css?v=numbered-cards-1">
 <!-- DESIGN POLISH LAYER: visual tokens and component refinements. -->
 <link rel="stylesheet" href="styles/polish.css?v=about-5">
 <!-- SHOWCASE LAYER: Home / Quality / APIs redesign (scroll reveals, interactive console). -->
-<link rel="stylesheet" href="styles/showcase.css?v=hero-1">
+<link rel="stylesheet" href="styles/showcase.css?v=apis-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
 <link rel="stylesheet" href="styles/preprocessing.css?v=overview-6">
 <link rel="stylesheet" href="styles/contribute.css?v=checks-1">
@@ -1928,170 +1928,46 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-apis">
     <div class="page-header visual-page-hero api-page-hero">
-      <div class="page-title">Platform APIs & Applications</div>
-      <div class="page-desc">Access open APIs for data download and benchmarking, or develop end-to-end applications with feature engineering and model interpretation on the BatteryLake platform.</div>
+      <h1 class="page-title">APIs &amp; Applications</h1>
+      <p class="page-desc">Explore Python requests and sample JSON responses for battery data and benchmarks.</p>
       <img class="api-hero-art visual-page-hero-art" src="assets/images/APIs-and-applications-hero-transparent.png" alt="" aria-hidden="true">
     </div>
 
-    <section class="api-console reveal">
-      <div class="api-console-head">
-        <div>
-          <div class="api-console-kicker">Developer console</div>
-          <div class="api-console-title">Explore endpoints as a working platform surface, not a brochure.</div>
-          <div class="api-console-copy">Choose a route from the library, inspect its parameters, preview the request, then run a simulated call to see the exact response shape the platform returns.</div>
+    <section class="api-section" aria-labelledby="api-examples">
+      <h2 id="api-examples">API Examples</h2>
+      <div class="api-layout">
+        <div id="api-route-rail" role="group" aria-label="Endpoints">
+          <button type="button" data-route="catalog"><span>GET</span>Dataset catalog</button>
+          <button type="button" data-route="timeseries"><span>GET</span>Cell time series</button>
+          <button type="button" data-route="benchmark"><span>POST</span>Benchmark run</button>
+          <button type="button" data-route="recipe"><span>POST</span>Feature recipe</button>
         </div>
-        <div class="api-console-stats">
-          <div class="api-stat"><span>Live routes</span><strong data-count="12">0</strong></div>
-          <div class="api-stat"><span>Formats</span><strong data-count="4">0</strong></div>
-          <div class="api-stat"><span>Auth mode</span><strong>Token</strong></div>
-        </div>
-      </div>
-      <div class="api-console-body">
-        <nav class="api-route-rail" id="api-route-rail" aria-label="API route groups">
-          <div class="api-rail-title">Route library</div>
-          <div class="api-route active" data-route="catalog"><span class="api-method">GET</span><span><strong>Dataset catalog</strong><span>List datasets, metadata, DOI, and readiness.</span></span></div>
-          <div class="api-route" data-route="timeseries"><span class="api-method">GET</span><span><strong>Cell time-series</strong><span>Stream voltage, current, and temperature by cell.</span></span></div>
-          <div class="api-route" data-route="benchmark"><span class="api-method post">POST</span><span><strong>Benchmark run</strong><span>Create SOH or RUL experiments from selected data.</span></span></div>
-          <div class="api-route" data-route="recipe"><span class="api-method post">POST</span><span><strong>Feature recipe</strong><span>Submit formula features for preprocessing.</span></span></div>
-        </nav>
-
-        <section class="api-endpoint-board api-swap" id="api-board-swap">
-          <div class="api-panel-top">
-            <div>
-              <div class="api-panel-title" id="api-ep-title">Dataset catalog endpoint</div>
-              <div class="api-panel-sub" id="api-ep-sub">Designed for search, filtering, and benchmark preparation. The response returns only datasets that pass the required ETL and quality gates.</div>
+        <div class="api-example">
+          <div class="api-path"><code id="api-ep-path"></code><span id="api-ep-status"></span></div>
+          <div class="api-snippet">
+            <div class="api-toolbar">
+              <button type="button" data-view="code">Python</button>
+              <button type="button" data-view="response">Sample response</button>
+              <button type="button" id="api-copy-btn" aria-live="polite">Copy</button>
             </div>
-            <span class="api-status-pill" id="api-ep-status">Available</span>
+            <pre id="api-ep-code" tabindex="0"></pre>
           </div>
-          <div class="api-endpoint-path" id="api-ep-path"><span>GET</span>/v1/datasets?chemistry=LCO&amp;quality=ready</div>
-          <div class="api-param-grid" id="api-ep-params">
-            <div class="api-param"><span>chemistry</span><strong>LCO | LFP | NMC</strong></div>
-            <div class="api-param"><span>format</span><strong>CSV | Parquet</strong></div>
-            <div class="api-param"><span>split_ready</span><strong>true</strong></div>
-          </div>
-          <div class="api-response-strip" id="api-ep-fields">
-            <div>dataset_id</div>
-            <div>cell_count</div>
-            <div>cycle_count</div>
-            <div>quality_score</div>
-          </div>
-          <div class="api-run-row">
-            <button class="api-run-btn" id="api-run-btn" type="button">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
-              Run request
-            </button>
-            <span class="api-run-status" id="api-run-status"></span>
-          </div>
-          <div class="api-response-view" id="api-response-view">
-            <div class="api-response-head"><span>response · application/json</span><span class="code-200">200 OK</span></div>
-            <pre class="api-response-body" id="api-response-body"></pre>
-          </div>
-        </section>
-
-        <aside class="api-code-panel api-swap" id="api-code-swap">
-          <div class="api-code-head"><span>Request preview</span><button class="api-copy-btn" id="api-copy-btn" type="button">copy</button></div>
-          <pre class="api-code" id="api-ep-code">import requests
-
-resp = requests.get(
-  <span class="accent">"https://api.batterylake.org/v1/datasets"</span>,
-  headers={"Authorization": "Bearer BT_TOKEN"},
-  params={"chemistry": "LCO", "quality": "ready"}
-)
-
-for dataset in resp.json()["items"]:
-  print(dataset["name"], dataset["quality_score"])</pre>
-        </aside>
-      </div>
-    </section>
-
-    <section class="app-workbench reveal">
-      <div class="api-panel-top">
-        <div>
-          <div class="app-workbench-title">Application workbench</div>
-          <div class="app-workbench-sub">Applications are grouped by what the user is trying to do, not by abstract product names.</div>
+          <details>
+            <summary>Parameters and response fields</summary>
+            <dl id="api-ep-params"></dl>
+          </details>
         </div>
-        <span class="api-status-pill">3 surfaces</span>
-      </div>
-      <div class="app-workbench-grid">
-        <div class="app-module reveal" style="--d:0ms"><span>Benchmark</span><strong>Experiment Builder</strong><p>Pick datasets, split cells, select models, and run comparable SOH/RUL benchmarks.</p></div>
-        <div class="app-module reveal" style="--d:110ms"><span>Features</span><strong>Formula Studio</strong><p>Upload custom signal formulas and compute cycle-level model inputs from raw curves.</p></div>
-        <div class="app-module reveal" style="--d:220ms"><span>Explain</span><strong>Interpretation Lab</strong><p>Inspect feature importance, attention maps, and degradation signals after training.</p></div>
       </div>
     </section>
 
-    <div class="api-grid">
-      <div class="api-card reveal" style="--d:0ms">
-        <div class="api-badge badge-open">Open API</div>
-        <div class="api-card-title">Data Download API</div>
-        <div class="api-card-desc">Access harmonized, quality-assessed datasets via RESTful endpoints with embedded citations, metadata, and provenance tracking.</div>
-        <ul class="api-features">
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> RESTful endpoints for dataset listing and download</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Parquet, CSV, and JSON export formats</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Embedded DOI citations and provenance</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Selective cell/cycle range queries</li>
-        </ul>
+    <section class="api-section" aria-labelledby="api-apps">
+      <h2 id="api-apps">Applications</h2>
+      <div class="api-apps">
+        <div><h3>Experiment Builder</h3><p>Compare SOH and RUL models on the same data splits.</p></div>
+        <div><h3>Formula Studio</h3><p>Calculate cycle features from raw cell measurements.</p></div>
+        <div><h3>Interpretation Lab</h3><p>Inspect feature importance and attention maps.</p></div>
       </div>
-
-      <div class="api-card reveal" style="--d:90ms">
-        <div class="api-badge badge-open">Open API</div>
-        <div class="api-card-title">Benchmark API</div>
-        <div class="api-card-desc">Run standardized ML benchmarks across curated datasets with reproducible train/val/test splits and unified evaluation metrics.</div>
-        <ul class="api-features">
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> SOH estimation and RUL prediction tasks</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 5+ baseline models (LR, RF, XGBoost, LSTM, Transformer)</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Random, temporal, and cross-cell split protocols</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> RMSE, MAE, MAPE unified metric suite</li>
-        </ul>
-      </div>
-
-      <div class="api-card reveal" style="--d:180ms">
-        <div class="api-badge badge-coming">Coming Soon</div>
-        <div class="api-card-title">Feature Engineering</div>
-        <div class="api-card-desc">Build custom feature extraction pipelines with interactive notebooks. Extract dQ/dV features, health indicators, and domain-specific signals for advanced analytics.</div>
-        <ul class="api-features">
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> dQ/dV peak detection and tracking</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Health indicator extraction (IC, DV)</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Statistical feature pipeline</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> EIS parameter fitting</li>
-        </ul>
-      </div>
-
-      <div class="api-card reveal" style="--d:270ms">
-        <div class="api-badge badge-coming">Coming Soon</div>
-        <div class="api-card-title">Model Interpretation</div>
-        <div class="api-card-desc">Understand model predictions with explainability tools. Visualize attention maps, feature importance, and identify key battery aging patterns driving predictions.</div>
-        <ul class="api-features">
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> SHAP feature importance analysis</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Attention map visualization</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Gradient-based attribution</li>
-          <li class="api-feature"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Integrated gradients for deep models</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="reveal" style="font-family:var(--display);font-size:18px;margin:28px 0 10px;">Platform Roadmap</h3>
-    <div class="api-roadmap reveal">
-      <div class="api-roadmap-item">
-        <span class="api-roadmap-dot done"></span>
-        <div><b>Data Download API</b><p>Open API — harmonized dataset access with provenance and citations.</p></div>
-        <span class="api-roadmap-status done">Available</span>
-      </div>
-      <div class="api-roadmap-item">
-        <span class="api-roadmap-dot wip"></span>
-        <div><b>Benchmark API</b><p>Open API — reproducible SOH / RUL experiment execution.</p></div>
-        <span class="api-roadmap-status wip">In Progress</span>
-      </div>
-      <div class="api-roadmap-item">
-        <span class="api-roadmap-dot plan"></span>
-        <div><b>Feature Engineering</b><p>End-to-end application — dQ/dV, health indicators, formula features.</p></div>
-        <span class="api-roadmap-status plan">Planned</span>
-      </div>
-      <div class="api-roadmap-item">
-        <span class="api-roadmap-dot plan"></span>
-        <div><b>Model Interpretation</b><p>End-to-end application — SHAP, attention maps, attribution.</p></div>
-        <span class="api-roadmap-status plan">Planned</span>
-      </div>
-    </div>
+    </section>
   </div>
 
   <!-- ═══════════════════════════════════════
@@ -2371,6 +2247,6 @@ for dataset in resp.json()["items"]:
 <script src="js/assistant-actions.js?v=private-agent-1"></script>
 <script src="js/assistant-private.js?v=assistant-refined-2"></script>
 <script src="js/assistant.js?v=assistant-logo-1"></script>
-<script src="js/showcase.js"></script>
+<script src="js/showcase.js?v=apis-1"></script>
 </body>
 </html>

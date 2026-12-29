@@ -504,94 +504,82 @@
    3. PLATFORM APIs — interactive console
    ═══════════════════════════════════════════════════════════════ */
 
-.api-route { cursor: pointer; user-select: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
-.api-route:hover { transform: translateX(3px); }
-.api-route:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* swap animation for endpoint board + code panel */
-.api-swap { transition: opacity .22s ease, transform .22s ease; }
-.api-swap.swapping { opacity: 0; transform: translateY(8px); }
-
-/* run request */
-.api-run-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
-.api-run-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 20px; border-radius: 10px; border: none; cursor: pointer;
-  font-family: inherit; font-size: 13.5px; font-weight: 700; color: #fff;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--teal)));
-  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 28%, transparent);
-  transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
-}
-.api-run-btn:hover { transform: translateY(-1.5px); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 38%, transparent); }
-.api-run-btn:disabled { opacity: .55; cursor: wait; transform: none; }
-.api-run-status { font-family: var(--mono); font-size: 12px; color: var(--text3); }
-.api-run-status .ok { color: var(--green); font-weight: 600; }
-.api-response-view {
-  margin-top: 14px; border-radius: 12px; overflow: hidden;
+.api-section {
+  margin-top: 26px;
+  padding: 26px 28px;
+  background: var(--surface, var(--bg));
   border: 1px solid var(--border);
-  background: var(--code-bg);
-  max-height: 0; opacity: 0;
-  transition: max-height .5s cubic-bezier(.22,.61,.36,1), opacity .4s ease;
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--card-shadow);
 }
-.api-response-view.open { max-height: 320px; opacity: 1; }
-.api-response-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 9px 15px; border-bottom: 1px solid rgba(255,255,255,.09);
+.api-section h2 { margin: 0 0 18px; font: 850 24px/1.25 var(--sans); color: var(--text1); }
+.api-layout { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 24px; }
+.api-section button {
+  border: 0;
+  background: transparent;
+  color: var(--text2);
+  font: 600 14px/1.4 var(--sans);
+  cursor: pointer;
 }
-.api-response-head span { font-family: var(--mono); font-size: 11px; color: #94a3b8; letter-spacing: .04em; }
-.api-response-head .code-200 { color: #4ade80; font-weight: 600; }
-.api-response-body {
-  padding: 14px 16px; margin: 0;
-  font-family: var(--mono); font-size: 12px; line-height: 1.75;
-  color: var(--code-text); overflow: auto; max-height: 262px;
+.api-section button:hover, .api-section summary:hover { color: var(--accent); }
+#api-route-rail { display: grid; align-content: start; gap: 6px; }
+#api-route-rail button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 10px;
+  border-radius: 8px;
+  text-align: left;
 }
-.api-response-body .k { color: #7db3ff; }
-.api-response-body .n { color: #fbbf24; }
-.api-response-body .s { color: #4ade80; }
-
-/* copy button on code panel */
-.api-code-head { position: relative; }
-.api-copy-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 12px; border-radius: 7px;
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
-  background: color-mix(in srgb, #fff 86%, var(--accent-light)); cursor: pointer;
-  font-family: var(--mono); font-size: 11px; color: var(--accent);
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
+#api-route-rail button:hover { background: var(--bg2); }
+#api-route-rail [aria-pressed=true] { color: var(--accent); background: var(--accent-light); }
+#api-route-rail span { min-width: 40px; text-align: center; font: 700 12px var(--mono); color: var(--accent); }
+#api-route-rail [data-route=benchmark] span, #api-route-rail [data-route=recipe] span { color: var(--green); }
+.api-path, .api-toolbar { display: flex; align-items: center; gap: 14px; }
+.api-path { justify-content: space-between; padding: 10px 0 14px; flex-wrap: wrap; gap: 6px; }
+.api-path code { font: 600 14px/1.5 var(--mono); color: var(--text1); overflow-wrap: anywhere; }
+.api-path span { font-size: 13px; color: var(--text3); }
+.api-snippet { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; }
+.api-toolbar { border-bottom: 1px solid var(--border); padding: 0 16px; }
+.api-toolbar button { padding: 11px 0; font-size: 13px; }
+.api-toolbar [aria-pressed=true] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+#api-copy-btn { margin-left: auto; color: var(--accent); }
+#api-ep-code {
+  height: 236px;
+  background: var(--surface, var(--bg)) !important;
+  color: var(--text1) !important;
+  border-radius: 0 0 10px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  padding: 14px 16px;
+  margin: 0;
+  font: 13px/1.6 var(--mono);
 }
-.api-copy-btn:hover {
-  background: var(--accent-light);
-  border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
-  color: var(--accent-hover);
+#api-ep-code :is(.accent,.k) { color: var(--accent); }
+#api-ep-code .s { color: var(--green); }
+.api-example details { margin-top: 14px; font-size: 14px; color: var(--text2); }
+.api-example summary { cursor: pointer; font-weight: 600; }
+#api-ep-params { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin-top: 14px; font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+#api-ep-params dd { margin: 0; color: var(--text3); }
+.api-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.api-apps > div + div { padding-left: 20px; border-left: 1px solid var(--border); }
+.api-apps h3 { font: 700 16px/1.4 var(--sans); color: var(--text1); }
+.api-apps p { margin-top: 5px; font-size: 14px; line-height: 1.5; color: var(--text3); }
+@media (max-width: 1050px) {
+  .api-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #api-route-rail { grid-template-columns: repeat(2, 1fr); }
 }
-
-/* roadmap timeline restyle */
-.api-roadmap { max-width: 100%; display: grid; gap: 0; margin-top: 8px; }
-.api-roadmap-item {
-  display: grid; grid-template-columns: 30px 1fr auto; gap: 16px; align-items: start;
-  padding: 17px 6px 17px 2px; position: relative;
+@media (max-width: 760px) {
+  .api-section { padding: 18px 14px; }
+  .api-section h2 { font-size: 20px; }
+  #api-route-rail button { flex-direction: column; align-items: start; gap: 3px; padding: 8px; font-size: 13px; }
+  #api-route-rail span { text-align: left; }
+  .api-toolbar { padding: 0 9px; gap: 10px; flex-wrap: wrap; }
+  .api-toolbar button, #api-ep-code { font-size: 12px; }
+  .api-apps { grid-template-columns: 1fr; gap: 14px; }
+  .api-apps > div + div { padding: 14px 0 0; border: 0; border-top: 1px solid var(--border); }
 }
-.api-roadmap-item + .api-roadmap-item { border-top: 1px dashed var(--divider); }
-.api-roadmap-dot {
-  width: 14px; height: 14px; border-radius: 50%; margin: 4px auto 0;
-  position: relative;
-}
-.api-roadmap-dot.done { background: var(--green); }
-.api-roadmap-dot.wip {
-  background: var(--accent);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
-  animation: sc-ping 2.2s ease-out infinite;
-}
-.api-roadmap-dot.plan { background: var(--text4); }
-.api-roadmap-item b { display: block; font-size: 14.5px; color: var(--text1); margin-bottom: 3px; }
-.api-roadmap-item p { font-size: 13px; color: var(--text3); margin: 0; line-height: 1.5; }
-.api-roadmap-status {
-  font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: capitalize;
-  padding: 4px 12px; border-radius: 999px; white-space: nowrap; margin-top: 3px;
-}
-.api-roadmap-status.done { color: var(--green); background: var(--green-bg); }
-.api-roadmap-status.wip  { color: var(--accent); background: var(--accent-light); }
-.api-roadmap-status.plan { color: var(--text3); background: var(--bg3); }
 
 /* platform usage — clustered visitor activity map */
 .sc-reach {
