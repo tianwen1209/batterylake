@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T01:09:19Z",
-  "total_visits": 7279,
+  "updated_at": "2026-12-29T22:44:48Z",
+  "total_visits": 7494,
   "dataset_downloads": 685,
   "skill_uses": 165,
   "model_downloads": {
@@ -19,7 +19,7 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-29T01:09:19Z",
+    "updatedAt": "2026-12-29T22:44:48Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
@@ -29,7 +29,7 @@
       {
         "country": "United States",
         "countryCode": "US",
-        "visitors": 192
+        "visitors": 193
       },
       {
         "country": "China",
@@ -39,7 +39,7 @@
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 157
+        "visitors": 159
       },
       {
         "country": "Hong Kong",
@@ -247,7 +247,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 135,
+        "visitors": 136,
         "lng": 103.85,
         "lat": 1.29
       },
