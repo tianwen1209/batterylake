@@ -21,7 +21,7 @@
 
 <link rel="stylesheet" href="styles/benchmark.css?v=numbered-cards-1">
 <!-- DESIGN POLISH LAYER: visual tokens and component refinements. -->
-<link rel="stylesheet" href="styles/polish.css?v=dataset-cards-9">
+<link rel="stylesheet" href="styles/polish.css?v=naming-2">
 <!-- SHOWCASE LAYER: Home / Quality / APIs redesign (scroll reveals, interactive console). -->
 <link rel="stylesheet" href="styles/showcase.css?v=hero-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
-<link rel="stylesheet" href="styles/quality.css?v=hero-1">
+<link rel="stylesheet" href="styles/quality.css?v=naming-1">
 <link rel="stylesheet" href="styles/studio-calibration-map.css?v=25">
 </head>
 <body>
@@ -1369,14 +1369,11 @@ bash run_benchmark.sh</pre>
       <img class="naming-hero-art visual-page-hero-art" src="assets/images/naming-standard-hero-transparent.png" alt="" aria-hidden="true">
     </div>
 
-    <div class="naming-formula" id="naming-sequencer">
-      <div class="naming-formula-head">
-        <div>
-          <div class="naming-formula-kicker">Format pattern &middot; Connected</div>
-          <div class="naming-formula-title">BatteryLake reference name sequencer</div>
-        </div>
+    <section class="qr-panel naming-formula" id="naming-sequencer">
+      <header class="qr-head naming-formula-head">
+        <h2>BatteryLake reference name sequencer</h2>
         <div class="naming-formula-meta">Inspecting <strong id="naming-sequencer-status">Field 1 of 7</strong></div>
-      </div>
+      </header>
       <div class="naming-pattern-shell" aria-label="Assembled BatteryLake reference name">
         <div class="naming-pattern-label">Assembled reference name</div>
         <code class="naming-pattern-code">
@@ -1394,34 +1391,75 @@ bash run_benchmark.sh</pre>
         <button class="naming-part np-temp" type="button" data-field-index="6"><span class="naming-part-number">07</span><span class="naming-part-key">Temperature</span><span class="naming-part-desc">Test temperature</span><span class="naming-part-example">25T</span></button>
       </div>
       <div class="naming-sequencer-hint"><span><strong>Interaction:</strong> automatic field walkthrough; hover or focus to inspect one field.</span><span>7 fields &middot; underscore-delimited</span></div>
-    </div>
+    </section>
 
-    <h3 class="naming-section-title">Examples</h3>
-    <table class="model-table">
-      <thead><tr><th>Dataset</th><th>ref_name</th></tr></thead>
-      <tbody>
-        <tr><td>NASA PCoE</td><td style="font-family:var(--mono);font-size:13px;">2007_NASA_PCoE_LCO_18650_1C_1C_25T</td></tr>
-        <tr><td>Stanford-MIT-TRI</td><td style="font-family:var(--mono);font-size:13px;">2019_Stanford_MIT_TRI_LFP_18650_MultiC_30T</td></tr>
-        <tr><td>NTU EEE Internal</td><td style="font-family:var(--mono);font-size:13px;">2026_NTU_Ampace-Samsung_LFP-NMC_21700_2C_2C_25T</td></tr>
-        <tr><td>Imperial 21700</td><td style="font-family:var(--mono);font-size:13px;">2024_Imperial_Kirkaldy_NMC_21700_MultiC_MultiT</td></tr>
-      </tbody>
-    </table>
+    <section class="qr-panel">
+      <header class="qr-head"><h2>Examples</h2></header>
+      <table class="naming-examples">
+        <thead><tr><th scope="col">Dataset</th><th scope="col">ref_name</th></tr></thead>
+        <tbody>
+          <tr><td>NASA PCoE</td><td>2007_NASA_PCoE_LCO_18650_1C_1C_25T</td></tr>
+          <tr><td>Stanford-MIT-TRI</td><td>2019_Stanford_MIT_TRI_LFP_18650_MultiC_30T</td></tr>
+          <tr><td>NTU EEE Internal</td><td>2026_NTU_Ampace-Samsung_LFP-NMC_21700_2C_2C_25T</td></tr>
+          <tr><td>Imperial 21700</td><td>2024_Imperial_Kirkaldy_NMC_21700_MultiC_MultiT</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-    <h3 class="naming-section-title">Field Vocabulary</h3>
-    <div class="bench-cards naming-vocab-grid">
-      <div class="bench-card">
-        <div class="bc-title">Sources (25+)</div>
-        <div class="bc-desc" style="font-family:var(--mono);font-size:13px;line-height:1.8;">NASA_PCoE &middot; CALCE_UMD &middot; Stanford_MIT_TRI &middot; Oxford_Howey &middot; RWTH_Aachen &middot; NTUEEE &middot; SNL &middot; HNEI &middot; UL_Purdue &middot; XJTU &middot; KIT &middot; Tsinghua &middot; CMU_Bills &middot; Stanford_Onori &middot; TUM &middot; Beihang &middot; Imperial &middot; ISU_ILCC &middot; EVERLASTING_4TU &middot; Mendeley &middot; Figshare &middot; Zenodo ...</div>
-      </div>
-      <div class="bench-card">
-        <div class="bc-title">Chemistries</div>
-        <div class="bc-desc" style="font-family:var(--mono);font-size:13px;line-height:1.8;">LFP &middot; NMC &middot; NMC811 &middot; LCO &middot; NCA &middot; LiIon (generic) &middot; MultiChem</div>
-      </div>
-      <div class="bench-card">
-        <div class="bc-title">Form Factors</div>
-        <div class="bc-desc" style="font-family:var(--mono);font-size:13px;line-height:1.8;">18650 &middot; 21700 &middot; Pouch &middot; Prismatic &middot; Cyl &middot; Auto &middot; EV-BMS</div>
-      </div>
-    </div>
+    <section class="qr-panel">
+      <header class="qr-head"><h2>Field Vocabulary</h2></header>
+      <section class="naming-vocab-row">
+        <h3>Sources (25+)</h3>
+        <ul>
+          <li><code>NASA_PCoE</code></li>
+          <li><code>CALCE_UMD</code></li>
+          <li><code>Stanford_MIT_TRI</code></li>
+          <li><code>Oxford_Howey</code></li>
+          <li><code>RWTH_Aachen</code></li>
+          <li><code>NTUEEE</code></li>
+          <li><code>SNL</code></li>
+          <li><code>HNEI</code></li>
+          <li><code>UL_Purdue</code></li>
+          <li><code>XJTU</code></li>
+          <li><code>KIT</code></li>
+          <li><code>Tsinghua</code></li>
+          <li><code>CMU_Bills</code></li>
+          <li><code>Stanford_Onori</code></li>
+          <li><code>TUM</code></li>
+          <li><code>Beihang</code></li>
+          <li><code>Imperial</code></li>
+          <li><code>ISU_ILCC</code></li>
+          <li><code>EVERLASTING_4TU</code></li>
+          <li><code>Mendeley</code></li>
+          <li><code>Figshare</code></li>
+          <li><code>Zenodo</code></li>
+        </ul>
+      </section>
+      <section class="naming-vocab-row">
+        <h3>Chemistries</h3>
+        <ul>
+          <li><code>LFP</code></li>
+          <li><code>NMC</code></li>
+          <li><code>NMC811</code></li>
+          <li><code>LCO</code></li>
+          <li><code>NCA</code></li>
+          <li><code>LiIon</code> (generic)</li>
+          <li><code>MultiChem</code></li>
+        </ul>
+      </section>
+      <section class="naming-vocab-row">
+        <h3>Form Factors</h3>
+        <ul>
+          <li><code>18650</code></li>
+          <li><code>21700</code></li>
+          <li><code>Pouch</code></li>
+          <li><code>Prismatic</code></li>
+          <li><code>Cyl</code></li>
+          <li><code>Auto</code></li>
+          <li><code>EV-BMS</code></li>
+        </ul>
+      </section>
+    </section>
   </div>
 
   <!-- Archived page: the ETL Pipeline page markup was hidden from navigation and moved to archive/hidden-pages/etl-pipeline.html. -->
@@ -1661,7 +1699,7 @@ bash run_benchmark.sh</pre>
     </div>
 
     <div class="qr-panel qr-picker">
-      <label for="qaReportSelect">Dataset</label>
+      <label for="qaReportSelect">Local dataset</label>
       <div class="qr-search">
         <input id="qaReportSelect" type="search" role="combobox" aria-expanded="false" aria-controls="qaChoices" aria-autocomplete="list" autocomplete="off" placeholder="Search or select a dataset…">
         <div role="listbox" aria-label="Datasets" id="qaChoices" hidden></div>

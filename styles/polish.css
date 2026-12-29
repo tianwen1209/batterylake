@@ -5268,45 +5268,18 @@ pre.api-code,
   padding-top: 24px;
 }
 
+#page-naming .qr-panel {
+  font: 400 14px/1.5 var(--sans);
+  padding-bottom: 20px;
+  color: var(--text1);
+}
+
+#page-naming .qr-panel + .qr-panel { margin-top: 18px; }
+
 #page-naming .naming-formula {
-  position: relative;
-  margin: 0 0 18px;
-  padding: 22px 20px 24px;
+  margin: 0;
   text-align: left;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
-  border-radius: 18px;
-  background:
-    radial-gradient(420px 180px at 12% 0%, rgba(37,99,235,.13), transparent 62%),
-    radial-gradient(420px 200px at 92% 14%, rgba(13,148,136,.11), transparent 64%),
-    linear-gradient(180deg, var(--surface, #fff) 0%, #f7fbff 100%);
-  box-shadow: 0 16px 42px -28px rgba(15,23,42,.35), var(--card-shadow);
-}
-
-#page-naming .naming-formula::before {
-  content: "Format Pattern";
-  display: block;
-  margin-bottom: 10px;
-  padding-left: 10px;
-  border-left: 3px solid var(--accent);
-  color: var(--text2);
-  font-size: 12px;
-  font-weight: 850;
-  letter-spacing: .085em;
-  line-height: 1.2;
-  text-transform: capitalize;
-}
-
-#page-naming .naming-formula::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(37,99,235,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37,99,235,.055) 1px, transparent 1px);
-  background-size: 30px 30px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,.7), transparent 72%);
 }
 
 #page-naming .naming-formula code {
@@ -5433,103 +5406,68 @@ pre.api-code,
 #page-naming .np-discharge { --token-color: #0284c7; --token-bg: #f0f9ff; --token-border: #bae6fd; }
 #page-naming .np-temp { --token-color: #dc2626; --token-bg: #fff1f2; --token-border: #fecdd3; }
 
-#page-naming .naming-section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 0 10px !important;
+.naming-examples {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.naming-examples th,
+.naming-examples td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.naming-examples th {
+  padding-top: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.naming-examples tr:last-child td { border-bottom: 0; }
+.naming-examples td:first-child { width: 220px; }
+.naming-examples td:nth-child(2) { overflow-wrap: anywhere; }
+
+.naming-examples td:first-child,
+.naming-vocab-row h3 {
+  font: 600 14px/1.5 var(--sans) !important;
   color: var(--text1);
-  font-family: var(--sans) !important;
-  font-size: 16px !important;
-  font-weight: 850;
-  line-height: 1.2;
 }
 
-#page-naming .naming-section-title::before {
-  content: "";
-  width: 3px;
-  height: 18px;
-  border-radius: 3px;
-  background: var(--accent);
-}
-
-#page-naming .model-table {
-  margin: 0 0 18px !important;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-collapse: separate;
-  border-spacing: 0;
-  border-radius: 14px;
-  background: var(--surface, var(--bg)) !important;
-  box-shadow: var(--card-shadow);
-}
-
-#page-naming .model-table th {
-  padding: 12px 16px !important;
-  border-bottom: 1px solid var(--border) !important;
-  background: var(--bg3) !important;
-  color: var(--text2) !important;
-  font-size: 11.5px !important;
-}
-
-#page-naming .model-table td {
-  padding: 13px 16px !important;
-  background: var(--surface, var(--bg)) !important;
-  color: var(--text2) !important;
-}
-
-#page-naming .model-table td:first-child {
-  width: 220px;
-  color: var(--text1) !important;
-  font-weight: 750;
-}
-
-#page-naming .model-table td:nth-child(2) {
-  color: #294466 !important;
-  font-family: var(--mono) !important;
-  font-size: 12.5px !important;
-  word-break: break-word;
-}
-
-#page-naming .model-table tr:hover td {
-  background: var(--surface-alt, #f8fafc) !important;
-}
-
-#page-naming .naming-vocab-grid {
+.naming-vocab-row {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  gap: 14px;
-  margin-top: 0 !important;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 12px;
 }
 
-#page-naming .naming-vocab-grid .bench-card {
-  min-height: 166px;
-  padding: 18px 20px;
+.naming-vocab-row + .naming-vocab-row {
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.naming-vocab-row h3 { padding-top: 4px; }
+.naming-vocab-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.naming-vocab-row li {
+  padding: 3px 9px;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface, var(--bg));
-  box-shadow: var(--card-shadow);
-  transform: none;
+  border-radius: 6px;
+  background: var(--bg2);
+  overflow-wrap: anywhere;
 }
 
-#page-naming .naming-vocab-grid .bench-card:hover {
-  border-color: var(--border2);
-  box-shadow: var(--card-shadow-hover);
-  transform: none;
-}
+.naming-vocab-row code { font: inherit; }
 
-#page-naming .naming-vocab-grid .bc-title {
-  color: var(--text1);
-  font-size: 14.5px;
-  font-weight: 850;
-}
-
-#page-naming .naming-vocab-grid .bc-desc {
-  margin-top: 10px;
-  color: var(--text2) !important;
-  font-family: var(--mono) !important;
-  font-size: 12.5px !important;
-  line-height: 1.85 !important;
+@media (max-width: 720px) {
+  .naming-vocab-row { grid-template-columns: 1fr; gap: 8px; }
 }
 
 [data-theme="dark"] #page-naming .naming-formula code {
@@ -5552,8 +5490,7 @@ pre.api-code,
 }
 
 @media (max-width: 980px) {
-  #page-naming .naming-parts,
-  #page-naming .naming-vocab-grid {
+  #page-naming .naming-parts {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -5567,31 +5504,15 @@ pre.api-code,
     padding-top: 18px;
   }
 
-  #page-naming .naming-parts,
-  #page-naming .naming-vocab-grid {
+  #page-naming .naming-parts {
     grid-template-columns: 1fr;
-  }
-
-  #page-naming .naming-formula {
-    padding: 20px 16px;
   }
 
   #page-naming .naming-part {
     min-height: 64px;
   }
 
-  #page-naming .model-table {
-    display: block;
-    overflow-x: auto;
-  }
 
-  #page-naming .model-table td:first-child {
-    min-width: 150px;
-  }
-
-  #page-naming .model-table td:nth-child(2) {
-    min-width: 360px;
-  }
 }
 
 /* Naming Standard: align with Home/Datasets visual product pages. */
@@ -5617,76 +5538,6 @@ pre.api-code,
   font-size: 14px;
   font-weight: 500;
   line-height: 1.55;
-}
-
-#page-naming .naming-formula,
-#page-naming .naming-section-title,
-#page-naming .model-table,
-#page-naming .naming-vocab-grid {
-  width: 100%;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-#page-naming .naming-formula {
-  margin-bottom: 22px !important;
-  position: relative;
-  padding: 20px 20px 18px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface, #fff);
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-}
-
-#page-naming .naming-formula::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  padding: 0;
-  background: linear-gradient(90deg, var(--accent), #0d9488);
-}
-
-#page-naming .naming-formula::after {
-  display: none;
-}
-
-#page-naming .naming-formula-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-
-#page-naming .naming-formula-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: .08em;
-  line-height: 1.2;
-  text-transform: capitalize;
-}
-
-#page-naming .naming-formula-kicker::before {
-  content: "";
-  width: 3px;
-  height: 15px;
-  border-radius: 3px;
-  background: var(--accent);
-}
-
-#page-naming .naming-formula-title {
-  margin-top: 6px;
-  color: var(--text1);
-  font-size: 18px;
-  font-weight: 850;
-  line-height: 1.2;
 }
 
 #page-naming .naming-formula-meta {
@@ -5816,47 +5667,7 @@ pre.api-code,
   box-shadow: 0 10px 24px rgba(15,23,42,.07);
 }
 
-#page-naming .naming-section-title {
-  margin-top: 22px !important;
-  margin-bottom: 10px !important;
-  font-size: 17px !important;
-}
-
-#page-naming .model-table {
-  margin-bottom: 22px !important;
-  border-radius: 16px;
-  box-shadow: var(--card-shadow);
-}
-
-#page-naming .model-table th {
-  padding: 13px 18px !important;
-  background: var(--bg3) !important;
-}
-
-#page-naming .model-table td {
-  padding: 14px 18px !important;
-}
-
-#page-naming .naming-vocab-grid {
-  gap: 16px;
-  padding-bottom: 34px;
-}
-
-#page-naming .naming-vocab-grid .bench-card {
-  min-height: 178px;
-  border-radius: 16px;
-  background: var(--surface, #fff);
-}
-
-#page-naming .naming-vocab-grid .bc-title {
-  font-size: 15px;
-}
-
 @media (max-width: 900px) {
-  #page-naming .naming-vocab-grid {
-    grid-template-columns: 1fr;
-  }
-
   #page-naming .naming-parts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -5867,78 +5678,31 @@ pre.api-code,
     padding-top: 18px;
   }
 
-  #page-naming .naming-hero,
-  #page-naming .naming-formula,
-  #page-naming .model-table,
-  #page-naming .naming-vocab-grid {
-    width: min(100%, calc(100vw - 28px));
-  }
-
   #page-naming .naming-hero .page-title {
     font-size: 30px !important;
-  }
-
-  #page-naming .naming-formula {
-    padding: 16px;
-  }
-
-  #page-naming .naming-formula-head {
-    display: block;
-  }
-
-  #page-naming .naming-formula-meta {
-    margin-top: 12px;
   }
 
   #page-naming .naming-parts {
     grid-template-columns: 1fr;
   }
 
-  #page-naming .model-table {
-    display: table;
-    overflow: hidden;
-  }
+  .naming-examples thead { display: none; }
 
-  #page-naming .model-table thead {
-    display: none;
-  }
-
-  #page-naming .model-table tbody,
-  #page-naming .model-table tr,
-  #page-naming .model-table td {
+  .naming-examples,
+  .naming-examples tbody,
+  .naming-examples tr,
+  .naming-examples td {
     display: block;
-    width: 100%;
   }
 
-  #page-naming .model-table tr {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
+  .naming-examples tr + tr {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
   }
 
-  #page-naming .model-table tr:last-child {
-    border-bottom: 0;
-  }
-
-  #page-naming .model-table td,
-  #page-naming .model-table td:first-child,
-  #page-naming .model-table td:nth-child(2) {
-    min-width: 0;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-  }
-
-  #page-naming .model-table td:first-child {
-    margin-bottom: 6px;
-    font-size: 13px;
-  }
-
-  #page-naming .model-table td:nth-child(2) {
-    font-size: 11.5px !important;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
+  .naming-examples td { padding: 0; border: 0; }
+  .naming-examples td:first-child { width: auto; margin-bottom: 4px; }
 }
 
 /* ETL Pipeline and Documentation: same visual page language as Datasets/Naming. */
@@ -6709,50 +6473,6 @@ body.ai-panel-open .main {
 #naming-sequencer {
   --signal-position: 5%;
   --signal-color: #b86606;
-  padding: 26px;
-  border-color: color-mix(in srgb, var(--accent) 15%, var(--border));
-  border-radius: 20px;
-  background:
-    linear-gradient(rgba(37,99,235,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37,99,235,.035) 1px, transparent 1px),
-    color-mix(in srgb, var(--surface, #fff) 96%, transparent);
-  background-size: 28px 28px, 28px 28px, auto;
-  box-shadow: 0 26px 60px -38px rgba(23,52,98,.45), inset 0 1px rgba(255,255,255,.9);
-}
-
-#naming-sequencer::before {
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), #22d3ee 50%, #2dd4bf);
-  box-shadow: 0 2px 14px rgba(34,211,238,.3);
-}
-
-#naming-sequencer .naming-formula-head { margin-bottom: 20px; }
-
-#naming-sequencer .naming-formula-kicker {
-  gap: 9px;
-  color: color-mix(in srgb, var(--accent) 82%, var(--text2));
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-#naming-sequencer .naming-formula-kicker::before {
-  width: 8px;
-  height: 8px;
-  border: 2px solid var(--surface, #fff);
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34,197,94,.14), 0 0 12px rgba(34,197,94,.38);
-}
-
-#naming-sequencer .naming-formula-title {
-  margin-top: 6px;
-  font-family: var(--sans);
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -.025em;
 }
 
 #naming-sequencer .naming-formula-meta {
@@ -6961,11 +6681,6 @@ body.ai-panel-open .main {
   color: color-mix(in srgb, var(--accent) 62%, var(--text2));
 }
 
-[data-theme="dark"] #naming-sequencer {
-  background-color: color-mix(in srgb, var(--surface, #0f172a) 94%, transparent);
-  box-shadow: 0 26px 60px -38px rgba(0,0,0,.72);
-}
-
 [data-theme="dark"] #naming-sequencer .naming-pattern-shell::after {
   background: linear-gradient(90deg, transparent, rgba(148,163,184,.15), transparent);
 }
@@ -6978,7 +6693,6 @@ body.ai-panel-open .main {
 }
 
 @media (max-width: 480px) {
-  #naming-sequencer { padding: 20px; }
   #naming-sequencer .naming-part { flex-basis: 100%; }
   #naming-sequencer .naming-sequencer-hint { display: block; }
   #naming-sequencer .naming-sequencer-hint span:last-child { display: block; margin-top: 6px; }
