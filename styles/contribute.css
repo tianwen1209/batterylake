@@ -26,7 +26,7 @@
 #cb-form-skill { margin-top: 12px; }
 .cb-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .cb-field-label, .cb-drop strong, .cb-upload-text strong, .cb-ready strong,
-.cb-result-title, .cb-gate span { font: 850 var(--type-card-title)/1.28 var(--sans); color: var(--text1); }
+.cb-result-title, .cb-gate span { font: 650 var(--type-card-title)/1.28 var(--sans); color: var(--text1); }
 .cb-field-label b { color: #dc2626; font-weight: 800; }
 .cb-field input, .cb-field select, .cb-field textarea {
   width: 100%;
@@ -38,12 +38,14 @@
   color: var(--text1);
   font: 400 var(--type-body) var(--sans);
 }
-.cb-field ::placeholder { color: var(--text3); opacity: 1; font-size: var(--type-body); }
+.cb-field select:has(option[value=""]:checked), .cb-field option[value=""] { color: var(--text4) !important; }
+.cb-field option:not([value=""]) { color: var(--text1); }
+.cb-field ::placeholder { opacity: 1; font-size: var(--type-body); }
 .cb-field textarea { resize: vertical; min-height: 68px; line-height: 1.45; }
 .cb-field input:focus, .cb-field select:focus, .cb-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
 
 .cb-step summary, .cb-status, #cb-github {
-  font: 750 var(--type-card-title) var(--sans);
+  font: 650 var(--type-card-title) var(--sans);
   color: var(--accent);
   cursor: pointer;
 }
@@ -140,7 +142,9 @@
 #cb-step-2 > :is(.cb-step-head, #cb-upload-block, .cb-result),
 #cb-step-3 > :is(.cb-submitted, #cb-github) { grid-column: 1 / -1; }
 #cb-step-2 > *, #cb-step-3 > * { margin: 0; }
-#cb-step-2 .cb-drop { padding: 10px 14px; }
+#cb-data-link, #cb-step-2 .cb-drop { min-height: 64px; }
+#cb-step-2 .cb-drop { padding: 8px 14px; align-self: end; }
+#cb-step-2 .cb-status { align-self: end; display: grid; align-items: center; min-height: 64px; }
 #cb-step-3 { grid-template-columns: auto minmax(0, 1fr) auto; }
 #cb-step-3:has(details[open]) { align-items: start; }
 #cb-step-3 summary { line-height: 32px; width: fit-content; }
