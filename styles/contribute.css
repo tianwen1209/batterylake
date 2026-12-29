@@ -129,24 +129,20 @@
 .cb-gate.is-partial b { color: var(--amber); }
 .cb-gate.is-pending b { color: var(--text4); }
 .cb-gate.is-na b { color: var(--text4); } .cb-gate.is-na { opacity: .7; }
-.cb-readiness { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface, #fff); overflow: hidden; }
-.cb-ready { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding: 11px 14px; border-top: 1px solid var(--border); }
+.cb-readiness { list-style: none; padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.cb-ready { display: grid; grid-template-columns: 26px 150px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--border); }
 .cb-ready:first-child { border-top: 0; }
 .cb-ready-icon { width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center; font-weight: 900; font-size: 13px; }
 .cb-ready.is-ok .cb-ready-icon { background: var(--green-bg); color: var(--green); }
 .cb-ready.is-warn .cb-ready-icon { background: var(--amber-bg); color: var(--amber); }
 .cb-ready.is-todo .cb-ready-icon { background: var(--bg3); color: var(--text4); }
-.cb-ready strong { display: block; }
-.cb-ready small { display: block; font-size: var(--type-body); color: var(--text3); line-height: 1.4; margin-top: 2px; word-break: break-word; }
+.cb-ready small { display: block; font-size: var(--type-body); color: var(--text2); line-height: 1.45; }
 .cb-ready small code { font-family: var(--mono); font-size: 11.5px; background: var(--bg3); padding: 1px 5px; border-radius: 5px; }
 
-#cb-step-2, #cb-step-3 { display: grid; align-items: center; gap: 12px 18px; }
-#cb-step-2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-#cb-step-3 > :is(.cb-submitted, #cb-github) { grid-column: 1 / -1; }
+#cb-step-2, #cb-step-3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 #cb-step-2 > *, #cb-step-3 > * { margin: 0; }
-#cb-step-3 { grid-template-columns: auto minmax(0, 1fr) auto; }
-#cb-step-3:has(details[open]) { align-items: start; }
-#cb-step-3 summary { line-height: 32px; width: fit-content; }
+#cb-score { margin-left: auto; color: var(--text2); font-size: var(--type-body); }
+.cb-submit-btn { justify-self: end; }
 
 .cb-submit-more { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .cb-submitted { margin-top: 12px; font-size: var(--type-body); color: var(--text2); }
@@ -198,15 +194,15 @@
   .cb-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cb-field[for="cb-f-name"] { grid-column: auto; }
   .cb-field.is-wide:first-child { grid-column: 1 / -1; }
-  #cb-step-3 { grid-template-columns: minmax(0, 1fr) auto; }
-  #cb-step-3 .cb-step-head { grid-column: 1 / -1; }
-  #cb-step-3 details[open] { grid-column: 1 / -1; }
+  .cb-ready { grid-template-columns: 26px minmax(0, 1fr); gap: 2px 10px; }
+  .cb-ready small { grid-column: 2; }
+  .cb-submit-btn { justify-self: stretch; }
 }
 @container (max-width: 440px) {
   .cb-step { padding: 16px; }
   .cb-step-head { gap: 7px; flex-wrap: wrap; }
   .cb-step-head h2 { font-size: 17px; }
-  .cb-form, #cb-step-3 { grid-template-columns: minmax(0, 1fr); }
+  .cb-form { grid-template-columns: minmax(0, 1fr); }
   .cb-field-label { font-size: 17px; }
   .cb-field :is(input, select, textarea) { font-size: 16px; }
 }

@@ -177,18 +177,18 @@
     var bytes = done.reduce(function (a, u) { return a + (Number(u.size) || 0); }, 0);
     var link = val('data_url');
     var items = [
-      { key: 'identity', label: 'Dataset details', tag: 'Required',
+      { key: 'identity', label: 'Dataset', tag: 'Required',
         state: identityMissing.length ? 'todo' : 'ok',
-        text: identityMissing.length ? 'Fill ' + identityMissing.map(labelOf).join(', ') + ' to complete the reference name.' : 'ref_name `' + rn.name + '`' },
+        text: identityMissing.length ? 'Missing ' + identityMissing.map(labelOf).join(', ') + '.' : '`' + rn.name + '`' },
       { key: 'metadata', label: 'Test conditions', tag: 'Required',
         state: protoMissing.length ? 'todo' : 'ok',
         text: protoMissing.length ? 'Missing ' + protoMissing.map(labelOf).join(', ') + '.' : val('cells') + ' cells · ' + val('capacity_ah') + ' Ah · ' + rateToken(val('charge_c')) + '/' + rateToken(val('discharge_c')) + ' · ' + tempToken(val('temperature')) },
-      { key: 'skill', label: 'Protocol and file layout', tag: 'Required',
+      { key: 'skill', label: 'Protocol & files', tag: 'Required',
         state: val('protocol').length >= 80 ? (val('layout') ? 'ok' : 'warn') : (val('protocol') ? 'warn' : 'todo'),
-        text: val('protocol').length >= 80 ? (val('layout') ? 'Protocol and file layout described.' : 'Add file layout and cell IDs.') : (val('protocol') ? 'Add protocol details (80 characters minimum).' : 'Describe the test protocol (charge / discharge steps, rests, RPT schedule, cut-offs).') },
-      { key: 'attribution', label: 'Attribution and license', tag: 'Required',
+        text: val('protocol').length >= 80 ? (val('layout') ? 'Protocol and file layout described.' : 'Add file layout and cell IDs.') : 'Describe the test protocol in at least 80 characters.' },
+      { key: 'attribution', label: 'Source & license', tag: 'Required',
         state: val('doi') && val('license') ? 'ok' : (val('doi') || val('license') ? 'warn' : 'todo'),
-        text: val('doi') && val('license') ? val('license') + ' · ' + val('doi') : (val('doi') ? 'Choose a license.' : (val('license') ? 'Add the paper or data DOI / URL.' : 'Add a DOI (or source URL) and choose a license.')) },
+        text: val('doi') && val('license') ? val('license') + ' · ' + val('doi') : (val('doi') ? 'Choose a license.' : (val('license') ? 'Add the paper or data DOI / URL.' : 'Add a DOI or URL and choose a license.')) },
       { key: 'data', label: 'Raw data', tag: 'Required',
         state: done.length ? 'ok' : (isUrl(link) ? 'ok' : (state.uploading ? 'warn' : (link ? 'warn' : 'todo'))),
         text: done.length ? done.length + ' file' + (done.length === 1 ? '' : 's') + ' uploaded (' + fmtBytes(bytes) + ')' + (isUrl(link) ? ' · link ' + link : '') : (isUrl(link) ? 'Linked: ' + link : (state.uploading ? 'Upload in progress…' : (link ? 'The link should start with https://' : (endpoint() ? 'Upload files or add a link.' : 'Add a public download link.')))) }
@@ -615,7 +615,7 @@
     if (json) json.textContent = metadataJson();
     var list = $('cb-readiness');
     if (list) list.innerHTML = r.items.map(function (i) {
-      return '<li class="cb-ready is-' + i.state + '"><span class="cb-ready-icon">' + (i.state === 'ok' ? '✓' : i.state === 'warn' ? '!' : '○') + '</span><div><strong>' + escapeHtml(i.label) + '</strong><small>' + escapeHtml(i.text).replace(/`([^`]+)`/g, '<code>$1</code>') + '</small></div></li>';
+      return '<li class="cb-ready is-' + i.state + '"><span class="cb-ready-icon">' + (i.state === 'ok' ? '✓' : i.state === 'warn' ? '!' : '○') + '</span><strong>' + escapeHtml(i.label) + '</strong><small>' + escapeHtml(i.text).replace(/`([^`]+)`/g, '<code>$1</code>') + '</small></li>';
     }).join('');
     var score = $('cb-score');
     if (score) score.textContent = r.ok + ' of ' + r.total + ' checks passed';

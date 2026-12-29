@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="styles/showcase.css?v=hero-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
 <link rel="stylesheet" href="styles/preprocessing.css?v=overview-6">
-<link rel="stylesheet" href="styles/contribute.css?v=raw-data-1">
+<link rel="stylesheet" href="styles/contribute.css?v=checks-1">
 <link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
@@ -2132,8 +2132,7 @@ for dataset in resp.json()["items"]:
         </div>
         <label class="cb-field" for="cb-data-link">
           <span class="cb-field-label" id="cb-data-link-label">Public download link <b>*</b></span>
-          <span class="cb-help" id="cb-link-help">Paste the public URL where anyone can download the full dataset, such as a Zenodo record.</span>
-          <input aria-labelledby="cb-data-link-label" aria-describedby="cb-link-help" id="cb-data-link" type="url" placeholder="https://zenodo.org/records/…">
+          <input aria-labelledby="cb-data-link-label" id="cb-data-link" type="url" placeholder="https://zenodo.org/records/…">
         </label>
         <div id="cb-upload-block" hidden>
           <div class="cb-upload-note" id="cb-upload-note">Checking the upload service…</div>
@@ -2155,13 +2154,13 @@ for dataset in resp.json()["items"]:
           </div>
         </div>
         <div class="cb-extras">
-          <p class="cb-help"><strong>Optional tools</strong> · You can skip both and continue to Submit.</p>
+          <p class="cb-help"><strong>Optional tools</strong></p>
           <label class="cb-drop" id="cb-sample-drop">
             <input id="cb-sample-input" type="file" accept=".csv,.tsv,.txt,.json" aria-labelledby="cb-sample-title" aria-describedby="cb-sample-help">
             <span class="cb-drop-icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
             <span>
               <strong id="cb-sample-title">Check a sample</strong>
-              <small id="cb-sample-help">Choose or drop a CSV or JSON file from your dataset to see which columns BatteryLake recognizes and get a quality score. The file stays in your browser.</small>
+              <small id="cb-sample-help">Choose a CSV or JSON sample to see detected columns and a quality score.</small>
             </span>
           </label>
           <label class="cb-drop" for="cb-status-input">
@@ -2169,7 +2168,7 @@ for dataset in resp.json()["items"]:
             <span class="cb-drop-icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7z M14 2v5h5 M8 12h8 M8 16h5"/></svg></span>
             <span>
               <strong id="cb-status-title">Add status.json</strong>
-              <small id="cb-status-help">Already processed this dataset with BatteryLake? Choose its status.json file to show which steps are complete, such as data conversion. You don’t need to create one.</small>
+              <small id="cb-status-help">Select an existing BatteryLake status.json to see which steps are complete.</small>
             </span>
           </label>
         </div>
@@ -2181,11 +2180,9 @@ for dataset in resp.json()["items"]:
         <div class="cb-step-head">
           <span class="cb-step-num">03</span>
           <h2>Submit</h2>
+          <span id="cb-score" role="status">Submission checks</span>
         </div>
-        <details>
-          <summary id="cb-score">Submission checks</summary>
-          <ul class="cb-readiness" id="cb-readiness"></ul>
-        </details>
+        <ul class="cb-readiness" id="cb-readiness" aria-label="Submission checks"></ul>
         <button class="prep-btn cb-submit-btn" id="cb-submit-btn" type="button">Continue to GitHub ↗</button>
         <div class="cb-submitted" id="cb-submitted" role="status" hidden></div>
         <a id="cb-github" target="_blank" rel="noopener" hidden>Open GitHub issue ↗</a>
@@ -2240,7 +2237,7 @@ for dataset in resp.json()["items"]:
 <script src="js/digital-twin.js?v=studio-workflow-32"></script>
 <script src="js/benchmark-results.js?v=lab-3"></script>
 <script src="js/preprocessing.js?v=overview-6"></script>
-<script src="js/contribute.js?v=compact-1"></script>
+<script src="js/contribute.js?v=checks-1"></script>
 <script src="js/naming-sequencer.js"></script>
 <div class="ai-chat-widget" aria-live="polite">
   <button class="ai-chat-fab" id="aiChatToggle" type="button" aria-label="Open AI assistant">
