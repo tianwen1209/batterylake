@@ -44,7 +44,7 @@
 .cb-field textarea { resize: vertical; min-height: 68px; line-height: 1.45; }
 .cb-field input:focus, .cb-field select:focus, .cb-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
 
-.cb-step summary, .cb-status, #cb-github {
+.cb-step summary, #cb-github {
   font: 650 var(--type-card-title) var(--sans);
   color: var(--accent);
   cursor: pointer;
@@ -76,15 +76,18 @@
 .cb-mini-btn:hover { color: var(--accent); border-color: var(--accent); }
 
 /* Sample and status checks */
-.cb-status { display: inline-block; position: relative; margin-top: 14px; }
-.cb-status input, .cb-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.cb-status:focus-within, .cb-drop:focus-within { outline: 2px solid var(--accent); }
-.cb-drop, #cb-upload-block, #cb-github:not([hidden]) { margin-top: 14px; }
-#cb-github:not([hidden]) { display: block; }
+.cb-help { font-size: var(--type-body); color: var(--text2); line-height: 1.45; }
+.cb-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+.cb-extras .cb-help { grid-column: 1 / -1; }
+.cb-extras strong { color: var(--text1); font-weight: 650; }
+.cb-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cb-drop:focus-within { outline: 2px solid var(--accent); }
+
+#cb-github:not([hidden]) { display: block; margin-top: 14px; }
 .cb-drop {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   padding: 16px;
   border: 1.5px dashed #9db4df;
@@ -96,7 +99,7 @@
 .cb-drop:hover, .cb-drop.is-drag { border-color: var(--accent); background: var(--accent-light); }
 .cb-drop-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: var(--surface, #fff); color: var(--accent); display: grid; place-items: center; box-shadow: var(--card-shadow); }
 .cb-drop strong { display: block; }
-.cb-drop small { display: block; font-size: var(--type-body); color: var(--text3); line-height: 1.4; margin-top: 2px; }
+.cb-drop small { display: block; font-size: var(--type-body); color: var(--text2); line-height: 1.4; margin-top: 2px; }
 .cb-result { margin-top: 16px; }
 .cb-result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .cb-result-title.is-bad { color: #dc2626; }
@@ -138,13 +141,9 @@
 .cb-ready small code { font-family: var(--mono); font-size: 11.5px; background: var(--bg3); padding: 1px 5px; border-radius: 5px; }
 
 #cb-step-2, #cb-step-3 { display: grid; align-items: center; gap: 12px 18px; }
-#cb-step-2 { grid-template-columns: minmax(0, 1fr) minmax(230px, 32%) auto; }
-#cb-step-2 > :is(.cb-step-head, #cb-upload-block, .cb-result),
+#cb-step-2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 #cb-step-3 > :is(.cb-submitted, #cb-github) { grid-column: 1 / -1; }
 #cb-step-2 > *, #cb-step-3 > * { margin: 0; }
-#cb-data-link, #cb-step-2 .cb-drop { min-height: 64px; }
-#cb-step-2 .cb-drop { padding: 8px 14px; align-self: end; }
-#cb-step-2 .cb-status { align-self: end; display: grid; align-items: center; min-height: 64px; }
 #cb-step-3 { grid-template-columns: auto minmax(0, 1fr) auto; }
 #cb-step-3:has(details[open]) { align-items: start; }
 #cb-step-3 summary { line-height: 32px; width: fit-content; }
@@ -193,10 +192,9 @@
 @container (max-width: 850px) {
   .cb-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cb-field[for="cb-f-doi"], .cb-field.is-wide:first-child { grid-column: auto; }
-  #cb-step-2 { grid-template-columns: minmax(0, 1fr) auto; }
-  #cb-step-2 > .cb-field { grid-column: 1 / -1; }
 }
 @container (max-width: 640px) {
+  .cb-extras { grid-template-columns: minmax(0, 1fr); }
   .cb-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cb-field[for="cb-f-name"] { grid-column: auto; }
   .cb-field.is-wide:first-child { grid-column: 1 / -1; }
@@ -208,8 +206,7 @@
   .cb-step { padding: 16px; }
   .cb-step-head { gap: 7px; flex-wrap: wrap; }
   .cb-step-head h2 { font-size: 17px; }
-  .cb-form, #cb-step-2, #cb-step-3 { grid-template-columns: minmax(0, 1fr); }
-  .cb-status { justify-self: start; }
+  .cb-form, #cb-step-3 { grid-template-columns: minmax(0, 1fr); }
   .cb-field-label { font-size: 17px; }
   .cb-field :is(input, select, textarea) { font-size: 16px; }
 }

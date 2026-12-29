@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="styles/showcase.css?v=hero-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
 <link rel="stylesheet" href="styles/preprocessing.css?v=overview-6">
-<link rel="stylesheet" href="styles/contribute.css?v=type-2">
+<link rel="stylesheet" href="styles/contribute.css?v=raw-data-1">
 <link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
@@ -2132,7 +2132,8 @@ for dataset in resp.json()["items"]:
         </div>
         <label class="cb-field" for="cb-data-link">
           <span class="cb-field-label" id="cb-data-link-label">Public download link <b>*</b></span>
-          <input id="cb-data-link" type="url" placeholder="https://zenodo.org/records/…">
+          <span class="cb-help" id="cb-link-help">Paste the public URL where anyone can download the full dataset, such as a Zenodo record.</span>
+          <input aria-labelledby="cb-data-link-label" aria-describedby="cb-link-help" id="cb-data-link" type="url" placeholder="https://zenodo.org/records/…">
         </label>
         <div id="cb-upload-block" hidden>
           <div class="cb-upload-note" id="cb-upload-note">Checking the upload service…</div>
@@ -2153,12 +2154,25 @@ for dataset in resp.json()["items"]:
             <button class="cb-mini-btn" id="cb-upload-retry" type="button" hidden>Retry failed uploads</button>
           </div>
         </div>
-        <label class="cb-drop" id="cb-sample-drop">
-          <input id="cb-sample-input" type="file" accept=".csv,.tsv,.txt,.json">
-          <span class="cb-drop-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
-          <span><strong>Check a sample</strong><small>CSV or JSON · Optional</small></span>
-        </label>
-        <label class="cb-status">Add status.json<input id="cb-status-input" type="file" accept=".json"></label>
+        <div class="cb-extras">
+          <p class="cb-help"><strong>Optional tools</strong> · You can skip both and continue to Submit.</p>
+          <label class="cb-drop" id="cb-sample-drop">
+            <input id="cb-sample-input" type="file" accept=".csv,.tsv,.txt,.json" aria-labelledby="cb-sample-title" aria-describedby="cb-sample-help">
+            <span class="cb-drop-icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <span>
+              <strong id="cb-sample-title">Check a sample</strong>
+              <small id="cb-sample-help">Choose or drop a CSV or JSON file from your dataset to see which columns BatteryLake recognizes and get a quality score. The file stays in your browser.</small>
+            </span>
+          </label>
+          <label class="cb-drop" for="cb-status-input">
+            <input id="cb-status-input" type="file" accept=".json" aria-labelledby="cb-status-title" aria-describedby="cb-status-help">
+            <span class="cb-drop-icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7z M14 2v5h5 M8 12h8 M8 16h5"/></svg></span>
+            <span>
+              <strong id="cb-status-title">Add status.json</strong>
+              <small id="cb-status-help">Already processed this dataset with BatteryLake? Choose its status.json file to show which steps are complete, such as data conversion. You don’t need to create one.</small>
+            </span>
+          </label>
+        </div>
         <div class="cb-result" id="cb-sample-result" hidden></div>
         <div class="cb-result" id="cb-status-result" hidden></div>
       </section>
