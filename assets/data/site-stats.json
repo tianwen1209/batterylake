@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T22:44:48Z",
-  "total_visits": 7494,
+  "updated_at": "2026-12-30T22:49:13Z",
+  "total_visits": 7746,
   "dataset_downloads": 685,
   "skill_uses": 165,
   "model_downloads": {
@@ -19,27 +19,27 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-29T22:44:48Z",
+    "updatedAt": "2026-12-30T22:49:13Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-29"
+      "endDate": "2026-12-30"
     },
     "countries": [
       {
-        "country": "United States",
-        "countryCode": "US",
-        "visitors": 193
-      },
-      {
         "country": "China",
         "countryCode": "CN",
-        "visitors": 190
+        "visitors": 195
+      },
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "visitors": 194
       },
       {
         "country": "Singapore",
         "countryCode": "SG",
-        "visitors": 159
+        "visitors": 161
       },
       {
         "country": "Hong Kong",
@@ -247,7 +247,7 @@
         "country": "Singapore",
         "countryCode": "SG",
         "city": "Singapore",
-        "visitors": 136,
+        "visitors": 138,
         "lng": 103.85,
         "lat": 1.29
       },
@@ -284,20 +284,20 @@
         "lat": 31.222
       },
       {
+        "country": "China",
+        "countryCode": "CN",
+        "city": "Beijing",
+        "visitors": 16,
+        "lng": 116.397,
+        "lat": 39.907
+      },
+      {
         "country": "United States",
         "countryCode": "US",
         "city": "San Jose",
         "visitors": 16,
         "lng": -121.895,
         "lat": 37.339
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Beijing",
-        "visitors": 15,
-        "lng": 116.397,
-        "lat": 39.907
       },
       {
         "country": "China",
@@ -486,6 +486,14 @@
       {
         "country": "China",
         "countryCode": "CN",
+        "city": "Xi'An",
+        "visitors": 4,
+        "lng": 108.929,
+        "lat": 34.258
+      },
+      {
+        "country": "China",
+        "countryCode": "CN",
         "city": "Zhuhai",
         "visitors": 4,
         "lng": 113.568,
@@ -530,14 +538,6 @@
         "visitors": 3,
         "lng": 102.718,
         "lat": 25.039
-      },
-      {
-        "country": "China",
-        "countryCode": "CN",
-        "city": "Xi'An",
-        "visitors": 3,
-        "lng": 108.929,
-        "lat": 34.258
       },
       {
         "country": "China",
