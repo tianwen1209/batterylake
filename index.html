@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BatteryLake - Battery Data Intelligence Platform</title>
+<title>BatteryTwin | Battery Data and Digital Twins</title>
 <link rel="icon" href="assets/logos/batterylake_logo.png">
 <!-- Google tag (GA4) — page_view sent manually for hash routes -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5C061K2R5M"></script>
@@ -23,7 +23,7 @@
 <!-- DESIGN POLISH LAYER: visual tokens and component refinements. -->
 <link rel="stylesheet" href="styles/polish.css?v=detail-3">
 <!-- SHOWCASE LAYER: Home / Quality / APIs redesign (scroll reveals, interactive console). -->
-<link rel="stylesheet" href="styles/showcase.css?v=apis-1">
+<link rel="stylesheet" href="styles/showcase.css?v=original-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
 <link rel="stylesheet" href="styles/preprocessing.css?v=flows-2">
 <link rel="stylesheet" href="styles/contribute.css?v=checks-1">
@@ -145,73 +145,28 @@
     <!-- ── HERO ─────────────────────────────────────────────── -->
     <section class="sc-hero">
       <div class="sc-hero-bg" aria-hidden="true"></div>
-      <div class="sc-hero-grid" aria-hidden="true"></div>
 
       <div class="sc-hero-copy">
-        <span class="sc-hero-eyebrow reveal"><span class="dot"></span> Live · Battery Data Intelligence Platform</span>
-        <h1 class="sc-hero-title reveal" style="--d:70ms"><span class="sc-hero-wordmark"><img src="assets/logos/home-wordmark.png" alt="BatteryTwin"></span><br><span class="grad">research-ready.</span></h1>
-        <p class="sc-hero-sub reveal" style="--d:140ms">BatteryLake unifies the world's fragmented battery cycling datasets into one standardized, quality-assessed foundation — so models are compared on science, not on preprocessing luck.</p>
-        <div class="sc-hero-ctas reveal" style="--d:210ms">
-          <a class="sc-btn sc-btn-primary" onclick="showPage('datasets', document.getElementById('nav-datasets'))">
-            Explore Datasets
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="sc-btn sc-btn-ghost" href="https://github.com/tianwen1209/batterylake" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            View on GitHub
-          </a>
+        <h1 class="sc-hero-title reveal"><span class="sc-hero-wordmark"><img src="assets/logos/home-wordmark.png" alt="BatteryTwin"></span></h1>
+        <p class="sc-hero-sub reveal" style="--d:90ms">Build a battery digital twin from real cycling data. Simulate aging and compare model predictions.</p>
+        <div class="sc-hero-ctas reveal" style="--d:160ms">
+          <a class="sc-btn sc-btn-primary" href="#studio">Open Studio <span aria-hidden="true">→</span></a>
+          <a class="sc-btn sc-btn-ghost" href="#datasets">Browse Datasets</a>
         </div>
-
       </div>
 
-      <div class="sc-hero-visual reveal rv-scale" style="--d:200ms">
-        <div class="sc-hero-art-frame">
-          <div class="sc-browser">
-            <div class="sc-browser-bar">
-              <i></i><i></i><i></i>
-              <span class="sc-browser-url">batterylake.org / datasets ?quality=ready</span>
-            </div>
-            <div class="sc-browser-body">
-              <div class="sc-mock-row">
-                <span class="sc-mock-chem lco">LCO</span>
-                <span class="sc-mock-name"><b>2007_NASA_PCoE_LCO_18650_1C_1C_25T</b><span>NASA Prognostics CoE</span></span>
-                <span class="sc-mock-cells">34 cells</span>
-                <span class="sc-mock-q">0.96</span>
-              </div>
-              <div class="sc-mock-row">
-                <span class="sc-mock-chem lfp">LFP</span>
-                <span class="sc-mock-name"><b>2019_Stanford_MIT_TRI_LFP_18650_MultiC_30T</b><span>Stanford · MIT · TRI</span></span>
-                <span class="sc-mock-cells">124 cells</span>
-                <span class="sc-mock-q">0.94</span>
-              </div>
-              <div class="sc-mock-row">
-                <span class="sc-mock-chem nmc">NMC</span>
-                <span class="sc-mock-name"><b>2024_Imperial_Kirkaldy_NMC_21700_MultiC_MultiT</b><span>Imperial College London</span></span>
-                <span class="sc-mock-cells">21 cells</span>
-                <span class="sc-mock-q">0.92</span>
-              </div>
-              <div class="sc-mock-row">
-                <span class="sc-mock-chem lfp">LFP</span>
-                <span class="sc-mock-name"><b>2026_NTU_Ampace-Samsung_LFP-NMC_21700_2C_2C_25T</b><span>NTU EEE · Singapore</span></span>
-                <span class="sc-mock-cells">16 cells</span>
-                <span class="sc-mock-q">0.95</span>
-              </div>
-            </div>
-          </div>
-          <div class="sc-chip-float c1">
-            <span class="sc-chip-ic sc-chip-soh">
-              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17c3-1 4.5-7 7.5-7s3.5 5 6 5 3-3.5 4.5-6"/></svg>
-            </span>
-            <span><b>SOH 94.2%</b><span>cycle 187 · B0005</span></span>
-            <svg class="sc-spark-mini" width="56" height="26" viewBox="0 0 56 26"><path d="M2 6C10 7 16 9 24 12C32 15 40 18 54 21"/></svg>
-          </div>
-          <div class="sc-chip-float c2">
-            <span class="sc-chip-ic sc-chip-qc">
-              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s7-3.8 7-9.5V5.5L12 3 5 5.5v6C5 17.2 12 21 12 21z"/><path d="M9 12l2.1 2.1L15.6 9.4"/></svg>
-            </span>
-            <span><b>Quality gate passed</b><span>26 validation rules</span></span>
-          </div>
+      <div class="bt-product reveal rv-scale">
+        <div class="bt-hardware" aria-hidden="true">
+          <img src="assets/images/home-cell/roll.webp?v=18650" alt="" style="--travel: .12">
+          <img src="assets/images/home-cell/shell.webp?v=18650" alt="" style="--travel: .96">
+          <img src="assets/images/home-cell/plate.webp?v=18650" alt="" style="--travel: -.18">
+          <img src="assets/images/home-cell/seal.webp?v=18650" alt="" style="--travel: -.51">
+          <img src="assets/images/home-cell/cap.webp?v=18650" alt="" style="--travel: -.96">
         </div>
+        <canvas width="1500" height="1125" role="img" aria-label="A cylindrical cell opens and transforms into a digital twin"></canvas>
+        <canvas class="bt-dust" width="1000" height="750" aria-hidden="true"></canvas>
+        <div class="bt-data bt-source"><strong>NASA PCoE</strong>Li-ion · 18650</div>
+        <div class="bt-data bt-volume"><strong>5,609 cycles</strong>34 cells</div>
       </div>
     </section>
 
@@ -275,169 +230,88 @@
       </div>
     </div>
 
-    <!-- ── HOW IT WORKS ─────────────────────────────────────── -->
-    <section class="sc-section">
-      <div class="sc-section-head reveal">
-        <span class="sc-kicker">How it works</span>
-        <div class="sc-section-title">From raw lab exports to <span class="nowrap">comparable results</span></div>
-        <div class="sc-section-sub">Every dataset travels the same auditable path, so downstream numbers mean the same thing everywhere.</div>
-      </div>
-      <div class="sc-flow">
-        <div class="sc-flow-step reveal" style="--d:0ms">
-          <div class="sc-flow-link" aria-hidden="true"></div>
-          <div class="sc-flow-node">
-            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-          </div>
-          <b>Curate &amp; Ingest</b>
-          <span>40+ public and lab datasets, tracked with DOI-level provenance.</span>
-        </div>
-        <div class="sc-flow-step reveal" style="--d:110ms">
-          <div class="sc-flow-link" aria-hidden="true"></div>
-          <div class="sc-flow-node">
-            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M18 11v8M15 16l3 3 3-3"/></svg>
-          </div>
-          <b>Standardize</b>
-          <span>One ETL pipeline, one schema: metadata, time-series, cycle summaries.</span>
-        </div>
-        <div class="sc-flow-step reveal" style="--d:220ms">
-          <div class="sc-flow-link" aria-hidden="true"></div>
-          <div class="sc-flow-node">
-            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s7-3.8 7-9.5V5.5L12 3 5 5.5v6C5 17.2 12 21 12 21z"/><path d="M9 12l2.1 2.1L15.6 9.4"/></svg>
-          </div>
-          <b>Quality Gate</b>
-          <span>26 physical-plausibility and schema rules score every dataset.</span>
-        </div>
-        <div class="sc-flow-step reveal" style="--d:330ms">
-          <div class="sc-flow-link" aria-hidden="true"></div>
-          <div class="sc-flow-node">
-            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 17l4-8 4 4 5-9"/></svg>
-          </div>
-          <b>Benchmark &amp; Share</b>
-          <span>Reproducible SOH / RUL runs with pinned splits and unified metrics.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── PRODUCT SHOWCASE ─────────────────────────────────── -->
-    <section class="sc-section">
-      <div class="sc-section-head reveal">
-        <span class="sc-kicker">Platform</span>
-        <div class="sc-section-title">One workspace for the full <span class="nowrap">research loop</span></div>
-        <div class="sc-section-sub">Browse, benchmark, and audit — each surface is built on the same standardized data core.</div>
-      </div>
-
-      <div class="sc-feature">
-        <div class="sc-feature-copy reveal rv-left">
-          <span class="sc-kicker">Benchmarks</span>
-          <h3>Reproducible experiments, not preprocessing folklore</h3>
-          <ul class="sc-feature-list">
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Random, temporal, and cross-cell split protocols</li>
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> 7 reference models — Ridge to Transformer and PINN</li>
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> RMSE · MAE · MAPE reported on identical folds</li>
-          </ul>
-          <a class="sc-feature-link" onclick="showPage('benchmarks', null)">Open the benchmark workbench
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <section class="bt-tour" aria-label="Explore BatteryTwin">
+      <div class="bt-steps">
+        <article>
+          <a class="bt-chapter" href="#datasets">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Datasets</span>
+              <h2>Find battery <br>data.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
+            </div>
           </a>
-        </div>
-        <div class="sc-feature-visual reveal rv-right">
-          <div class="sc-panel-mock">
-            <div class="sc-panel-mock-head"><b>Split protocol — cross-cell</b><span class="sc-pill-mini">seed 42</span></div>
-            <div class="sc-split-mock">
-              <div class="sc-split-line"><span>Train</span><div class="sc-bar sc-bar-train"><i style="--w:62%; --d:100ms"></i></div><em>62%</em></div>
-              <div class="sc-split-line"><span>Val</span><div class="sc-bar sc-bar-val"><i style="--w:18%; --d:260ms"></i></div><em>18%</em></div>
-              <div class="sc-split-line"><span>Test</span><div class="sc-bar sc-bar-test"><i style="--w:20%; --d:420ms"></i></div><em>20%</em></div>
+        </article>
+        <article>
+          <a class="bt-chapter" href="#quality">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Quality Assessment</span>
+              <h2>Spot <br>anomalies.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
             </div>
-            <div class="sc-metric-strip">
-              <div class="sc-metric-box"><span>RMSE</span><b>0.0121</b></div>
-              <div class="sc-metric-box"><span>MAE</span><b>0.0094</b></div>
-              <div class="sc-metric-box"><span>MAPE</span><b>1.08%</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sc-feature flip">
-        <div class="sc-feature-copy reveal rv-right">
-          <span class="sc-kicker">Quality</span>
-          <h3>An auditable gate before any model sees the data</h3>
-          <ul class="sc-feature-list">
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Physical plausibility: voltage windows, energy balance</li>
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Signal-level QC maps for V(t), I(t), T(t), Qd(n)</li>
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> JSON reports wired into the benchmark pipeline</li>
-          </ul>
-          <a class="sc-feature-link" onclick="showPage('quality', null)">See the quality methodology
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-        </div>
-        <div class="sc-feature-visual reveal rv-left">
-          <div class="sc-panel-mock">
-            <div class="sc-panel-mock-head"><b>Quality gate — NASA PCoE</b><span class="sc-pill-mini">ready</span></div>
-            <div class="sc-gate-mock">
-              <div class="sc-ring-wrap">
-                <svg width="118" height="118" viewBox="0 0 118 118">
-                  <defs>
-                    <linearGradient id="scRingGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#2a5fea"/>
-                      <stop offset="100%" stop-color="#0e9b8e"/>
-                    </linearGradient>
-                  </defs>
-                  <circle class="sc-ring-track" cx="59" cy="59" r="48"/>
-                  <circle class="sc-ring-val" cx="59" cy="59" r="48" style="--off:12"/>
-                </svg>
-                <div class="sc-ring-label"><b>0.96</b><span>overall</span></div>
-              </div>
-              <div class="sc-gate-checks">
-                <div class="sc-gate-check ok"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Voltage range 2.0–4.5 V</div>
-                <div class="sc-gate-check ok"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Coulombic efficiency 95–105%</div>
-                <div class="sc-gate-check warn"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01M10.3 4.6h3.4L21 19H3z"/></svg> Temperature drift — 1 review</div>
-              </div>
+        </article>
+        <article>
+          <a class="bt-chapter" href="#preprocessing">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Preprocessing</span>
+              <h2>Standardize <br>raw data.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sc-feature">
-        <div class="sc-feature-copy reveal rv-left">
-          <span class="sc-kicker">APIs</span>
-          <h3>The same platform, programmable</h3>
-          <ul class="sc-feature-list">
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> RESTful endpoints with token auth</li>
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Parquet, CSV, and JSON exports</li>
-            <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Embedded DOI citations in every response</li>
-          </ul>
-          <a class="sc-feature-link" onclick="showPage('apis', null)">Explore the developer console
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-        </div>
-        <div class="sc-feature-visual reveal rv-right">
-          <div class="sc-panel-mock" style="padding:0; overflow:hidden;">
-            <div class="sc-browser-bar">
-              <i></i><i></i><i></i>
-              <span class="sc-browser-url">GET api.batterylake.org/v1/datasets</span>
+        </article>
+        <article>
+          <a class="bt-chapter" href="#naming">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Naming Standard</span>
+              <h2>Decode <br>dataset names.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
             </div>
-            <pre class="api-code" style="margin:0; border-radius:0;">import requests
-
-resp = requests.get(
-  <span class="accent">"https://api.batterylake.org/v1/datasets"</span>,
-  params={"chemistry": "LFP", "quality": "ready"}
-)
-
-for ds in resp.json()["items"]:
-  print(ds["ref_name"], ds["quality_score"])</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── CTA ──────────────────────────────────────────────── -->
-    <section class="sc-cta reveal rv-scale">
-      <div>
-        <h3>Start with research-ready battery data today.</h3>
-        <p>Browse the catalog, download standardized packages, or contribute your lab's datasets to the community.</p>
-      </div>
-      <div class="sc-cta-actions">
-        <a class="sc-btn sc-btn-ondark" onclick="showPage('datasets', document.getElementById('nav-datasets'))">Browse Catalog</a>
-        <a class="sc-btn sc-btn-outline-ondark" onclick="showPage('contribute', null)">Contribute Data</a>
+          </a>
+        </article>
+        <article>
+          <a class="bt-chapter" href="#contribute">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Contribute</span>
+              <h2>Share your <br>data.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a class="bt-chapter" href="#studio">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Studio</span>
+              <h2>Simulate <br>battery aging.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a class="bt-chapter" href="#benchmarks">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Benchmarks</span>
+              <h2>Compare <br>predictions.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a class="bt-chapter" href="#models">
+            <canvas width="1200" height="900" aria-hidden="true"></canvas>
+            <div class="bt-caption">
+              <span>Models</span>
+              <h2>Choose <br>a model.</h2>
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22h20m-9-9 9 9-9 9"/></svg>
+            </div>
+          </a>
+        </article>
       </div>
     </section>
 
@@ -2299,6 +2173,6 @@ bash run_benchmark.sh</pre>
 <script src="js/assistant-actions.js?v=private-agent-1"></script>
 <script src="js/assistant-private.js?v=assistant-refined-2"></script>
 <script src="js/assistant.js?v=assistant-logo-1"></script>
-<script src="js/showcase.js?v=apis-1"></script>
+<script src="js/showcase.js?v=original-1"></script>
 </body>
 </html>
