@@ -21,17 +21,18 @@
 
 <link rel="stylesheet" href="styles/benchmark.css?v=numbered-cards-1">
 <!-- DESIGN POLISH LAYER: visual tokens and component refinements. -->
-<link rel="stylesheet" href="styles/polish.css?v=about-6">
+<link rel="stylesheet" href="styles/polish.css?v=detail-3">
 <!-- SHOWCASE LAYER: Home / Quality / APIs redesign (scroll reveals, interactive console). -->
 <link rel="stylesheet" href="styles/showcase.css?v=apis-1">
 <!-- PREPROCESSING PAGE: agent-skill hand-off (redesigned 2026-09-08). -->
-<link rel="stylesheet" href="styles/preprocessing.css?v=overview-6">
+<link rel="stylesheet" href="styles/preprocessing.css?v=flows-2">
 <link rel="stylesheet" href="styles/contribute.css?v=checks-1">
-<link rel="stylesheet" href="styles/benchmark-results.css?v=lab-3">
+<link rel="stylesheet" href="styles/benchmark-results.css?v=flows-2">
 <link rel="stylesheet" href="styles/digital-twin.css?v=kdd2027-batterytwin-2">
 <link rel="stylesheet" href="styles/datasets.css?v=catalog-redesign-6">
 <link rel="stylesheet" href="styles/quality.css?v=terms-1">
-<link rel="stylesheet" href="styles/studio-calibration-map.css?v=25">
+<link rel="stylesheet" href="styles/studio-calibration-map.css?v=27">
+<link rel="stylesheet" href="styles/detail-pages.css?v=3">
 </head>
 <body>
 <div class="app">
@@ -517,7 +518,7 @@ for ds in resp.json()["items"]:
        ═══════════════════════════════════════ -->
   <div class="page datasets-landing" id="page-datasets">
     <div class="page-header datasets-hero visual-page-hero">
-      <div class="page-title">Datasets</div>
+      <h1 class="page-title">Datasets</h1>
       <div class="page-desc" id="datasets-subtitle">Explore BatteryLake's curated catalog for benchmark-ready cycling, safety, impedance, and EV field datasets with different chemistry, charge/discharge conditions and operational environments.</div>
       <img class="datasets-hero-art visual-page-hero-art" src="assets/images/datasets-transparent.png" alt="" aria-hidden="true">
     </div>
@@ -576,7 +577,7 @@ for ds in resp.json()["items"]:
        ═══════════════════════════════════════ -->
   <div class="page" id="page-benchmarks">
     <div class="page-header benchmarks-hero visual-page-hero">
-      <div class="page-title" id="lab-title">Benchmarks</div>
+      <h1 class="page-title" id="lab-title">Benchmarks</h1>
       <div class="page-desc" id="lab-description">Explore battery health and lifetime predictions across 19 datasets and 7 models. Compare two data preparation methods or two models on the same test cell.</div>
       <svg class="benchmarks-hero-art visual-page-hero-art" viewBox="0 0 1448 1086" aria-hidden="true">
         <clipPath id="benchmarks-wordmark-clip">
@@ -591,8 +592,8 @@ for ds in resp.json()["items"]:
       <a href="#benchmarks/run">Run Experiments</a>
     </nav>
     <section class="published-benchmarks pbr-intro">
-      <div class="pbr-heading"><h2>How it works</h2><span class="lab-tag">Paired runs · Schematic</span></div>
-      <div class="lab-diagram" role="img" aria-label="Paired experiment schematic. Voltage, current and temperature records from one dataset follow two paths. Train the same model on source and BatteryLake processed inputs. Compare both predictions with the same test cell reference.">
+      <div class="pbr-heading"><h2>How <span class="diagram-page-name">Benchmarks</span> Work</h2></div>
+      <div class="lab-diagram" role="group" aria-label="Paired experiment schematic. Voltage, current and temperature records from one dataset follow two paths. Train the same model on source and BatteryLake processed inputs. Compare both predictions with the same test cell reference.">
         <svg width="0" height="0" aria-hidden="true" style="position:absolute">
           <defs>
             <!-- Original schematic artwork. All paths are conceptual. -->
@@ -615,8 +616,8 @@ for ds in resp.json()["items"]:
               <path d="M-4 47v70M1 47v70M6 47v70M11 47v69M16 46v69M21 45v69M26 44v69M31 42v69" stroke-width="1.2"/>
               <path d="M-28 133v5M-24 134v5M-20 135v5M-16 136v5M-12 137v5" stroke-width=".8"/>
             </g>
+              <text id="ga-input-heading" class="ga-head" x="0" y="21"><tspan class="ga-index">01</tspan>　Select data &amp; task</text>
             <g id="ga-data">
-              <text id="ga-input-heading" class="ga-head" x="0" y="21"><tspan class="ga-index">a</tspan>　Battery data</text>
               <g id="ga-sensor" transform="translate(65 80)">
                 <use href="#ga-cell"/>
                 <g fill="none" stroke="currentColor" stroke-width="1.25">
@@ -658,12 +659,10 @@ for ds in resp.json()["items"]:
               <rect width="298" height="82" rx="6" fill="currentColor" opacity=".065"/>
               <g font-size="12" text-anchor="middle" font-style="italic" fill="currentColor"><text x="16" y="19">V</text><text x="16" y="45">T</text><text x="16" y="71">I</text></g>
               <path d="M31 28H284M31 54H284" stroke="currentColor" opacity=".23" stroke-dasharray="3 3"/>
-              <path d="M306 41H348m-7-5 7 5-7 5" stroke="currentColor" stroke-width="2" fill="none"/>
-              <use href="#ga-network" x="364" y="8"/>
             </g>
+              <text id="ga-comparison-heading" class="ga-head" y="21"><tspan class="ga-index">02</tspan>　Choose comparison</text>
+              <text id="ga-model-heading" class="ga-head" y="21"><tspan class="ga-index">03</tspan>　Select model</text>
             <g id="ga-pair">
-              <text class="ga-head" y="21"><tspan class="ga-index">b</tspan>　Input preparation</text>
-              <text class="ga-head" x="342" y="21"><tspan class="ga-index">c</tspan>　Same model</text>
               <g class="ga-source">
                 <text fill="currentColor" x="1" y="56">Source data</text>
                 <use href="#ga-arm" y="65"/>
@@ -675,11 +674,14 @@ for ds in resp.json()["items"]:
                 <path d="M117 195V267M203 195V267" stroke="currentColor" opacity=".45" stroke-dasharray="3 3"/>
                 <use href="#ga-processed-signals" x="31" y="193"/>
               </g>
-              <path d="M-2 159H508" class="ga-rule" stroke-dasharray="3 5"/>
+            </g>
+            <g id="ga-model-pair">
+              <use href="#ga-network" x="364" y="73" class="ga-source"/>
+              <use href="#ga-network" x="364" y="198" class="ga-processed"/>
               <text class="ga-note" x="428" y="164" text-anchor="middle" stroke="var(--surface)" stroke-width="10" paint-order="stroke">Fixed split</text>
             </g>
+              <text id="ga-output-heading" class="ga-head" y="21"><tspan class="ga-index">04</tspan>　Compare predictions</text>
             <g id="ga-output">
-              <text id="ga-output-heading" class="ga-head" y="21"><tspan class="ga-index">d</tspan>　Prediction comparison</text>
               <g id="ga-plot" transform="translate(22 60)" fill="none">
                 <rect width="240" height="160" fill="url(#ga-grid)"/>
                 <path d="M0 0V160H240" stroke="currentColor" stroke-width="1.3"/>
@@ -701,24 +703,49 @@ for ds in resp.json()["items"]:
             </g>
           </defs>
         </svg>
-        <svg class="ga-wide" viewBox="0 0 1100 284" aria-hidden="true">
-          <use href="#ga-data" x="4"/>
-          <use href="#ga-pair" x="249"/>
-          <use href="#ga-output" x="826"/>
-          <g fill="none" stroke-width="2">
-            <path d="M191 139H201Q214 139 214 126V118Q214 106 226 106H241m-7-5 7 5-7 5" class="ga-source" stroke="currentColor"/>
-            <path d="M201 139Q214 139 214 152V219Q214 231 226 231H241m-7-5 7 5-7 5" class="ga-processed" stroke="currentColor"/>
-            <path d="M755 107H775Q789 107 789 121V145Q789 159 803 159" class="ga-source" stroke="currentColor"/>
-            <path d="M755 232H775Q789 232 789 218V173Q789 159 803 159" class="ga-processed" stroke="currentColor"/>
-            <path d="M803 159H837m-7-5 7 5-7 5" stroke="currentColor"/>
+        <svg class="ga-wide" viewBox="0 0 1100 240" role="group">
+          <use href="#ga-input-heading" x="4"/>
+          <use href="#ga-comparison-heading" x="278"/>
+          <use href="#ga-model-heading" x="588"/>
+          <use href="#ga-output-heading" x="834"/>
+          <!-- Keep headings at full size and give the connectors their own space. -->
+          <g transform="translate(0 10) scale(.8)">
+            <use href="#ga-data" x="30"/>
+            <use href="#ga-pair" x="348"/>
+            <path d="M348 159H915" class="ga-rule" stroke-dasharray="3 5"/>
+            <use href="#ga-model-pair" x="409"/>
+            <use href="#ga-output" x="1068"/>
           </g>
+          <g fill="none" stroke-width="1.8">
+            <path d="M186 121H204Q216 121 216 109V107Q216 95 228 95H264m-7-5 7 5-7 5" class="ga-source" stroke="currentColor"/>
+            <path d="M204 121Q216 121 216 133V183Q216 195 228 195H264m-7-5 7 5-7 5" class="ga-processed" stroke="currentColor"/>
+            <path d="M533 95H601m-7-5 7 5-7 5" class="ga-source" stroke="currentColor"/>
+            <path d="M533 195H601m-7-5 7 5-7 5" class="ga-processed" stroke="currentColor"/>
+            <path d="M743 95H778Q792 95 792 109V123Q792 137 806 137" class="ga-source" stroke="currentColor"/>
+            <path d="M743 195H778Q792 195 792 181V151Q792 137 806 137" class="ga-processed" stroke="currentColor"/>
+            <path d="M806 137H856m-7-5 7 5-7 5" stroke="currentColor"/>
+          </g>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="01 Select data &amp; task" data-jump="pbr-data-step" x="0" y="0" width="210" height="240"/>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="02 Choose comparison" data-jump="pbr-mode-step" x="240" y="0" width="320" height="240"/>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="03 Select model" data-jump="pbr-model-step" x="580" y="0" width="180" height="240"/>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="04 Compare predictions" data-jump="pbr-results-step" x="818" y="0" width="282" height="240"/>
         </svg>
-        <svg class="ga-small" viewBox="0 0 325 442" aria-hidden="true">
+        <svg class="ga-small" viewBox="0 0 325 442" role="group">
           <use href="#ga-input-heading" transform="translate(5 20) scale(.69)"/>
           <text x="21" y="53" font-size="11">Cycling records</text>
           <use href="#ga-sensor" transform="translate(159 -20) scale(.43)"/>
           <path d="M5 88H320M5 285H320" class="ga-rule"/>
-          <use href="#ga-pair" transform="translate(5 99) scale(.63)"/>
+          <g transform="translate(5 99) scale(.63)">
+            <use href="#ga-comparison-heading"/>
+            <use href="#ga-model-heading" x="342"/>
+            <use href="#ga-pair"/>
+            <path d="M-2 159H508" class="ga-rule" stroke-dasharray="3 5"/>
+            <use href="#ga-model-pair"/>
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M306 106H348m-7-5 7 5-7 5" class="ga-source"/>
+              <path d="M306 231H348m-7-5 7 5-7 5" class="ga-processed"/>
+            </g>
+          </g>
           <use href="#ga-output-heading" transform="translate(5 295) scale(.69)"/>
           <use href="#ga-plot" transform="translate(-5 299) scale(.59)"/>
           <g font-size="11">
@@ -727,6 +754,10 @@ for ds in resp.json()["items"]:
             <use href="#ga-key-1" transform="translate(88 116)"/>
             <use href="#ga-key-2" transform="translate(11 140)"/>
           </g>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="01 Select data &amp; task" data-jump="pbr-data-step" x="0" y="0" width="325" height="88"/>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="02 Choose comparison" data-jump="pbr-mode-step" x="0" y="96" width="209" height="182"/>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="03 Select model" data-jump="pbr-model-step" x="213" y="96" width="112" height="182"/>
+          <rect class="flow-zone" role="button" tabindex="0" aria-label="04 Compare predictions" data-jump="pbr-results-step" x="0" y="291" width="325" height="151"/>
         </svg>
       </div>
     </section>
@@ -751,18 +782,25 @@ for ds in resp.json()["items"]:
     <section class="published-benchmarks" id="published-benchmarks" aria-labelledby="pbr-title">
       <div class="pbr-heading">
         <h2 id="pbr-title">Explore results</h2>
-        <div class="lab-switch" id="lab-mode">
-          <button type="button" aria-pressed="true">Data comparison</button>
-          <button type="button" aria-pressed="false">Model comparison</button>
-        </div>
       </div>
       <div class="pbr-filters" aria-label="Browse benchmark experiments">
-        <label for="pbr-dataset">Dataset · 19<select id="pbr-dataset"></select></label>
-        <label for="pbr-task">Task · 2<select id="pbr-task"><option value="soh_estimation">SOH estimation</option><option value="rul_prediction">RUL prediction</option></select></label>
-        <label for="pbr-model"><span id="lab-first">Model · 7</span><select id="pbr-model"><option value="linear">Linear Regression</option><option value="rf">Random Forest</option><option value="xgboost">XGBoost</option><option value="lstm">LSTM</option><option value="transformer">Transformer</option><option value="cnn" selected>CNN</option><option value="pinn">PINN</option></select></label>
-        <label hidden>Model B<select id="lab-other"></select></label>
-        <label hidden>Input focus<select id="lab-input"><option value="processed">BatteryLake</option><option value="source">Source</option></select></label>
+        <div id="pbr-data-step"><strong>01　Select data &amp; task</strong>
+          <label for="pbr-dataset">Dataset · 19<select id="pbr-dataset"></select></label>
+          <label for="pbr-task">Task · 2<select id="pbr-task"><option value="soh_estimation">SOH estimation</option><option value="rul_prediction">RUL prediction</option></select></label>
+        </div>
+        <div id="pbr-mode-step"><strong>02　Choose comparison</strong>
+          <div class="lab-switch" id="lab-mode">
+            <button type="button" aria-pressed="true">Data comparison</button>
+            <button type="button" aria-pressed="false">Model comparison</button>
+          </div>
+        </div>
+        <div id="pbr-model-step"><strong>03　Select model</strong>
+          <label for="pbr-model"><span id="lab-first">Model · 7</span><select id="pbr-model"><option value="linear">Linear Regression</option><option value="rf">Random Forest</option><option value="xgboost">XGBoost</option><option value="lstm">LSTM</option><option value="transformer">Transformer</option><option value="cnn" selected>CNN</option><option value="pinn">PINN</option></select></label>
+          <label hidden>Model B<select id="lab-other"></select></label>
+          <label hidden>Input focus<select id="lab-input"><option value="processed">BatteryLake</option><option value="source">Source</option></select></label>
+        </div>
       </div>
+      <h3 id="pbr-results-step">04　Compare predictions</h3>
       <div class="pbr-explorer">
         <div class="pbr-visual">
           <div class="pbr-preview-heading" id="pbr-preview-controls">
@@ -1086,18 +1124,26 @@ bash run_benchmark.sh</pre>
     <div class="studio-workspace">
       <section class="studio-explainer" aria-labelledby="studio-overview-title">
         <figure class="twin-abstract" aria-labelledby="studio-overview-title">
-          <div class="studio-section-heading"><h2 id="studio-overview-title">How the Studio Works</h2></div>
+          <div class="studio-section-heading"><h2 id="studio-overview-title">How <span class="diagram-page-name">Studio</span> Works</h2></div>
           <div class="lab-diagram">
             <div class="ta-flow">
               <div class="ta-input">
-                <h3 class="ga-head"><b class="ga-index">a</b>Battery data</h3>
+                <h3 class="ga-head"><button type="button" class="flow-link" data-jump="studio-datasets-title"><b class="ga-index">01</b>Prepare data</button></h3>
                 <svg class="studio-process-source" viewBox="0 0 210 210" aria-hidden="true">
                   <use href="#ga-sensor" y="-35"/>
                 </svg>
                 <p class="studio-process-data">Cycle <span id="ta-record">1</span> measurements</p>
               </div>
+              <div class="ta-configuration">
+                <h3 class="ga-head"><button type="button" class="flow-link" data-jump="studio-model-title"><b class="ga-index">02</b>Set up model</button></h3>
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <use href="#ga-network" x="14" y="14"/>
+                  <text x="80" y="109" text-anchor="middle">ℒ = ℒ<tspan baseline-shift="sub" font-size="10">data</tspan> + λℒ<tspan baseline-shift="sub" font-size="10">physics</tspan></text>
+                </svg>
+                <p>Data fit + physics</p>
+              </div>
               <div class="ta-model studio-process-model">
-                <h3 class="ga-head"><b class="ga-index">b</b>Digital twin updates</h3>
+                <h3 class="ga-head"><button type="button" class="flow-link" data-jump="studio-piml-title"><b class="ga-index">03</b>Estimate parameters</button></h3>
                 <svg class="studio-process-prediction" viewBox="0 0 380 210" role="img" aria-label="As cycles accumulate, the blue model curve approaches the measured points.">
                   <text x="35" y="18">Voltage (V)</text>
                   <g transform="translate(0 18) scale(1 1.25)">
@@ -1112,17 +1158,16 @@ bash run_benchmark.sh</pre>
                 </svg>
                 <div class="ta-key"><span>Measured</span><span>Initial fit</span><span>Twin</span></div>
               </div>
-              <div class="ta-experiment">
-                <h3 class="ga-head"><b class="ga-index">c</b>Virtual experiments</h3>
-                <div class="studio-process-application" role="group" aria-label="Discharge rate">
-                  <button type="button" data-rate="0.5">0.5C<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 35V27H114V35"/></svg></button>
-                  <button type="button" data-rate="1" aria-pressed="true">1C<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 35V19H58V35H114"/></svg></button>
-                  <button type="button" data-rate="2">2C<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 35V3H30V35H114"/></svg></button>
-                </div>
-                <p>Select a discharge rate</p>
+              <div class="ta-validation">
+                <h3 class="ga-head"><button type="button" class="flow-link" data-jump="studio-validation-title"><b class="ga-index">04</b>Validate model</button></h3>
+                <svg viewBox="0 0 112 36" aria-hidden="true">
+                  <path d="M1 1v34h110" stroke="var(--border2)" fill="none"/>
+                  <path id="ta-trend" class="ga-processed" stroke="currentColor" fill="none" stroke-width="2"/>
+                </svg>
+                <p>Voltage RMSE<br><strong id="ta-rmse"></strong></p>
               </div>
               <div class="ta-output">
-                <h3 class="ga-head"><b class="ga-index">d</b>Synthetic data</h3>
+                <h3 class="ga-head"><button type="button" class="flow-link" data-jump="studio-simulation-title"><b class="ga-index">05</b>Simulate &amp; generate</button></h3>
                 <svg class="studio-process-simulation" viewBox="0 0 278 210" role="img" aria-label="Synthetic voltage traces generated at the selected discharge rate">
                   <text x="28" y="18">Voltage (V)</text>
                   <rect x="28" y="38" width="242" height="135" fill="url(#ga-grid)"/>
@@ -1141,12 +1186,13 @@ bash run_benchmark.sh</pre>
                 </svg>
                 <span>Measure next cycle</span>
               </section>
-              <section class="ta-error">
-                <svg viewBox="0 0 112 36" aria-hidden="true">
-                  <path d="M1 1v34h110" stroke="var(--border2)" fill="none"/>
-                  <path id="ta-trend" class="ga-processed" stroke="currentColor" fill="none" stroke-width="2"/>
-                </svg>
-                <strong>Voltage RMSE<br><span id="ta-rmse"></span></strong>
+              <section class="ta-experiment">
+                <span>Discharge rate</span>
+                <div class="studio-process-application" role="group" aria-label="Discharge rate">
+                  <button type="button" data-rate="0.5">0.5C<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 35V27H114V35"/></svg></button>
+                  <button type="button" data-rate="1" aria-pressed="true">1C<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 35V19H58V35H114"/></svg></button>
+                  <button type="button" data-rate="2">2C<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M2 35V3H30V35H114"/></svg></button>
+                </div>
               </section>
               <section class="ta-playback" aria-label="Calibration playback">
                 <button type="button" id="ta-play" aria-label="Pause updates">Ⅱ</button>
@@ -1154,10 +1200,8 @@ bash run_benchmark.sh</pre>
                 <input type="range" min="1" max="100" value="1" id="ta-cycle">
               </section>
             </div>
-            <figcaption>
-              <span>Each cycle adds new measurements. The twin uses the voltage error to refine its next prediction. <em>Illustrative data.</em></span>
-            </figcaption>
           </div>
+          <figcaption>Illustrative data</figcaption>
         </figure>
       </section>
 
@@ -1165,7 +1209,7 @@ bash run_benchmark.sh</pre>
         <div class="studio-section-heading studio-workspace-heading"><h2 id="studio-workspace-title">Studio Workspace</h2></div>
         <div class="studio-operation-grid">
           <article class="studio-step studio-datasets studio-operation-wide" data-studio-step="data" aria-labelledby="studio-datasets-title">
-            <div class="studio-step-head"><span class="studio-step-number">01</span><div class="studio-step-title"><h3 id="studio-datasets-title">Data Preparation</h3><span class="studio-step-info" tabindex="0" aria-label="Data Preparation information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Choose a battery dataset with measurements the digital twin can use. Search or filter, then select Use Dataset.</span></span></div></div>
+            <div class="studio-step-head"><span class="studio-step-number">01</span><div class="studio-step-title"><h3 id="studio-datasets-title">Prepare data</h3><span class="studio-step-info" tabindex="0" aria-label="Prepare data information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Choose a battery dataset with measurements the digital twin can use. Search or filter, then select Use Dataset.</span></span></div></div>
             <div class="studio-search-tools">
               <div class="dataset-search-row">
                 <div class="dataset-search" id="studio-search-box">
@@ -1192,7 +1236,7 @@ bash run_benchmark.sh</pre>
           </article>
 
           <article class="studio-step studio-operation-wide is-locked" data-studio-step="model" aria-labelledby="studio-model-title">
-            <div class="studio-step-head"><span class="studio-step-number">02</span><div class="studio-step-title"><h3 id="studio-model-title">Battery Model Configuration</h3><span class="studio-step-info" tabindex="0" aria-label="Battery Model Configuration information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Review the model inputs and objective, then initialize the battery digital twin for your dataset.</span></span></div></div>
+            <div class="studio-step-head"><span class="studio-step-number">02</span><div class="studio-step-title"><h3 id="studio-model-title">Set up the battery model</h3><span class="studio-step-info" tabindex="0" aria-label="Set up the battery model information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Review the model inputs and objective, then initialize the battery digital twin for your dataset.</span></span></div></div>
             <div class="lab-diagram studio-model-diagram">
               <div class="ta-flow">
                 <div>
@@ -1233,7 +1277,7 @@ bash run_benchmark.sh</pre>
           </article>
 
           <article class="studio-step studio-calibration-twin-step studio-operation-wide is-locked" data-studio-step="estimation" aria-labelledby="studio-piml-title">
-            <div class="studio-step-head"><span class="studio-step-number">03</span><div class="studio-step-title"><h3 id="studio-piml-title">Battery Parameter Estimation</h3><span class="studio-step-info" tabindex="0" aria-label="Battery Parameter Estimation information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Calibrate the twin by adjusting battery parameters until its predictions better match measured data and physics constraints.</span></span></div></div>
+            <div class="studio-step-head"><span class="studio-step-number">03</span><div class="studio-step-title"><h3 id="studio-piml-title">Estimate battery parameters</h3><span class="studio-step-info" tabindex="0" aria-label="Estimate battery parameters information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Calibrate the twin by adjusting battery parameters until its predictions better match measured data and physics constraints.</span></span></div></div>
             <div class="studio-calibration-workbench">
               <figure class="studio-loss-chart studio-live-loss is-reset"><figcaption><strong>Training Loss</strong><span class="studio-loss-legend" aria-label="Loss-series legend"><i class="studio-loss-key train"></i>Train <i class="studio-loss-key validation"></i>Val</span></figcaption><svg viewBox="0 0 390 178" role="img" aria-label="Training and validation loss during battery parameter estimation"><g class="studio-loss-grid"><path d="M42 18v125h326M42 49h326M42 80h326M42 111h326"/><text x="34" y="23" text-anchor="end">10⁰</text><text x="34" y="54" text-anchor="end">10⁻¹</text><text x="34" y="85" text-anchor="end">10⁻²</text><text x="34" y="116" text-anchor="end">10⁻³</text><text x="42" y="161">0</text><text x="199" y="161">500</text><text x="368" y="161" text-anchor="end">1k</text></g><path class="studio-loss-area" d="M42 26 C77 34 89 52 113 59 S145 78 173 88 S220 106 245 113 S298 126 368 134 L368 143H42Z"/><path class="studio-loss-line studio-loss-train" d="M42 26 C77 34 89 52 113 59 S145 78 173 88 S220 106 245 113 S298 126 368 134"/><path class="studio-loss-line studio-loss-validation" d="M42 31 C69 39 89 49 112 64 S148 75 173 91 S211 97 244 110 S296 115 368 122"/><text class="studio-axis-title" x="205" y="176" text-anchor="middle">Iterations</text></svg></figure>
               <div class="studio-twin-build-panel">
@@ -1248,12 +1292,12 @@ bash run_benchmark.sh</pre>
           </article>
 
           <article class="studio-step studio-operation-wide is-locked" data-studio-step="validation" aria-labelledby="studio-validation-title">
-            <div class="studio-step-head studio-step-head-actions"><span class="studio-step-number">04</span><div class="studio-step-title"><h3 id="studio-validation-title">Model Validation</h3><span class="studio-step-info" tabindex="0" aria-label="Model Validation information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Compare the twin's predicted response with measured data. In this prototype, the comparison and pass/review result are illustrative, not a real dataset assessment.</span></span></div><button type="button" class="bw-pg active studio-action studio-run" id="studio-validate" disabled>Run Validation</button></div>
+            <div class="studio-step-head studio-step-head-actions"><span class="studio-step-number">04</span><div class="studio-step-title"><h3 id="studio-validation-title">Validate the model</h3><span class="studio-step-info" tabindex="0" aria-label="Validate the model information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Compare the twin's predicted response with measured data. In this prototype, the comparison and pass/review result are illustrative, not a real dataset assessment.</span></span></div><button type="button" class="bw-pg active studio-action studio-run" id="studio-validate" disabled>Run Validation</button></div>
             <div id="studio-validation-results" class="studio-validation-results" aria-live="polite"><div class="studio-empty studio-results-empty"><div class="studio-empty-mark" aria-hidden="true"><span></span><span></span><span></span></div><span>Complete battery parameter estimation to validate measured and simulated responses.</span></div></div>
           </article>
 
           <article class="studio-step studio-results-step studio-operation-wide is-locked" data-studio-step="simulation" aria-labelledby="studio-simulation-title">
-            <div class="studio-step-head"><span class="studio-step-number">05</span><div class="studio-step-title"><h3 id="studio-simulation-title">Digital Twin Simulation &amp; Data Generation</h3><span class="studio-step-info" tabindex="0" aria-label="Digital Twin Simulation and Data Generation information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Set virtual operating conditions, run the twin after validation, then download the synthetic battery data it generates.</span></span></div></div>
+            <div class="studio-step-head"><span class="studio-step-number">05</span><div class="studio-step-title"><h3 id="studio-simulation-title">Simulate and generate data</h3><span class="studio-step-info" tabindex="0" aria-label="Simulate and generate data information"><span aria-hidden="true">i</span><span class="studio-step-info-text" role="tooltip">Set virtual operating conditions, run the twin after validation, then download the synthetic battery data it generates.</span></span></div></div>
             <section class="studio-simulation-panel" aria-labelledby="studio-setup-title">
               <div class="studio-subsection-head"><h4 id="studio-setup-title">Operating Conditions</h4></div>
               <form id="studio-prediction-form" class="studio-setup">
@@ -1278,7 +1322,7 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-models">
     <div class="page-header models-hero visual-page-hero">
-      <div class="page-title">Model Library</div>
+      <h1 class="page-title">Model Library</h1>
       <div class="page-desc">Download reference implementations and review supported tasks, input requirements, and model assumptions. Select a model to see its details on the right.</div>
       <svg class="models-hero-art visual-page-hero-art" viewBox="0 0 1448 1086" aria-hidden="true">
         <clipPath id="models-wordmark-clip">
@@ -1357,7 +1401,7 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-tasks">
     <div class="page-header">
-      <div class="page-title">Tasks</div>
+      <h1 class="page-title">Tasks</h1>
       <div class="page-desc">Dataset curation progress tracker - ETL pipeline status for each dataset across metadata, time-series, cycle summary, and QC stages.</div>
     </div>
 
@@ -1381,7 +1425,7 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page naming-page" id="page-naming">
     <div class="page-header naming-hero visual-page-hero">
-      <div class="page-title">Naming Standard</div>
+      <h1 class="page-title">Naming Standard</h1>
       <div class="page-desc">Standardized reference naming convention for all battery datasets in the BatteryLake Benchmark. Each dataset receives a machine-readable ref_name encoding key experimental parameters.</div>
       <img class="naming-hero-art visual-page-hero-art" src="assets/images/naming-standard-hero-transparent.png" alt="" aria-hidden="true">
     </div>
@@ -1485,13 +1529,13 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page reference-page docs-page" id="page-docs">
     <div class="page-header reference-hero docs-hero visual-page-hero">
-      <div class="page-title">Documentation</div>
+      <h1 class="page-title">Documentation</h1>
       <div class="page-desc">Technical reference for using the BatteryLake Benchmark datasets and evaluation framework.</div>
       <img class="reference-hero-art docs-hero-art visual-page-hero-art" src="assets/images/documentation-hero-transparent.png" alt="" aria-hidden="true">
     </div>
     <div class="docs-content">
       <section class="docs-card">
-        <h3>Getting Started</h3>
+        <h2>Getting Started</h2>
         <p>Clone the repository and install the conda environment.</p>
         <div class="docs-code">
           git clone https://github.com/tianwen1209/BatteryLake-Benchmark-DataPrep.git<br>
@@ -1503,12 +1547,12 @@ bash run_benchmark.sh</pre>
       </section>
 
       <section class="docs-card">
-        <h3>Dataset Registry</h3>
+        <h2>Dataset Registry</h2>
         <p>All datasets are tracked in <code>dataset_registry.csv</code> with columns for dataset identity, DOI, source URL, assigned owner, ref_name, processing status, QC status, last update, and notes.</p>
       </section>
 
       <section class="docs-card">
-        <h3>Evaluation</h3>
+        <h2>Evaluation</h2>
         <p>The benchmark evaluation framework uses <code>evaluate.py</code> and <code>dataset_interface.py</code> to run baseline models across selected datasets and split protocols.</p>
       </section>
       </div>
@@ -1519,7 +1563,7 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-about">
     <div class="page-header visual-page-hero">
-      <div class="page-title">About</div>
+      <h1 class="page-title">About</h1>
       <div class="page-desc">BatteryLake Benchmark curates, standardizes, and evaluates lithium-ion battery cycling datasets from research labs worldwide, enabling fair comparison of machine learning models for state-of-health estimation and remaining useful life prediction.</div>
       <img class="about-hero-art visual-page-hero-art" src="assets/images/about-transparent.png" alt="" aria-hidden="true">
     </div>
@@ -1599,7 +1643,7 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-terms">
     <div class="page-header quality-page-hero visual-page-hero terms-page-hero">
-      <div class="page-title">Terms &amp; Citation</div>
+      <h1 class="page-title">Terms &amp; Citation</h1>
       <div class="page-desc">Guidelines for using, sharing, and citing resources available through BatteryLake.</div>
       <img class="terms-hero-art visual-page-hero-art" src="assets/images/terms-and-citation-transparent.png" alt="" aria-hidden="true">
     </div>
@@ -1690,7 +1734,7 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-quality">
     <div class="page-header quality-page-hero visual-page-hero">
-      <div class="page-title">Quality Assessment</div>
+      <h1 class="page-title">Quality Assessment</h1>
       <div class="page-desc">Evaluate battery data quality, identify potential issues, and download a diagnostic report.</div>
       <img class="quality-hero-art visual-page-hero-art" src="assets/images/quality-assessment-transparent.png?v=1" alt="" aria-hidden="true">
     </div>
@@ -1747,50 +1791,59 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-preprocessing">
     <div class="page-header quality-page-hero visual-page-hero prep-page-hero">
-      <div class="page-title">Preprocessing</div>
+      <h1 class="page-title">Preprocessing</h1>
       <div class="page-desc">Use Claude Code or Codex to convert raw battery tests into standardized tables on your computer. Check the results here before comparing cells or training models.</div>
       <img class="preprocessing-hero-art visual-page-hero-art" src="assets/images/preprocessing-hero-transparent.png" alt="" aria-hidden="true">
     </div>
 
     <figure class="px-study px-section" aria-labelledby="px-study-title">
-      <h2 id="px-study-title">How Preprocessing Works</h2>
+      <h2 id="px-study-title">How <span class="diagram-page-name">Preprocessing</span> Works</h2>
       <div class="lab-diagram px-panels">
         <div>
-          <h3><b class="ga-index">a</b>Install the skill</h3>
+          <h3 class="ga-head"><button type="button" class="flow-link" data-jump="px-skill-title"><b class="ga-index">01</b>Install the processing skill</button></h3>
           <svg viewBox="0 0 260 145" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M43 11h109l16 16v24H43zM152 11v16h16"/>
-              <rect x="24" y="78" width="212" height="59" rx="5"/>
-              <path d="M24 95h212M38 86h2m6 0h2m6 0h2"/>
-              <path stroke="var(--accent)" stroke-width="2" d="M102 53v21m-5-5 5 5 5-5"/>
+            <g fill="none" stroke="var(--text3)" stroke-width="1.2">
+              <path d="M22 25v90h16M22 51h16M22 83h16M46 121v16h16"/>
             </g>
-            <text x="101" y="36">Skill ZIP</text><text x="130" y="121">Claude Code / Codex</text>
+            <g class="px-tree">
+              <text x="12" y="19">Project directory</text>
+              <text x="44" y="55">Raw_Dataset/</text>
+              <text x="44" y="87">Processed_Dataset_Standard/</text>
+              <text x="44" y="119">.claude/skills/</text>
+              <text x="68" y="141" fill="var(--accent)">batterylake-processing/</text>
+            </g>
           </svg>
-          <p>Set up your agent in the project folder.</p>
+          <p>Local skill path shown for Claude Code.</p>
         </div>
         <div>
-          <h3><b class="ga-index">b</b>Convert local data</h3>
+          <h3 class="ga-head"><button type="button" class="flow-link" data-jump="px-run-title"><b class="ga-index">02</b>Run the conversion locally</button></h3>
           <svg viewBox="0 0 260 145" aria-hidden="true">
-            <text x="130" y="21">Dataset + prompt</text>
-            <path stroke="currentColor" fill="none" d="M22 36h216M22 66h216M22 133h216M129 36v97"/>
-            <text x="74" y="56">Raw (mV)</text><text x="186" y="56">Standard (V)</text>
-            <g fill="var(--ga-orange,#bd671b)"><text x="74" y="86">3720</text><text x="74" y="105">3700</text><text x="74" y="124">3690</text></g>
-            <g fill="var(--accent)"><text x="186" y="86">3.720</text><text x="186" y="105">3.700</text><text x="186" y="124">3.690</text></g>
+            <text x="130" y="19">V (V) = V (mV) × 10⁻³</text>
+            <path stroke="currentColor" fill="none" d="M14 35h232M14 62h232M14 139h232"/>
+            <text x="65" y="54">Raw (mV)</text><text x="188" y="54">Standard (V)</text>
+            <g fill="var(--ga-orange,#bd671b)"><text x="65" y="83">3720</text><text x="65" y="106">3700</text><text x="65" y="129">3690</text></g>
+            <g fill="var(--ga-blue,#326ddb)"><text x="188" y="83">3.720</text><text x="188" y="106">3.700</text><text x="188" y="129">3.690</text></g>
           </svg>
-          <p>Paste the prompt to generate standard tables.</p>
+          <p>Example of voltage unit normalization.</p>
         </div>
         <div>
-          <h3><b class="ga-index">c</b>Review the report</h3>
+          <h3 class="ga-head"><button type="button" class="flow-link" data-jump="px-verify-title"><b class="ga-index">03</b>Review the results</button></h3>
           <svg viewBox="0 0 260 145" aria-hidden="true">
-            <text x="130" y="21">status.json</text>
-            <g stroke="currentColor" fill="none"><rect x="25" y="35" width="210" height="98" rx="4"/><path d="M113 35v98M39 50h46M39 68h46M39 86h46M39 104h46M39 122h46"/></g>
-            <path stroke="var(--green)" fill="none" stroke-width="2" d="M93 49l3 3 6-7m-9 22 3 3 6-7m-9 22 3 3 6-7m-9 22 3 3 6-7"/>
-            <circle cx="98" cy="120" r="4" fill="var(--ga-orange,#bd671b)"/>
-            <path d="M129 51v65h92" stroke="currentColor" fill="none"/>
-            <path d="M138 58l37 34 37 17" stroke="var(--accent)" stroke-width="2" fill="none"/>
-            <g fill="var(--bg)" stroke="var(--ga-orange,#bd671b)" stroke-width="2"><circle cx="138" cy="58" r="4"/><circle cx="175" cy="92" r="4"/><circle cx="212" cy="109" r="4"/></g>
+            <text x="130" y="19">Processing stages</text>
+            <g fill="none" stroke="var(--text3)" stroke-width="1.2">
+              <path d="M26 82H234M26 82V58M78 82v24M130 82V58M182 82v24M234 82V58"/>
+            </g>
+            <g fill="var(--accent)">
+              <circle cx="26" cy="82" r="4"/><circle cx="78" cy="82" r="4"/>
+              <circle cx="130" cy="82" r="4"/><circle cx="182" cy="82" r="4"/><circle cx="234" cy="82" r="4"/>
+            </g>
+            <g class="px-stage-labels">
+              <text x="30" y="49">Inventory</text><text x="78" y="124">Semantics</text>
+              <text x="130" y="49">Conversion</text><text x="182" y="124">Fidelity</text>
+              <text x="222" y="49">Equivalence</text>
+            </g>
           </svg>
-          <p>Open the report here to see which checks passed.</p>
+          <p>Open status.json to review each stage.</p>
         </div>
       </div>
       <figcaption>Raw files stay unchanged.
@@ -1973,7 +2026,7 @@ bash run_benchmark.sh</pre>
        ═══════════════════════════════════════ -->
   <div class="page" id="page-contribute">
     <div class="page-header contribute-upload-hero visual-page-hero">
-      <div class="page-title">Contribute a dataset</div>
+      <h1 class="page-title">Contribute a dataset</h1>
       <img class="contribute-hero-art visual-page-hero-art" src="assets/images/contribute-hero-transparent.png" alt="" aria-hidden="true">
     </div>
 
@@ -2106,6 +2159,7 @@ bash run_benchmark.sh</pre>
 <script src="js/dataset-metadata.js?v=catalog-redesign-4"></script>
 <script src="js/datasets-page.js?v=catalog-redesign-16"></script>
 <script src="js/main.js?v=lab-3"></script>
+<script src="js/diagram-navigation.js?v=1"></script>
 <script src="js/studio-abstract.js?v=4"></script>
 <script src="js/digital-twin.js?v=studio-workflow-32"></script>
 <script src="js/benchmark-results.js?v=lab-3"></script>

@@ -1,0 +1,82 @@
+/* Sidebar detail pages share a heading scale and section surfaces.
+   The home page, charts, code samples and individual items keep their own type. */
+.page:not(#page-home) {
+  --page-heading: 34px;
+  --section-heading: 24px;
+  --section-gap: 22px;
+  --section-inset: clamp(18px, 2vw, 28px);
+  --qr-gap: var(--section-inset);
+}
+
+@media (max-width: 700px) {
+  .page:not(#page-home) {
+    --page-heading: 28px;
+    --section-heading: 20px;
+    --section-gap: 16px;
+    --section-inset: 16px;
+  }
+}
+
+.page:not(#page-home) > .page-header {
+  margin-bottom: var(--section-gap);
+}
+
+.page:not(#page-home) > .page-header .page-title {
+  /* The original hero rule sets an important size. */
+  font-size: var(--page-heading) !important;
+  font-family: var(--sans);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  color: var(--text1);
+  margin: 0;
+}
+
+.page:not(#page-home) > .page-header .page-desc {
+  font: 400 15px/1.6 var(--sans);
+  color: var(--text2);
+  margin-top: 8px;
+}
+
+.page:not(#page-home) :is(h2, .bw-step-title, .bw-results-main-title) {
+  font: 750 var(--section-heading)/1.25 var(--sans);
+  letter-spacing: -.015em;
+  color: var(--text1);
+  overflow-wrap: anywhere;
+}
+
+.page:not(#page-home) :is(
+  .qr-panel, .docs-card, .api-section, .cb-step, .px-study, .px-section,
+  .studio-explainer, .studio-operations, .published-benchmarks,
+  .bw-flow-card, .bw-results-dashboard
+) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .04);
+}
+
+/* Panels with their own header/body padding (quality reports and the
+   experiment builder) use the same frame without a second inset. */
+.page:not(#page-home) :is(
+  .docs-card, .api-section, .cb-step, .px-study, .px-section,
+  .studio-explainer, .studio-operations, .published-benchmarks
+) {
+  padding: var(--section-inset);
+}
+
+.page:not(#page-home) :is(.docs-content, .terms-content, .cb-layout, .studio-workspace, .about-info-grid) {
+  gap: var(--section-gap);
+}
+
+.page:not(#page-home) :is(.px-section:not(.px-study), .api-section + .api-section,
+  .about-info-grid) {
+  margin-top: var(--section-gap);
+}
+
+#page-naming > .qr-panel + .qr-panel,
+#qaResults > .qr-panel { margin-top: var(--section-gap); }
+#page-preprocessing .px-study,
+#page-apis .page-header + .api-section { margin-top: 0; }
+#page-docs .docs-card h2 { margin-bottom: 12px; }
+#page-benchmarks .published-benchmarks { margin-bottom: var(--section-gap); }

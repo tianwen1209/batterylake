@@ -8,7 +8,7 @@
   background: var(--surface, var(--bg)); box-shadow: var(--card-shadow, none);
 }
 #page-preprocessing .px-section h2 {
-  display: flex; align-items: center; gap: 10px; font-family: var(--sans) !important; font-size: 24px; font-weight: 850 !important; letter-spacing: 0 !important; color: var(--text1);
+  display: flex; align-items: center; gap: 10px;
 }
 #page-preprocessing .px-section-head h2 { margin: 0; }
 #page-preprocessing .px-section-number {
@@ -150,9 +150,6 @@
   #page-preprocessing .px-builder, #page-preprocessing .px-command { grid-template-columns: minmax(0,1fr); }
   #page-preprocessing .px-tabs { justify-self: start; }
 }
-@media (max-width: 640px) {
-  #page-preprocessing .px-section h2 { font-size: 20px; }
-}
 #px-status-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
 /* Illustrated processing overview and contextual resources */
@@ -196,14 +193,15 @@
 .px-study h2 { margin:0 0 16px; }
 .px-study .px-panels { border:0; }
 .px-panels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5%; padding:22px 0; }
-.px-panels>div { position:relative; display:grid; grid-template-rows:32px clamp(146px,18cqw,195px) 44px; align-items:center; }
+.px-panels>div { position:relative; display:grid; grid-template-rows:46px clamp(146px,18cqw,195px) 44px; align-items:center; }
 .px-panels h3 { margin:0; }
 .px-panels .ga-index { margin-right:.6em; }
 .px-panels svg { width:100%; max-height:100%; }
 .px-panels text { font:500 16px var(--sans); text-anchor:middle; }
-.px-panels .px-axis text { font-size:13px; }
+.px-panels .px-stage-labels text { font-size:12px; }
+.px-panels .px-tree text { font:500 12px var(--mono); text-anchor:start; }
 .px-panels p,.px-study figcaption { margin:0; text-align:center; color:var(--text2); font:500 13px/1.5 var(--sans); }
-.px-study figcaption { padding:10px; border-radius:9px; background:var(--accent-light); }
+.px-study figcaption { padding-top:14px; border-top:1px solid var(--border); }
 .px-panels>div+div:before { content:'⟶'; position:absolute; left:-2.5cqw; top:50%; transform:translate(-50%,-50%); font: 22px Georgia; }
 #page-preprocessing .px-builder { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; color:var(--text1); font:600 14px var(--sans); }
 #page-preprocessing .px-builder .px-row {margin-top:6px;}

@@ -1010,7 +1010,7 @@ a.ml-btn { text-decoration: none; }
   transform: translateY(-50%);
   pointer-events: none;
 }
-#page-models .model-search-panel {
+:is(#page-datasets, #page-models) > .dataset-search-panel {
   margin: 10px 0 32px;
   padding: 8px 0 10px;
   background: transparent !important;
@@ -2255,9 +2255,6 @@ body.ai-panel-open #page-home .home-metrics .metric-val {
   #page-datasets .dataset-filter-grid .filter-group--category {
     grid-column: 1 / -1;
   }
-}
-#page-datasets .dataset-section-title h2 {
-  font-size: 23px !important;
 }
 
 /* 16 GLOBAL THEME COMPATIBILITY LAYER */
@@ -5802,15 +5799,6 @@ pre.api-code,
   min-height: 0;
   padding: 22px 24px;
   color: var(--text2);
-}
-
-#page-docs .docs-card h3 {
-  margin: 0 0 10px;
-  color: var(--text1);
-  font-family: var(--sans);
-  font-size: 17px;
-  font-weight: 850;
-  letter-spacing: 0;
 }
 
 #page-docs .docs-card p {
