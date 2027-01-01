@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T22:43:09Z",
-  "total_visits": 7752,
+  "updated_at": "2027-01-01T22:48:33Z",
+  "total_visits": 7753,
   "dataset_downloads": 686,
   "skill_uses": 165,
   "model_downloads": {
@@ -19,11 +19,11 @@
     "transformer": 2
   },
   "locations": {
-    "updatedAt": "2026-12-31T22:43:09Z",
+    "updatedAt": "2027-01-01T22:48:33Z",
     "metric": "activeUsers",
     "dateRange": {
       "startDate": "2026-07-15",
-      "endDate": "2026-12-31"
+      "endDate": "2027-01-01"
     },
     "countries": [
       {
@@ -127,6 +127,11 @@
         "visitors": 3
       },
       {
+        "country": "Nigeria",
+        "countryCode": "NG",
+        "visitors": 3
+      },
+      {
         "country": "T\u00fcrkiye",
         "countryCode": "TR",
         "visitors": 3
@@ -144,11 +149,6 @@
       {
         "country": "Ireland",
         "countryCode": "IE",
-        "visitors": 2
-      },
-      {
-        "country": "Nigeria",
-        "countryCode": "NG",
         "visitors": 2
       },
       {
@@ -224,6 +224,11 @@
       {
         "country": "Philippines",
         "countryCode": "PH",
+        "visitors": 1
+      },
+      {
+        "country": "Pakistan",
+        "countryCode": "PK",
         "visitors": 1
       },
       {
@@ -1044,6 +1049,14 @@
         "lat": 1.466
       },
       {
+        "country": "Nigeria",
+        "countryCode": "NG",
+        "city": "Abuja",
+        "visitors": 1,
+        "lng": 7.495,
+        "lat": 9.058
+      },
+      {
         "country": "New Zealand",
         "countryCode": "NZ",
         "city": "Hamilton",
@@ -1058,6 +1071,14 @@
         "visitors": 1,
         "lng": 123.891,
         "lat": 10.317
+      },
+      {
+        "country": "Pakistan",
+        "countryCode": "PK",
+        "city": "Islamabad",
+        "visitors": 1,
+        "lng": 73.043,
+        "lat": 33.721
       },
       {
         "country": "Russia",
